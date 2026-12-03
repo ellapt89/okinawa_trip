@@ -1085,8 +1085,8 @@
           : p.placeId ? `<p class="pv-muted">불러오는 중…</p>` : `<p class="pv-muted">구글에 등록되지 않은 장소예요. <b>수정</b>에서 일본어 이름·주소를 넣어 주세요.</p>`}</div>
       </div>
       <div class="pv-sec">
-        <div class="pv-label">메모</div>
-        ${p.memo ? `<p class="pv-memo">${esc(p.memo)}</p>` : `<p class="pv-muted">메모가 없어요.</p>`}
+        <div class="pv-label">메모 <button class="pv-edit-memo" data-pmemo>✎ 메모 ${p.memo ? "수정" : "쓰기"}</button></div>
+        ${p.memo ? `<p class="pv-memo" data-pmemo>${esc(p.memo)}</p>` : `<p class="pv-muted" data-pmemo>메모가 없어요. 눌러서 써 보세요.</p>`}
       </div>
       <div class="dlg-actions">
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}${p.placeId ? `&query_place_id=${encodeURIComponent(p.placeId)}` : ""}" target="_blank" rel="noopener">구글맵 ↗</a>
@@ -1101,13 +1101,13 @@
     dlg.onclick = (e) => {
       const big = e.target.closest("[data-big]");
       if (big) openJaBig(p.id, big.dataset.big);
-      const ed = e.target.closest("[data-pedit]");
-      if (ed) placeEditView(p.id);
+      if (e.target.closest("[data-pedit]")) placeEditView(p.id);
+      else if (e.target.closest("[data-pmemo]")) placeEditView(p.id, "memo");
     };
   }
 
   // 수정: 이름 · 장소 바꾸기(검색) · 메모 · 일본어 이름/주소
-  function placeEditView(id) {
+  function placeEditView(id, focusField = "") {
     const f = findPlace(id);
     if (!f) return;
     const { day, p } = f;
@@ -1118,21 +1118,26 @@
       <h2>장소 수정</h2>
       <div class="pe-form">
         <label>장소 이름 <input id="peName" value="${esc(p.name)}" autocomplete="off" enterkeyhint="done"></label>
-        <div class="pe-field">
-          <span>장소 바꾸기 <small>(주소·장소 검색)</small></span>
-          <div id="peSearch" class="ac-slot"></div>
-          <div id="pePicked" class="pv-muted">${placesLib ? `지금: ${esc(p.address || p.name)}` : "지도가 연결되면 검색할 수 있어요."}</div>
-        </div>
         <label>메모 <textarea id="peMemo" rows="4" placeholder="예: 주차장은 건물 뒤, 아기 의자 있음">${esc(p.memo || "")}</textarea></label>
         <label>일본어 이름 <small>${p.placeId ? "(비우면 구글에서 자동)" : "(구글에 없는 장소라 직접 넣어 주세요)"}</small>
           <input id="peJaName" lang="ja" value="${esc(ja.name || "")}" placeholder="例: 美ら海水族館" autocomplete="off"></label>
         <label>일본어 상세주소 <small>(짧게)</small>
           <input id="peJaAddr" lang="ja" value="${esc(ja.addr || "")}" placeholder="例: 本部町石川424" autocomplete="off"></label>
+        <div class="pe-field">
+          <span>장소 바꾸기 <small>(주소·장소 검색)</small></span>
+          <div id="peSearch" class="ac-slot"></div>
+          <div id="pePicked" class="pv-muted">${placesLib ? `지금: ${esc(p.address || p.name)}` : "지도가 연결되면 검색할 수 있어요."}</div>
+        </div>
       </div>
-      <div class="dlg-actions">
+      <div class="dlg-actions dlg-sticky">
         <button class="btn" data-pcancel>취소</button>
         <button class="btn primary" data-psave>저장</button>
       </div>`);
+    if (focusField === "memo") {
+      const m = $("#peMemo");
+      m.focus({ preventScroll: true });
+      m.setSelectionRange(m.value.length, m.value.length);
+    }
     if (placesLib?.PlaceAutocompleteElement) {
       const ac = new placesLib.PlaceAutocompleteElement({ includedRegionCodes: ["jp"] });
       ac.setAttribute("placeholder", "새 장소 이름이나 주소 검색");

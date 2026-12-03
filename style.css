@@ -167,7 +167,21 @@ button { cursor: pointer; }
   font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
 }
 .btn.spk { flex: none; width: 44px; justify-content: center; font-size: 18px; }
-.pe-form { display: grid; gap: 12px; }
+.pe-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.pe-form > * { min-width: 0; }
+.pe-field { grid-template-columns: minmax(0, 1fr); }
+.pe-field gmp-place-autocomplete { display: block; width: 100%; min-width: 0; max-width: 100%; }
+.pv-label { display: flex; align-items: center; gap: 6px; }
+.pv-edit-memo {
+  margin-left: auto; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 400;
+}
+[data-pmemo].pv-memo, [data-pmemo].pv-muted { cursor: pointer; }
+/* 저장·취소 버튼은 대화상자 아래에 항상 보이게 */
+.dlg-sticky {
+  position: sticky; bottom: 0; margin: 14px -22px -22px; padding: 12px 22px calc(12px + env(safe-area-inset-bottom));
+  background: var(--panel); border-top: 1px solid var(--line); z-index: 2;
+}
 .pe-form label, .pe-field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
 .pe-form small { font-size: 12px; }
 .pe-form input, .pe-form textarea {
@@ -287,6 +301,7 @@ button { cursor: pointer; }
 
 /* 대화상자 */
 .dlg {
+  overflow-x: hidden;
   border: 1px solid var(--line); border-radius: 16px; padding: 0; background: var(--panel); color: var(--text);
   max-width: min(480px, calc(100% - 24px)); width: 100%; box-shadow: var(--shadow);
 }
@@ -375,5 +390,6 @@ button { cursor: pointer; }
   .toast { bottom: calc(70px + env(safe-area-inset-bottom)); }
   .dlg { max-height: 88dvh; overflow-y: auto; }
   .dlg-body { padding: 18px; }
+  .dlg-sticky { bottom: 0; margin: 14px -18px -18px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); }
   .dlg-actions .btn { padding: 10px 14px; font-size: 14px; }
 }
