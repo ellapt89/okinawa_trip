@@ -108,10 +108,9 @@
   let trip = saved || newTrip();
   let active = 0;
   let focusId = null;
-  let editId = null; // 이름·메모 편집 중인 장소
   let apiKey = "";
   let gmReady = false;
-  let map, infoWin, AdvancedMarker, PlaceCls;
+  let map, infoWin, AdvancedMarker, PlaceCls, placesLib;
   let overlays = [];
   const routing = new Set(); // 경로 계산 중인 day id
 
@@ -360,21 +359,17 @@
       if (s.late > 0) badges.push(`<span class="badge warn">희망보다 ${fmtDur(s.late)} 늦음</span>`);
       if (s.wait > 0) badges.push(`<span class="badge wait">${fmtDur(s.wait)} 여유</span>`);
       html.push(`
-        <li class="place ${focusId === p.id ? "focus" : ""}" data-id="${p.id}" draggable="true">
-          <div class="num" style="background:${color}" title="끌어서 순서 바꾸기">${i + 1}</div>
+        <li class="place ${focusId === p.id ? "focus" : ""}" data-id="${p.id}">
+          <div class="num" style="background:${color}" title="끌어서 순서 바꾸기" draggable="true">${i + 1}</div>
           <div class="p-main">
-            <div class="p-name" data-act="focus">${esc(p.name)}</div>
+            <div class="p-name" title="눌러서 자세히 보기·수정">${esc(p.name)}</div>
             ${p.address ? `<div class="p-addr">${esc(p.address)}</div>` : ""}
-            ${p.memo && editId !== p.id ? `<div class="p-memo" data-act="edit" title="눌러서 메모 고치기">${esc(p.memo)}</div>` : ""}
-            ${editId === p.id ? editBox(p) : ""}
+            ${p.ja?.addr ? `<button class="p-ja" data-act="ja-big" lang="ja" title="큰 글자로 보기">🇯🇵 ${esc(p.ja.addr)}</button>` : ""}
+            ${p.memo ? `<div class="p-memo">${esc(p.memo)}</div>` : ""}
             <div class="p-time"><span class="range">${fmtClock(s.arrive)} – ${fmtClock(s.depart)}</span>${badges.join("")}</div>
             <div class="p-inputs">
               <label class="field">머무는 시간 <input type="number" min="0" step="10" inputmode="numeric" data-p="stay" value="${Number(p.stay) || 0}"><span class="unit">분</span></label>
               <label class="field">희망 도착 <input type="time" data-p="fixed" value="${esc(p.fixed || "")}"></label>
-            </div>
-            <div class="p-tools">
-              <button class="chip" data-act="ja">🇯🇵 일본어로 보기·듣기</button>
-              ${editId !== p.id ? `<button class="chip" data-act="edit">✎ ${p.memo ? "이름·메모 고치기" : "메모 남기기"}</button>` : ""}
             </div>
           </div>
           <div class="p-actions">
@@ -385,21 +380,6 @@
         </li>`);
     });
     list.innerHTML = html.join("");
-  }
-
-  // 이름·메모·일본어 정보 고치기 상자
-  function editBox(p) {
-    const ja = p.ja || {};
-    return `<div class="p-edit">
-      <label>장소 이름 <input data-p="name" value="${esc(p.name)}" enterkeyhint="done" autocomplete="off"></label>
-      <label>메모 <textarea data-p="memo" rows="3" placeholder="예: 주차장은 건물 뒤, 아기 의자 있음">${esc(p.memo || "")}</textarea></label>
-      <details ${p.placeId ? "" : "open"}>
-        <summary>일본어 이름·주소 ${p.placeId ? "(비우면 구글에서 자동으로 가져와요)" : "(구글에 없는 장소라 직접 넣어 주세요)"}</summary>
-        <label>일본어 이름 <input data-ja="name" value="${esc(ja.name || "")}" lang="ja" placeholder="例: 美ら海水族館" autocomplete="off"></label>
-        <label>짧은 주소 <input data-ja="addr" value="${esc(ja.addr || "")}" lang="ja" placeholder="例: 本部町石川424" autocomplete="off"></label>
-      </details>
-      <div class="p-edit-actions"><button class="btn primary" data-act="edit-done">완료</button></div>
-    </div>`;
   }
 
   function legRow(day, li, color, busy) {
@@ -583,13 +563,13 @@
     day.places.push({ id: uid(), stay: 60, fixed: "", ...place });
     active = dayIndex;
     focusId = day.places[day.places.length - 1].id;
-    editId = focusId; // 추가하자마자 이름·메모를 고칠 수 있게
     changed(day, { reroute: true, fit: day.places.length <= 2 });
     const added = day.places[day.places.length - 1];
     if (added.placeId) fetchJa(added).catch(() => {}); // 일본어 이름·주소 미리 받아 두기
+    openPlace(added.id, true); // 추가하자마자 이름·메모를 정할 수 있게
     if (gmReady && day.places.length > 2) map.panTo({ lat: place.lat, lng: place.lng });
     document.querySelector(`.place[data-id="${focusId}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    toast(`Day ${dayIndex + 1}에 '${place.name}' 추가 · 이름과 메모를 고칠 수 있어요`);
+    toast(`Day ${dayIndex + 1}에 '${place.name}' 추가했어요`);
   }
 
   function move(day, from, to) {
@@ -603,6 +583,9 @@
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-tab],[data-act],[data-goto],[data-menu],[data-legmode],#menuBtn,#saveAllBtn");
     if (!e.target.closest("#menu, #menuBtn")) $("#menu").hidden = true;
+    // 장소 카드를 누르면 자세히 보기 팝업 (입력칸·버튼은 제외)
+    const card = e.target.closest("#places .place");
+    if (card && !e.target.closest("input, label, button, a, select, textarea, .num")) { openPlace(card.dataset.id); return; }
     if (!t) return;
 
     if (t.id === "menuBtn") { $("#menu").hidden = !$("#menu").hidden; return; }
@@ -620,7 +603,6 @@
       }
       active = Number(t.dataset.tab);
       focusId = null;
-      editId = null;
       infoWin?.close();
       view(true);
       return;
@@ -663,10 +645,7 @@
     if (act === "up") move(day, idx, idx - 1);
     else if (act === "down") move(day, idx, idx + 1);
     else if (act === "del") { day.places.splice(idx, 1); infoWin?.close(); changed(day, { reroute: true }); }
-    else if (act === "focus") focusPlace(li.dataset.id);
-    else if (act === "edit") { editId = li.dataset.id; renderPlaces(day); document.querySelector(`.place[data-id="${editId}"] textarea`)?.focus(); }
-    else if (act === "edit-done") { document.activeElement?.blur?.(); editId = null; render(); }
-    else if (act === "ja") openJa(day.places[idx]);
+    else if (act === "ja-big") openJaBig(day.places[idx].id, "addr");
   });
 
   // 입력 변경
@@ -699,29 +678,6 @@
       changed(day);
       return;
     }
-    if ((t.dataset.p === "name" || t.dataset.p === "memo" || t.dataset.ja) && day) {
-      // 편집 상자: 다시 그리지 않음 (입력 중인 칸의 키보드가 닫히지 않게)
-      const p = day.places.find((x) => x.id === t.closest(".place").dataset.id);
-      if (!p) return;
-      if (t.dataset.p === "name") {
-        const v = t.value.trim();
-        if (!v) { t.value = p.name; return; }
-        p.name = v;
-        t.closest(".place").querySelector(".p-name").textContent = v;
-      } else if (t.dataset.p === "memo") {
-        p.memo = t.value.trim();
-      } else {
-        const ja = { ...(p.ja || {}), [t.dataset.ja]: t.value.trim(), manual: true };
-        if (!ja.name && !ja.addr) delete p.ja; else p.ja = ja;
-        // 같은 위치(같은 숙소 등)의 다른 카드에도 함께 적용
-        trip.days.forEach((d) => d.places.forEach((q) => {
-          if (q !== p && ll5(q) === ll5(p)) { if (p.ja) q.ja = { ...p.ja }; else delete q.ja; }
-        }));
-      }
-      save(true);
-      renderSummary(day);
-      return;
-    }
     if (t.dataset.p && day) {
       const p = day.places.find((x) => x.id === t.closest(".place").dataset.id);
       if (!p) return;
@@ -730,16 +686,12 @@
     }
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target.matches?.('input[data-p="name"], input[data-ja]')) e.target.blur();
-  });
-
   // 드래그로 순서 바꾸기
   let dragId = null;
   const placesEl = $("#places");
   placesEl.addEventListener("dragstart", (e) => {
     const li = e.target.closest(".place");
-    if (!li || e.target.closest("input")) return;
+    if (!li || !e.target.closest?.(".num")) return;
     dragId = li.dataset.id;
     li.classList.add("dragging");
     e.dataTransfer.effectAllowed = "move";
@@ -847,6 +799,7 @@
     ({ AdvancedMarkerElement: AdvancedMarker } = await google.maps.importLibrary("marker"));
     const places = await google.maps.importLibrary("places");
     PlaceCls = places.Place;
+    placesLib = places;
     await google.maps.importLibrary("geometry");
 
     map = new Map($("#map"), {
@@ -882,7 +835,7 @@
         await place.fetchFields({ fields: ["displayName", "formattedAddress", "location", "id"] });
         addPlace({
           name: place.displayName || "이름 없는 장소",
-          address: place.formattedAddress || "",
+          address: (place.formattedAddress || "").normalize("NFKC"),
           lat: place.location.lat(), lng: place.location.lng(),
           placeId: place.id,
         });
@@ -1089,33 +1042,174 @@
     ss.speak(u);
   }
 
-  async function openJa(p) {
-    openDialog(`<h2>🇯🇵 일본어로 보기·듣기</h2><div id="jaBox"><p>일본어 이름을 불러오는 중…</p></div>`);
-    let ja = p.ja && (p.ja.name || p.ja.addr) ? p.ja : null;
-    let err = "";
-    if (!ja && p.placeId) {
-      try { ja = await fetchJa(p); } catch (e) { console.error(e); err = e.message; }
-    }
-    const box = $("#jaBox");
-    if (!box || !dlg.open) return;
-    if (!ja || !(ja.name || ja.addr)) {
-      box.innerHTML = `<p>${p.placeId ? `일본어 정보를 불러오지 못했어요${err ? ` (${esc(err)})` : ""}. 잠시 뒤 다시 해 보세요.` : "구글에 등록되지 않은 장소(숙소 등)라 일본어 이름이 없어요."}</p>
-        <p>카드의 <b>✎ 이름·메모 고치기</b>에서 일본어 이름·주소를 직접 넣으면 여기서 읽어줘요.</p>
-        <div class="dlg-actions"><button class="btn" data-close>닫기</button></div>`;
-      return;
-    }
-    const all = [ja.name, ja.addr].filter(Boolean).join("、");
-    box.innerHTML = `
-      <p class="ja-hint">글자를 누르면 그 부분만 읽어요. 현지 분께는 이 화면을 그대로 보여 주세요.</p>
-      ${ja.name ? `<button class="ja-line ja-name" data-say="${esc(ja.name)}" lang="ja">${esc(ja.name)}</button>` : ""}
-      ${ja.addr ? `<button class="ja-line ja-addr" data-say="${esc(ja.addr)}" lang="ja">${esc(ja.addr)}</button>` : ""}
-      <p class="ja-ko">${esc(p.name)}</p>
-      <div class="dlg-actions">
-        <button class="btn" data-copy="${esc(all.replace("、", " "))}">복사</button>
-        <button class="btn" data-close>닫기</button>
-        <button class="btn primary" data-say="${esc(all)}">🔊 읽어주기</button>
-      </div>`;
+  // 장소 id로 (일자, 장소) 찾기
+  function findPlace(id) {
+    for (const d of trip.days) { const p = d.places.find((x) => x.id === id); if (p) return { day: d, p }; }
+    return null;
   }
+  // 일본어 정보 (없으면 구글에서 받아 옴)
+  async function ensureJa(p) {
+    if (p.ja && (p.ja.name || p.ja.addr)) return p.ja;
+    if (!p.placeId) return null;
+    return fetchJa(p);
+  }
+
+  /* ---------- 장소 팝업: 자세히 보기 / 수정 ---------- */
+  function openPlace(id, edit = false) {
+    const f = findPlace(id);
+    if (!f) return;
+    if (curDay() === f.day && gmReady) focusPlace(id);
+    if (edit) { placeEditView(id); return; }
+    placeView(id);
+  }
+
+  function placeView(id) {
+    const f = findPlace(id);
+    if (!f) return;
+    const { day, p } = f;
+    const i = day.places.indexOf(p);
+    const s = schedule(day)[i];
+    const jaRow = (kind, label) => {
+      const v = p.ja?.[kind];
+      return v ? `<div class="pv-ja-row"><button class="pv-ja" data-big="${kind}" lang="ja">${esc(v)}</button>
+        <button class="btn spk" data-say="${esc(v)}" aria-label="${label} 일본어로 읽기">🔊</button></div>` : "";
+    };
+    dlg.dataset.sticky = "";
+    openDialog(`
+      <div class="pv-head"><span class="pv-num" style="background:${colorOf(trip.days.indexOf(day))}">${i + 1}</span><h2>${esc(p.name)}</h2></div>
+      ${p.address ? `<p class="pv-addr">${esc(p.address)}</p>` : ""}
+      <p class="pv-time">Day ${trip.days.indexOf(day) + 1} · ${fmtClock(s.arrive)} – ${fmtClock(s.depart)} (${fmtDur(Number(p.stay) || 0)} 머묾)</p>
+      <div class="pv-sec">
+        <div class="pv-label">🇯🇵 일본어 이름·상세주소 <small>누르면 크게 보여요</small></div>
+        <div id="pvJa">${p.ja && (p.ja.name || p.ja.addr) ? jaRow("name", "이름") + jaRow("addr", "주소")
+          : p.placeId ? `<p class="pv-muted">불러오는 중…</p>` : `<p class="pv-muted">구글에 등록되지 않은 장소예요. <b>수정</b>에서 일본어 이름·주소를 넣어 주세요.</p>`}</div>
+      </div>
+      <div class="pv-sec">
+        <div class="pv-label">메모</div>
+        ${p.memo ? `<p class="pv-memo">${esc(p.memo)}</p>` : `<p class="pv-muted">메모가 없어요.</p>`}
+      </div>
+      <div class="dlg-actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}${p.placeId ? `&query_place_id=${encodeURIComponent(p.placeId)}` : ""}" target="_blank" rel="noopener">구글맵 ↗</a>
+        <span class="spacer"></span>
+        <button class="btn" data-close>닫기</button>
+        <button class="btn primary" data-pedit="${p.id}">✎ 수정</button>
+      </div>`);
+    if (!(p.ja && (p.ja.name || p.ja.addr)) && p.placeId) {
+      ensureJa(p).then(() => { if (dlg.open && $("#pvJa")) $("#pvJa").innerHTML = (jaRow("name", "이름") + jaRow("addr", "주소")) || `<p class="pv-muted">일본어 정보가 없어요.</p>`; renderPlaces(curDay() || day); })
+        .catch((e) => { if ($("#pvJa")) $("#pvJa").innerHTML = `<p class="pv-muted">일본어 정보를 불러오지 못했어요 (${esc(e.message)})</p>`; });
+    }
+    dlg.onclick = (e) => {
+      const big = e.target.closest("[data-big]");
+      if (big) openJaBig(p.id, big.dataset.big);
+      const ed = e.target.closest("[data-pedit]");
+      if (ed) placeEditView(p.id);
+    };
+  }
+
+  // 수정: 이름 · 장소 바꾸기(검색) · 메모 · 일본어 이름/주소
+  function placeEditView(id) {
+    const f = findPlace(id);
+    if (!f) return;
+    const { day, p } = f;
+    let picked = null; // 검색으로 고른 새 장소
+    const ja = p.ja || {};
+    dlg.dataset.sticky = "1"; // 바깥을 눌러도 닫히지 않게 (입력 내용 보호)
+    openDialog(`
+      <h2>장소 수정</h2>
+      <div class="pe-form">
+        <label>장소 이름 <input id="peName" value="${esc(p.name)}" autocomplete="off" enterkeyhint="done"></label>
+        <div class="pe-field">
+          <span>장소 바꾸기 <small>(주소·장소 검색)</small></span>
+          <div id="peSearch" class="ac-slot"></div>
+          <div id="pePicked" class="pv-muted">${placesLib ? `지금: ${esc(p.address || p.name)}` : "지도가 연결되면 검색할 수 있어요."}</div>
+        </div>
+        <label>메모 <textarea id="peMemo" rows="4" placeholder="예: 주차장은 건물 뒤, 아기 의자 있음">${esc(p.memo || "")}</textarea></label>
+        <label>일본어 이름 <small>${p.placeId ? "(비우면 구글에서 자동)" : "(구글에 없는 장소라 직접 넣어 주세요)"}</small>
+          <input id="peJaName" lang="ja" value="${esc(ja.name || "")}" placeholder="例: 美ら海水族館" autocomplete="off"></label>
+        <label>일본어 상세주소 <small>(짧게)</small>
+          <input id="peJaAddr" lang="ja" value="${esc(ja.addr || "")}" placeholder="例: 本部町石川424" autocomplete="off"></label>
+      </div>
+      <div class="dlg-actions">
+        <button class="btn" data-pcancel>취소</button>
+        <button class="btn primary" data-psave>저장</button>
+      </div>`);
+    if (placesLib?.PlaceAutocompleteElement) {
+      const ac = new placesLib.PlaceAutocompleteElement({ includedRegionCodes: ["jp"] });
+      ac.setAttribute("placeholder", "새 장소 이름이나 주소 검색");
+      $("#peSearch").appendChild(ac);
+      const pick = async (place) => {
+        try {
+          await place.fetchFields({ fields: ["displayName", "formattedAddress", "location", "id"] });
+          picked = { name: place.displayName || "", address: (place.formattedAddress || "").normalize("NFKC"), lat: place.location.lat(), lng: place.location.lng(), placeId: place.id };
+          $("#pePicked").innerHTML = `새 장소: <b>${esc(picked.name)}</b> ${esc(picked.address)}`;
+          const nameEl = $("#peName");
+          if (nameEl.value.trim() === p.name) nameEl.value = picked.name; // 이름을 안 바꿨으면 새 장소 이름으로
+          // 새 장소의 일본어는 저장 후 구글에서 다시 받음 (직접 넣은 값이 없을 때)
+          $("#peJaName").value = ""; $("#peJaAddr").value = "";
+        } catch (err) { console.error(err); toast("장소 정보를 가져오지 못했어요"); }
+      };
+      ac.addEventListener("gmp-select", (ev) => ev.placePrediction && pick(ev.placePrediction.toPlace()));
+      ac.addEventListener("gmp-placeselect", (ev) => ev.place && pick(ev.place));
+    }
+    dlg.onclick = (e) => {
+      if (e.target.closest("[data-pcancel]")) { placeView(id); return; }
+      if (!e.target.closest("[data-psave]")) return;
+      const name = $("#peName").value.trim() || p.name;
+      const memo = $("#peMemo").value.trim();
+      const jn = $("#peJaName").value.trim(), jaAddr = $("#peJaAddr").value.trim();
+      p.name = name;
+      p.memo = memo;
+      let moved = false;
+      if (picked) {
+        Object.assign(p, { address: picked.address, lat: picked.lat, lng: picked.lng });
+        if (picked.placeId) p.placeId = picked.placeId; else delete p.placeId;
+        moved = true;
+      }
+      const oldJa = p.ja || {};
+      if (jn || jaAddr) {
+        if (moved || jn !== (oldJa.name || "") || jaAddr !== (oldJa.addr || "")) {
+          p.ja = { name: jn, addr: jaAddr, manual: true };
+          // 같은 위치(같은 숙소 등)의 다른 카드에도 함께 적용
+          trip.days.forEach((d) => d.places.forEach((q) => { if (q !== p && ll5(q) === ll5(p)) q.ja = { ...p.ja }; }));
+        }
+      } else delete p.ja;
+      changed(day, { reroute: moved, fit: moved });
+      if (!p.ja && p.placeId) fetchJa(p).then(() => render()).catch(() => {});
+      toast("장소를 수정했어요");
+      placeView(id);
+    };
+    $("#peName").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
+  }
+
+  // 일본어 이름/주소를 아주 크게 + 읽어주기
+  async function openJaBig(id, kind = "addr") {
+    const f = findPlace(id);
+    if (!f) return;
+    const { p } = f;
+    dlg.dataset.sticky = "";
+    let ja = null, err = "";
+    try { ja = await ensureJa(p); } catch (e) { err = e.message; }
+    const text = ja?.[kind] || ja?.name || ja?.addr || "";
+    if (!text) {
+      openDialog(`<h2>🇯🇵 일본어</h2><p>${p.placeId ? `일본어 정보를 불러오지 못했어요${err ? ` (${esc(err)})` : ""}.` : "구글에 등록되지 않은 장소라 일본어 정보가 없어요. 수정에서 직접 넣어 주세요."}</p>
+        <div class="dlg-actions"><button class="btn" data-back>뒤로</button></div>`);
+    } else {
+      const other = kind === "addr" ? ja.name : ja.addr;
+      openDialog(`
+        <p class="ja-hint">${esc(p.name)} · ${kind === "addr" ? "상세주소" : "장소 이름"}</p>
+        <div class="ja-big" lang="ja">${esc(text)}</div>
+        ${other ? `<div class="ja-sub" lang="ja">${esc(other)}</div>` : ""}
+        <button class="btn primary ja-speak" data-say="${esc(text)}">🔊 일본어로 읽어주기</button>
+        <div class="dlg-actions">
+          <button class="btn" data-copy="${esc(text)}">복사</button>
+          <span class="spacer"></span>
+          <button class="btn" data-back>뒤로</button>
+          <button class="btn" data-close>닫기</button>
+        </div>`);
+    }
+    dlg.onclick = (e) => { if (e.target.closest("[data-back]")) placeView(id); };
+  }
+
   document.addEventListener("click", (e) => {
     const s = e.target.closest("[data-say]");
     if (s) { speakJa(s.dataset.say); return; }
@@ -1126,12 +1220,16 @@
   /* ---------- 대화상자 ---------- */
   const dlg = $("#dlg");
   function openDialog(html) {
+    dlg.onclick = null;
     dlg.innerHTML = `<div class="dlg-body">${html}</div>`;
     if (!dlg.open) dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
     return dlg;
   }
   function closeDialog() { dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
-  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) closeDialog(); });
+  dlg.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]") || (e.target === dlg && !dlg.dataset.sticky)) closeDialog();
+  });
+  dlg.addEventListener("close", () => { dlg.onclick = null; dlg.dataset.sticky = ""; window.speechSynthesis?.cancel(); });
 
   // 버튼 여러 개 중 고르기 → 고른 값 (닫으면 "")
   function choose(title, text, buttons) {
