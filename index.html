@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>일본 여행 동선지도</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C10 2 5 7 5 13c0 8 11 17 11 17s11-9 11-17C27 7 22 2 16 2z' fill='%23d6453d'/%3E%3Ccircle cx='16' cy='13' r='4' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="panel" id="panel">
+      <header class="panel-head">
+        <input id="tripTitle" class="trip-title" aria-label="여행 제목" />
+        <div class="head-actions">
+          <button class="icon-btn" id="menuBtn" aria-label="메뉴" title="메뉴">⋯</button>
+          <div class="menu" id="menu" hidden>
+            <button data-menu="bundled">공유된 기본 일정으로 되돌리기</button>
+            <button data-menu="sample">예시 일정 불러오기</button>
+            <button data-menu="export">일정 파일로 저장 (.json)</button>
+            <button data-menu="import">일정 파일 불러오기</button>
+            <button data-menu="key">Google API 키 변경</button>
+            <button data-menu="reset" class="danger">모든 일정 지우기</button>
+          </div>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+      </header>
+
+      <nav class="tabs" id="tabs" aria-label="일자 선택"></nav>
+
+      <section class="day-head" id="dayHead"></section>
+
+      <section class="add-box" id="addBox">
+        <div id="acSlot" class="ac-slot"></div>
+        <p class="hint" id="addHint">장소 이름을 검색하거나, 지도에서 장소를 눌러 추가하세요.</p>
+      </section>
+
+      <ol class="places" id="places"></ol>
+
+      <footer class="day-summary" id="daySummary"></footer>
+    </aside>
+
+    <main class="map-wrap">
+      <div id="map"></div>
+      <div class="map-overlay" id="mapOverlay"></div>
+      <div class="legend" id="legend"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
