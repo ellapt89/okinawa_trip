@@ -141,31 +141,48 @@ button { cursor: pointer; }
 .p-inputs .field input[type=number] { width: 64px; }
 .p-inputs .field input[type=time] { width: 124px; }
 .p-memo[data-act] { cursor: pointer; white-space: pre-line; }
-.p-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.chip {
-  border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
-  padding: 5px 10px; font-size: 12px; color: var(--muted);
-}
-.chip:hover { background: var(--bg); color: var(--text); }
-.p-edit { display: grid; gap: 8px; margin-top: 8px; padding: 10px; background: var(--bg); border-radius: 10px; }
-.p-edit label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
-.p-edit input, .p-edit textarea {
-  width: 100%; border: 1px solid var(--line); background: var(--panel); border-radius: 8px;
-  padding: 7px 8px; font: inherit; font-size: 14px; color: var(--text);
-}
-.p-edit textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
-.p-edit details { display: grid; gap: 8px; font-size: 12px; color: var(--muted); }
-.p-edit details[open] > label { margin-top: 8px; }
-.p-edit summary { cursor: pointer; }
-.p-edit-actions { display: flex; justify-content: flex-end; }
-.ja-hint { font-size: 13px; }
-.ja-line {
-  display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg);
-  border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; color: var(--text); line-height: 1.35;
+.place { cursor: pointer; }
+.place input, .place label { cursor: auto; }
+.p-ja {
+  display: block; max-width: 100%; margin-top: 4px; border: 0; background: none; padding: 2px 0; text-align: left;
+  font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
 }
-.ja-name { font-size: 30px; font-weight: 700; }
-.ja-addr { font-size: 22px; }
+.p-ja:hover { text-decoration: underline; }
+/* 장소 팝업 */
+.pv-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.pv-head h2 { margin: 0; }
+.pv-num { flex: none; width: 28px; height: 28px; border-radius: 50%; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 13px; }
+.dlg p.pv-addr { margin: 0 0 4px; font-size: 13px; }
+.dlg p.pv-time { margin: 0 0 12px; font-size: 14px; color: var(--text); font-weight: 500; }
+.pv-sec { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.pv-label { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.pv-label small { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.dlg p.pv-memo { margin: 0; color: var(--text); white-space: pre-line; font-size: 15px; }
+.dlg p.pv-muted, .pv-muted { margin: 0; font-size: 13px; color: var(--muted); }
+.pv-ja-row { display: flex; gap: 6px; margin-bottom: 6px; }
+.pv-ja {
+  flex: 1; min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  border-radius: 10px; padding: 8px 10px; font-size: 17px; line-height: 1.35;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+.btn.spk { flex: none; width: 44px; justify-content: center; font-size: 18px; }
+.pe-form { display: grid; gap: 12px; }
+.pe-form label, .pe-field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.pe-form small { font-size: 12px; }
+.pe-form input, .pe-form textarea {
+  width: 100%; border: 1px solid var(--line); background: var(--panel); border-radius: 8px;
+  padding: 8px 10px; font: inherit; font-size: 15px; color: var(--text);
+}
+.pe-form textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+.pe-field gmp-place-autocomplete { width: 100%; }
+.ja-big {
+  font-size: 40px; font-weight: 700; line-height: 1.3; word-break: break-all; color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif; margin: 8px 0 10px;
+}
+.ja-sub { font-size: 20px; color: var(--muted); margin-bottom: 14px; font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; }
+.ja-speak { width: 100%; justify-content: center; font-size: 17px; padding: 12px; }
+.ja-hint { font-size: 13px; }
 .ja-ko { font-size: 13px; margin: 4px 0 0; }
 .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-weight: 500; }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
@@ -313,8 +330,8 @@ button { cursor: pointer; }
   .tab { padding: 7px 12px; font-size: 13px; }
 
   /* 아이폰은 글자 16px 미만 입력칸을 누르면 화면을 확대함 → 16px */
-  input, select, textarea, .field input, .field select, .leg-min input, .dlg input, .p-edit input, .p-edit textarea { font-size: 16px; }
-  .chip { padding: 7px 12px; font-size: 13px; }
+  input, select, textarea, .field input, .field select, .leg-min input, .dlg input, .pe-form input, .pe-form textarea { font-size: 16px; }
+  .ja-big { font-size: 36px; }
 
   .day-head { padding: 12px 12px 4px; gap: 8px; }
   .day-row { gap: 6px; }
