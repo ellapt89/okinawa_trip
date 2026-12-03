@@ -367,7 +367,7 @@
             ${p.memo ? `<div class="p-memo">${esc(p.memo)}</div>` : ""}
             <div class="p-time"><span class="range">${fmtClock(s.arrive)} – ${fmtClock(s.depart)}</span>${badges.join("")}</div>
             <div class="p-inputs">
-              <label class="field">머무는 시간 <input type="number" min="0" step="10" data-p="stay" value="${Number(p.stay) || 0}">분</label>
+              <label class="field">머무는 시간 <input type="number" min="0" step="10" inputmode="numeric" data-p="stay" value="${Number(p.stay) || 0}"><span class="unit">분</span></label>
               <label class="field">희망 도착 <input type="time" data-p="fixed" value="${esc(p.fixed || "")}"></label>
             </div>
           </div>
