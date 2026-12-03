@@ -140,6 +140,33 @@ button { cursor: pointer; }
 .p-inputs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .p-inputs .field input[type=number] { width: 64px; }
 .p-inputs .field input[type=time] { width: 124px; }
+.p-memo[data-act] { cursor: pointer; white-space: pre-line; }
+.p-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.chip {
+  border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+  padding: 5px 10px; font-size: 12px; color: var(--muted);
+}
+.chip:hover { background: var(--bg); color: var(--text); }
+.p-edit { display: grid; gap: 8px; margin-top: 8px; padding: 10px; background: var(--bg); border-radius: 10px; }
+.p-edit label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+.p-edit input, .p-edit textarea {
+  width: 100%; border: 1px solid var(--line); background: var(--panel); border-radius: 8px;
+  padding: 7px 8px; font: inherit; font-size: 14px; color: var(--text);
+}
+.p-edit textarea { resize: vertical; min-height: 64px; line-height: 1.5; }
+.p-edit details { display: grid; gap: 8px; font-size: 12px; color: var(--muted); }
+.p-edit details[open] > label { margin-top: 8px; }
+.p-edit summary { cursor: pointer; }
+.p-edit-actions { display: flex; justify-content: flex-end; }
+.ja-hint { font-size: 13px; }
+.ja-line {
+  display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--bg);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; color: var(--text); line-height: 1.35;
+  font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+.ja-name { font-size: 30px; font-weight: 700; }
+.ja-addr { font-size: 22px; }
+.ja-ko { font-size: 13px; margin: 4px 0 0; }
 .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-weight: 500; }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
 .badge.wait { background: var(--bg); color: var(--muted); }
@@ -286,7 +313,8 @@ button { cursor: pointer; }
   .tab { padding: 7px 12px; font-size: 13px; }
 
   /* 아이폰은 글자 16px 미만 입력칸을 누르면 화면을 확대함 → 16px */
-  input, select, .field input, .field select, .leg-min input, .dlg input { font-size: 16px; }
+  input, select, textarea, .field input, .field select, .leg-min input, .dlg input, .p-edit input, .p-edit textarea { font-size: 16px; }
+  .chip { padding: 7px 12px; font-size: 13px; }
 
   .day-head { padding: 12px 12px 4px; gap: 8px; }
   .day-row { gap: 6px; }
