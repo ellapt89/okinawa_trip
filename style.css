@@ -21,6 +21,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+button, a, input, select, label { touch-action: manipulation; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
@@ -39,9 +42,11 @@ button { cursor: pointer; }
 #map { position: absolute; inset: 0; background: #e5e3df; }
 
 /* 헤더 */
+/* 제목 + 일자 탭: 함께 위에 고정 */
+.panel-top { position: sticky; top: 0; z-index: 3; background: var(--panel); border-bottom: 1px solid var(--line); }
 .panel-head {
   display: flex; align-items: center; gap: 8px;
-  padding: 14px 16px 8px; position: sticky; top: 0; background: var(--panel); z-index: 3;
+  padding: 14px 16px 8px; position: relative; z-index: 2;
 }
 .trip-title {
   flex: 1; min-width: 0; border: 0; background: transparent;
@@ -72,9 +77,9 @@ button { cursor: pointer; }
 /* 탭 */
 .tabs {
   display: flex; gap: 6px; padding: 6px 16px 10px; overflow-x: auto;
-  position: sticky; top: 58px; background: var(--panel); z-index: 2;
-  border-bottom: 1px solid var(--line); scrollbar-width: none;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: none; border: 1px solid var(--line); background: var(--panel);
   border-radius: 999px; padding: 6px 12px; font-size: 14px; white-space: nowrap;
@@ -134,7 +139,7 @@ button { cursor: pointer; }
 .p-time .range { font-variant-numeric: tabular-nums; }
 .p-inputs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 .p-inputs .field input[type=number] { width: 64px; }
-.p-inputs .field input[type=time] { width: 104px; }
+.p-inputs .field input[type=time] { width: 124px; }
 .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-left: 6px; font-weight: 500; }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
 .badge.wait { background: var(--bg); color: var(--muted); }
@@ -266,14 +271,64 @@ button { cursor: pointer; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* 모바일: 위 지도, 아래 일정 */
+/* 모바일: 위 지도, 아래 일정 (iPhone Pro 402px 기준으로 맞춤) */
 @media (max-width: 860px) {
-  .app { grid-template-columns: 1fr; grid-template-rows: 42dvh 1fr; }
+  .app { grid-template-columns: 1fr; grid-template-rows: 40dvh 1fr; }
   .map-wrap { order: -1; }
-  .panel { border-right: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; margin-top: -12px; position: relative; z-index: 1; }
-  .panel-head { border-radius: 16px 16px 0 0; }
-  .trip-title { font-size: 18px; }
+  .panel { border-right: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; margin-top: -12px; position: relative; z-index: 1; overscroll-behavior: contain; }
+  .panel-top { border-radius: 16px 16px 0 0; }
+  .panel-head { padding: 10px 12px 4px; gap: 6px; }
+  .trip-title { font-size: 17px; padding: 4px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .save-all { height: 40px; padding: 0 10px; font-size: 13px; }
+  .menu button { padding: 13px 14px; font-size: 15px; }
+  .tabs { padding: 4px 12px 8px; }
+  .tab { padding: 7px 12px; font-size: 13px; }
+
+  /* 아이폰은 글자 16px 미만 입력칸을 누르면 화면을 확대함 → 16px */
+  input, select, .field input, .field select, .leg-min input, .dlg input { font-size: 16px; }
+
+  .day-head { padding: 12px 12px 4px; gap: 8px; }
+  .day-row { gap: 6px; }
+  .day-row .btn { padding: 8px 10px; }
+  .day-row .field { flex: 1 1 150px; }
+  .day-row .field input, .day-row .field select { flex: 1; min-width: 0; padding: 7px 8px; }
+  .day-note { font-size: 13px; }
+  .add-box { padding: 6px 12px 2px; }
+
+  .places { padding: 0 12px; }
+  .place { grid-template-columns: 30px 1fr 30px; gap: 8px; padding: 10px; }
+  .num { width: 28px; height: 28px; font-size: 13px; }
+  .p-name { font-size: 15px; }
+  .p-time { font-size: 15px; margin-top: 6px; }
+  .badge { margin: 4px 6px 0 0; }
+  .p-time .badge:first-of-type { margin-left: 0; }
+  .p-time .range { display: block; }
+  /* 머무는 시간 · 희망 도착: 한 줄에 두 칸, 이름은 칸 위에 */
+  .p-inputs { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
+  .p-inputs .field { flex-direction: column; align-items: stretch; gap: 3px; font-size: 12px; position: relative; }
+  .p-inputs .field input[type=number], .p-inputs .field input[type=time] { width: 100%; padding: 7px 8px; min-height: 38px; }
+  .p-inputs .field input[type=number] { padding-right: 26px; }
+  .p-inputs .field .unit { position: absolute; right: 9px; bottom: 10px; color: var(--muted); font-size: 13px; }
+  .p-actions { gap: 2px; }
+  .mini { width: 30px; height: 32px; }
+
+  .leg { padding: 6px 0 6px 38px; gap: 6px 8px; }
+  .leg::before { left: 24px; }
+  .leg-modes button { width: 40px; height: 34px; font-size: 17px; }
+  .leg-txt { font-size: 14px; }
+  .leg-min input { width: 64px; padding: 5px 6px; }
+  .leg-edit, .leg-clear { padding: 6px; font-size: 13px; }
+  .leg-link { font-size: 13px; padding: 4px 0; }
+
+  /* 아래 요약: 한두 줄로 작게 */
+  .day-summary { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 4px 12px; font-size: 13px; }
+
   .legend { bottom: 20px; }
   .map-overlay { overflow-y: auto; place-items: start center; padding-bottom: 28px; }
   .setup { padding: 18px; }
+  .toast { bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .dlg { max-height: 88dvh; overflow-y: auto; }
+  .dlg-body { padding: 18px; }
+  .dlg-actions .btn { padding: 10px 14px; font-size: 14px; }
 }
