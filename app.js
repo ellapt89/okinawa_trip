@@ -10,6 +10,9 @@
   const KEY_STORE = "jtm.apiKey";
   const COLORS = ["#E4572E", "#2E86AB", "#3BB273", "#8E44AD", "#E09F3E", "#D1495B", "#1B998B", "#5C6BC0", "#6D597A", "#00798C"];
   const ALL = -1;
+  // 모두에게 저장: 이 저장소의 trip.json을 GitHub API로 커밋
+  const GH = { owner: "ellapt89", repo: "okinawa_trip", branch: "main", path: "trip.json" };
+  const GH_API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
 
   const $ = (s) => document.querySelector(s);
   const uid = () => Math.random().toString(36).slice(2, 10);
@@ -38,11 +41,69 @@
   const today = () => isoOf(new Date());
 
   /* ---------- 상태 ---------- */
-  const newDay = (date) => ({ id: uid(), date, start: "09:00", mode: "DRIVE", places: [], legs: [], routeKey: "" });
-  const modeOf = (day) => (day.mode === "WALK" ? "WALK" : "DRIVE");
-  const modeIcon = (day) => (modeOf(day) === "WALK" ? "🚶" : "🚗");
+  // 이동 수단: 자동차·도보는 Routes API로 계산, 대중교통은 직접 입력한 시간 사용
+  const MODES = {
+    DRIVE: { icon: "🚗", label: "자동차", word: "운전" },
+    TRANSIT: { icon: "🚌", label: "대중교통", word: "대중교통" },
+    WALK: { icon: "🚶", label: "도보", word: "걷기" },
+  };
+  const MODE_KEYS = ["DRIVE", "TRANSIT", "WALK"];
+  const SAMPLE_TITLE = "간사이 3일 자동차 여행";
+  const newDay = (date) => ({ id: uid(), date, start: "09:00", mode: "DRIVE", places: [], legs: [] });
+  const modeOf = (day) => (MODES[day.mode] ? day.mode : "DRIVE");
+  const legMode = (day, leg) => (leg && MODES[leg.mode] ? leg.mode : modeOf(day));
+  const hasManual = (leg) => leg && leg.manualMin != null && leg.manualMin !== "" && Number.isFinite(Number(leg.manualMin));
+  // 구간 이동 시간(분): 직접 입력 > 대중교통(미입력은 0) > 계산된 경로
+  const legMin = (day, leg) => {
+    if (!leg) return 0;
+    if (hasManual(leg)) return Math.max(0, Number(leg.manualMin));
+    if (legMode(day, leg) === "TRANSIT") return 0;
+    return Math.round((leg.sec || 0) / 60);
+  };
   const newTrip = () => ({ title: "일본 여행", days: [newDay(today())] });
+  const ll5 = (p) => `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`;
+  const legKey = (day, i) => `${legMode(day, day.legs[i])}:${ll5(day.places[i])}|${ll5(day.places[i + 1])}`;
 
+  // 예전 형식(일자 단위 routeKey)도 그대로 읽히도록 정리
+  function migrate(t) {
+    t.days.forEach((d) => {
+      d.id ||= uid();
+      d.places ||= [];
+      d.legs ||= [];
+      if (!MODES[d.mode]) d.mode = "DRIVE";
+      d.places.forEach((p) => (p.id ||= uid()));
+      const n = Math.max(0, d.places.length - 1);
+      if (d.legs.length === n) {
+        const oldKey = d.mode + ":" + d.places.map(ll5).join("|");
+        const cached = d.routeKey && d.routeKey === oldKey;
+        d.legs.forEach((leg, i) => {
+          leg.a ||= d.places[i].id;
+          leg.b ||= d.places[i + 1].id;
+          if (cached && !leg.key) leg.key = legKey(d, i);
+        });
+      } else if (!d.legs.every((l) => l.a && l.b)) d.legs = [];
+      delete d.routeKey;
+      syncLegs(d);
+    });
+    return t;
+  }
+
+  // 장소 순서가 바뀌어도 같은 두 장소 사이 구간의 이동 수단·입력 시간·경로를 유지
+  function syncLegs(day) {
+    const old = new Map(day.legs.filter((l) => l && l.a && l.b).map((l) => [l.a + ">" + l.b, l]));
+    const legs = [];
+    for (let i = 0; i < day.places.length - 1; i++) {
+      const a = day.places[i].id, b = day.places[i + 1].id;
+      legs.push(old.get(a + ">" + b) || { a, b, mode: modeOf(day), sec: 0, m: 0, poly: null });
+    }
+    day.legs = legs;
+  }
+
+  const META = "jtm.trip.meta";
+  const TOKEN_STORE = "jtm.ghToken";
+  const hadMeta = !!safeGet(META);
+  let meta = loadMeta();
+  let editCount = 0;
   const saved = load();
   let trip = saved || newTrip();
   let active = 0;
@@ -56,19 +117,36 @@
   function load() {
     try {
       const t = JSON.parse(safeGet(STORE));
-      if (t && Array.isArray(t.days) && t.days.length) return t;
+      if (t && Array.isArray(t.days) && t.days.length) return migrate(t);
     } catch { /* 무시 */ }
     return null;
   }
-  function save() { safeSet(STORE, JSON.stringify(trip)); }
-  // 페이지와 함께 올려 둔 기본 일정(trip.json)
-  async function loadBundled() {
+  function loadMeta() {
     try {
-      const r = await fetch("trip.json", { cache: "no-cache" });
-      if (!r.ok) return null;
-      const t = await r.json();
-      return Array.isArray(t.days) && t.days.length ? t : null;
-    } catch { return null; }
+      const m = JSON.parse(safeGet(META));
+      if (m && typeof m === "object") return { baseUpdatedAt: m.baseUpdatedAt || "", dirty: !!m.dirty, skip: m.skip || "" };
+    } catch { /* 무시 */ }
+    return { baseUpdatedAt: "", dirty: false, skip: "" };
+  }
+  const saveMeta = () => safeSet(META, JSON.stringify(meta));
+  // edit=true: 사용자가 고친 것(이 기기에만 저장됨 표시). 경로 캐시 갱신은 edit 아님
+  function save(edit = false) {
+    if (edit) { meta.dirty = true; editCount++; }
+    safeSet(STORE, JSON.stringify(trip));
+    saveMeta();
+  }
+  // 최신 공유 일정: GitHub API(바로 반영) → 안 되면 Pages의 trip.json(최대 10분 캐시)
+  async function fetchLatest() {
+    const get = async (url, opts = {}) => {
+      try {
+        const r = await fetch(url, { cache: "no-store", ...opts, signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
+        if (!r.ok) return null;
+        const t = await r.json();
+        return t && Array.isArray(t.days) && t.days.length ? t : null;
+      } catch { return null; }
+    };
+    const headers = { Accept: "application/vnd.github.raw+json" };
+    return (await get(`${GH_API}?ref=${GH.branch}`, { headers })) || (await get("trip.json", { cache: "no-cache" }));
   }
   const colorOf = (i) => COLORS[i % COLORS.length];
   const curDay = () => (active === ALL ? null : trip.days[active]);
@@ -77,7 +155,7 @@
   function schedule(day) {
     let t = toMin(day.start) ?? 540;
     return day.places.map((p, i) => {
-      if (i > 0) { const leg = day.legs[i - 1]; t += leg ? Math.round(leg.sec / 60) : 0; }
+      if (i > 0) t += legMin(day, day.legs[i - 1]);
       const reach = t;
       let arrive = t, wait = 0, late = 0;
       const fixed = toMin(p.fixed);
@@ -91,39 +169,77 @@
   }
   function daySummary(day) {
     const sch = schedule(day);
-    const drive = day.legs.reduce((a, l) => a + (l.sec || 0), 0) / 60;
-    const dist = day.legs.reduce((a, l) => a + (l.m || 0), 0);
+    const byMode = { DRIVE: 0, TRANSIT: 0, WALK: 0 };
+    const count = { DRIVE: 0, TRANSIT: 0, WALK: 0 };
+    let dist = 0, missing = 0;
+    day.legs.forEach((l) => {
+      const md = legMode(day, l);
+      byMode[md] += legMin(day, l);
+      count[md]++;
+      if (md === "DRIVE") dist += l.m || 0;
+      if (md === "TRANSIT" && !hasManual(l)) missing++;
+    });
     const end = sch.length ? sch[sch.length - 1].depart : null;
     const lates = sch.filter((s) => s.late > 0).length;
-    return { drive, dist, end, lates, sch };
+    return { byMode, count, dist, missing, end, lates, sch };
+  }
+  // "운전 2시간 · 32km · 대중교통 40분 · 걷기 20분"
+  function moveText(s, bold = false) {
+    const b = (x) => (bold ? `<b>${x}</b>` : x);
+    const parts = [];
+    if (s.count.DRIVE) parts.push(`운전 ${b(fmtDur(s.byMode.DRIVE))}${s.dist ? ` · ${b(fmtKm(s.dist))}` : ""}`);
+    if (s.count.TRANSIT) parts.push(`대중교통 ${b(fmtDur(s.byMode.TRANSIT))}${s.missing ? ` <span style="color:var(--warn)">(시간 미입력 ${s.missing}구간)</span>` : ""}`);
+    if (s.count.WALK) parts.push(`걷기 ${b(fmtDur(s.byMode.WALK))}`);
+    return parts.join(" · ");
   }
 
   /* ---------- 경로 계산 (Google Routes API) ---------- */
-  const routeKeyOf = (day) => modeOf(day) + ":" + day.places.map((p) => `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`).join("|");
+  // 자동차·도보 구간 중 캐시가 없는 것만, 같은 수단이 이어지는 구간끼리 묶어서 요청
+  const staleLegs = (day) => day.legs.map((l, i) => i).filter((i) => legMode(day, day.legs[i]) !== "TRANSIT" && day.legs[i].key !== legKey(day, i));
 
   async function ensureRoute(day) {
     if (!gmReady) return;
-    if (day.places.length < 2) { day.legs = []; day.routeKey = ""; return; }
-    const key = routeKeyOf(day);
-    if (day.routeKey === key && day.legs.length === day.places.length - 1) return;
-    if (routing.has(day.id)) return;
+    syncLegs(day);
+    if (routing.has(day.id) || !staleLegs(day).length) return;
     routing.add(day.id);
     render();
+    let ok = true;
     try {
-      day.legs = await computeLegs(day.places, modeOf(day));
-      day.routeKey = key;
-      save();
+      for (let round = 0; round < 3; round++) {
+        const idx = staleLegs(day);
+        if (!idx.length) break;
+        // 연속 + 같은 수단 묶음
+        const runs = [];
+        idx.forEach((i) => {
+          const md = legMode(day, day.legs[i]);
+          const last = runs[runs.length - 1];
+          if (last && last.mode === md && last.end === i) last.end = i + 1;
+          else runs.push({ mode: md, start: i, end: i + 1 });
+        });
+        for (const r of runs) {
+          const pts = day.places.slice(r.start, r.end + 1);
+          const legs = day.legs.slice(r.start, r.end);
+          const keys = legs.map((_, k) => legKey(day, r.start + k));
+          const res = await computeLegs(pts, r.mode);
+          legs.forEach((leg, k) => {
+            Object.assign(leg, { sec: res[k].sec, m: res[k].m, poly: res[k].poly, key: keys[k] });
+            if (res[k].fail) leg.fail = true; else delete leg.fail;
+          });
+        }
+        save();
+      }
     } catch (e) {
+      ok = false;
       console.error(e);
       toast(`경로 계산 실패: ${e.message}`);
-      day.legs = day.places.slice(1).map(() => ({ sec: 0, m: 0, poly: null, fail: true }));
-      day.routeKey = "";
+      staleLegs(day).forEach((i) => Object.assign(day.legs[i], { sec: 0, m: 0, poly: null, fail: true }));
     } finally {
       routing.delete(day.id);
       render();
       // 경로가 새로 나오면 그날(또는 전체) 동선이 한눈에 보이게 맞춤
       draw(active === ALL || trip.days[active] === day);
     }
+    return ok;
   }
 
   async function computeLegs(places, mode) {
@@ -179,6 +295,7 @@
   /* ---------- 패널 렌더 ---------- */
   function render() {
     $("#tripTitle").value = trip.title;
+    renderSync();
     renderTabs();
     const day = curDay();
     $("#addBox").style.display = day ? "" : "none";
@@ -187,6 +304,14 @@
     renderPlaces(day);
     renderSummary(day);
   }
+
+  // 저장 상태: 토큰이 있으면 '모두에게 저장' 버튼, 공유본과 다르면 '이 기기에만 저장됨'
+  function renderSync() {
+    const btn = $("#saveAllBtn");
+    btn.hidden = !getToken();
+    btn.classList.toggle("primary", meta.dirty);
+  }
+  const syncNote = () => (meta.dirty ? `<span class="sync-note" title="'모두에게 저장' 전까지는 이 기기에서만 보여요">이 기기에만 저장됨</span>` : "");
 
   function renderTabs() {
     const tabs = [`<button class="tab ${active === ALL ? "active" : ""}" data-tab="${ALL}">전체</button>`];
@@ -210,9 +335,8 @@
       <div class="day-row">
         <label class="field">날짜 <input type="date" data-day="date" value="${esc(day.date)}"></label>
         <label class="field">출발 시간 <input type="time" data-day="start" value="${esc(day.start)}"></label>
-        <label class="field">이동 <select data-day="mode">
-          <option value="DRIVE" ${modeOf(day) === "DRIVE" ? "selected" : ""}>🚗 자동차</option>
-          <option value="WALK" ${modeOf(day) === "WALK" ? "selected" : ""}>🚶 도보</option>
+        <label class="field">기본 이동 <select data-day="mode">
+          ${MODE_KEYS.map((k) => `<option value="${k}" ${modeOf(day) === k ? "selected" : ""}>${MODES[k].icon} ${MODES[k].label}</option>`).join("")}
         </select></label>
       </div>
       ${day.note ? `<p class="day-note">${esc(day.note)}</p>` : ""}`;
@@ -229,15 +353,7 @@
     const busy = routing.has(day.id);
     const html = [];
     day.places.forEach((p, i) => {
-      if (i > 0) {
-        const leg = day.legs[i - 1];
-        let txt;
-        const ic = modeIcon(day);
-        if (busy || !leg) txt = gmReady ? `${ic} 경로 계산 중…` : `${ic} 지도 연결 후 계산돼요`;
-        else if (leg.fail) txt = "⚠ 경로를 찾지 못했어요 (페리·항공 구간일 수 있어요)";
-        else txt = `${ic} ${fmtDur(leg.sec / 60)} · ${fmtKm(leg.m)}`;
-        html.push(`<li class="leg ${leg?.fail ? "fail" : ""}" style="--leg-color:${color}"><span>${txt}</span></li>`);
-      }
+      if (i > 0) html.push(legRow(day, i - 1, color, busy));
       const s = sch[i];
       const badges = [];
       if (s.late > 0) badges.push(`<span class="badge warn">희망보다 ${fmtDur(s.late)} 늦음</span>`);
@@ -265,22 +381,62 @@
     list.innerHTML = html.join("");
   }
 
+  function legRow(day, li, color, busy) {
+    const leg = day.legs[li];
+    const md = legMode(day, leg);
+    const a = day.places[li], b = day.places[li + 1];
+    const modes = MODE_KEYS.map((k) => `<button class="${k === md ? "on" : ""}" data-legmode="${k}" title="${MODES[k].label}" aria-label="${MODES[k].label}" aria-pressed="${k === md}">${MODES[k].icon}</button>`).join("");
+    const minInput = (val, ph = "") => `<label class="leg-min"><input type="number" min="0" step="5" inputmode="numeric" data-legmin value="${val}" placeholder="${ph}" aria-label="이동 시간(분)">분</label>`;
+    let info;
+    if (md === "TRANSIT") {
+      const u = new URL("https://www.google.com/maps/dir/");
+      u.searchParams.set("api", "1");
+      u.searchParams.set("origin", `${a.lat},${a.lng}`);
+      u.searchParams.set("destination", `${b.lat},${b.lng}`);
+      u.searchParams.set("travelmode", "transit");
+      info = `${minInput(hasManual(leg) ? Number(leg.manualMin) : "", "")}
+        ${hasManual(leg) ? "" : `<span class="leg-warn">시간을 입력하세요</span>`}
+        <a class="leg-link" href="${u}" target="_blank" rel="noopener">구글맵 대중교통 경로 ↗</a>`;
+    } else {
+      const stale = leg.key !== legKey(day, li);
+      let auto;
+      if (stale) auto = busy || gmReady ? "경로 계산 중…" : "지도 연결 후 계산돼요";
+      else if (leg.fail) auto = "⚠ 경로를 찾지 못했어요 (페리·항공 구간일 수 있어요)";
+      else auto = `${fmtDur(leg.sec / 60)} · ${fmtKm(leg.m)}`;
+      if (hasManual(leg)) {
+        info = `${minInput(Number(leg.manualMin))}<span class="leg-sub">자동: ${stale || leg.fail ? "-" : fmtDur(leg.sec / 60)}</span>
+          <button class="leg-clear" data-act="leg-auto" title="자동 계산으로 되돌리기" aria-label="자동 계산으로 되돌리기">✕</button>`;
+      } else {
+        info = `<span class="leg-txt">${auto}</span><button class="leg-edit" data-act="leg-manual">시간 수정</button>`;
+      }
+    }
+    return `<li class="leg ${leg.fail && md !== "TRANSIT" && !hasManual(leg) ? "fail" : ""} ${md === "TRANSIT" ? "transit" : ""}" data-leg="${li}" style="--leg-color:${color}">
+      <div class="leg-modes" role="group" aria-label="이동 수단">${modes}</div>
+      <div class="leg-info">${info}</div>
+    </li>`;
+  }
+
   function renderSummary(day) {
     const el = $("#daySummary");
-    if (!day.places.length) { el.innerHTML = ""; return; }
+    if (!day.places.length) { el.innerHTML = syncNote(); return; }
     const s = daySummary(day);
     el.innerHTML = `
       <span>장소 <b>${day.places.length}곳</b></span>
-      <span>${modeOf(day) === "WALK" ? "걷기" : "운전"} <b>${fmtDur(s.drive)}</b> · <b>${fmtKm(s.dist)}</b></span>
+      ${day.legs.length ? `<span>${moveText(s, true)}</span>` : ""}
       <span>일정 종료 <b>${fmtClock(s.end)}</b></span>
-      ${s.lates ? `<span style="color:var(--warn)">⚠ 늦는 곳 ${s.lates}곳</span>` : ""}`;
+      ${s.lates ? `<span style="color:var(--warn)">⚠ 늦는 곳 ${s.lates}곳</span>` : ""}
+      ${syncNote()}`;
   }
 
   function renderOverview() {
     $("#dayHead").innerHTML = "";
-    $("#daySummary").innerHTML = "";
-    const totDrive = trip.days.reduce((a, d) => a + daySummary(d).drive, 0);
-    const totDist = trip.days.reduce((a, d) => a + daySummary(d).dist, 0);
+    $("#daySummary").innerHTML = syncNote();
+    const tot = { byMode: { DRIVE: 0, TRANSIT: 0, WALK: 0 }, count: { DRIVE: 0, TRANSIT: 0, WALK: 0 }, dist: 0, missing: 0 };
+    trip.days.forEach((d) => {
+      const s = daySummary(d);
+      MODE_KEYS.forEach((k) => { tot.byMode[k] += s.byMode[k]; tot.count[k] += s.count[k]; });
+      tot.dist += s.dist; tot.missing += s.missing;
+    });
     $("#places").innerHTML = `
       <li class="overview">
         ${trip.days.map((d, i) => {
@@ -288,10 +444,10 @@
           return `<div class="ov-day" data-goto="${i}">
             <div class="ov-title"><span class="dot" style="background:${colorOf(i)}"></span>Day ${i + 1} · ${esc(fmtDate(d.date))}</div>
             <div class="ov-places">${d.places.length ? d.places.map((p) => esc(p.name)).join(" → ") : "장소 없음"}</div>
-            ${d.places.length ? `<div class="ov-meta">${esc(d.start)} 출발 · ${modeOf(d) === "WALK" ? "걷기" : "운전"} ${fmtDur(s.drive)} (${fmtKm(s.dist)}) · ${fmtClock(s.end)} 종료${s.lates ? ` · <span style="color:var(--warn)">⚠ 늦는 곳 ${s.lates}곳</span>` : ""}</div>` : ""}
+            ${d.places.length ? `<div class="ov-meta">${esc(d.start)} 출발${d.legs.length ? ` · ${moveText(s)}` : ""} · ${fmtClock(s.end)} 종료${s.lates ? ` · <span style="color:var(--warn)">⚠ 늦는 곳 ${s.lates}곳</span>` : ""}</div>` : ""}
           </div>`;
         }).join("")}
-        <div class="ov-meta" style="color:var(--muted)">전체 운전 ${fmtDur(totDrive)} · ${fmtKm(totDist)}</div>
+        <div class="ov-meta" style="color:var(--muted)">전체 ${moveText(tot) || "이동 없음"}</div>
       </li>`;
   }
 
@@ -304,9 +460,10 @@
     u.searchParams.set("destination", ll(ps[ps.length - 1]));
     if (ps[0].placeId) u.searchParams.set("origin_place_id", ps[0].placeId);
     if (ps[ps.length - 1].placeId) u.searchParams.set("destination_place_id", ps[ps.length - 1].placeId);
-    const mid = ps.slice(1, -1).slice(0, 9); // 구글맵 링크는 경유지 9곳까지
-    if (mid.length) u.searchParams.set("waypoints", mid.map(ll).join("|"));
-    u.searchParams.set("travelmode", modeOf(day) === "WALK" ? "walking" : "driving");
+    const md = modeOf(day);
+    const mid = ps.slice(1, -1).slice(0, 9); // 구글맵 링크는 경유지 9곳까지 (대중교통은 경유지 불가)
+    if (mid.length && md !== "TRANSIT") u.searchParams.set("waypoints", mid.map(ll).join("|"));
+    u.searchParams.set("travelmode", { DRIVE: "driving", WALK: "walking", TRANSIT: "transit" }[md]);
     return u.toString();
   }
 
@@ -326,10 +483,11 @@
         const a = day.places[li], b = day.places[li + 1];
         if (!a || !b) return;
         let path;
-        if (leg.poly) path = google.maps.geometry.encoding.decodePath(leg.poly);
+        const routed = legMode(day, leg) !== "TRANSIT" && leg.poly && leg.key === legKey(day, li);
+        if (routed) path = google.maps.geometry.encoding.decodePath(leg.poly);
         else path = [{ lat: a.lat, lng: a.lng }, { lat: b.lat, lng: b.lng }];
         path.forEach((pt) => bounds.extend(pt));
-        const dashed = !leg.poly;
+        const dashed = !routed;
         overlays.push(new google.maps.Polyline({ map, path, strokeColor: "#ffffff", strokeOpacity: dashed ? 0 : 0.9, strokeWeight: 8, zIndex: 1 }));
         overlays.push(new google.maps.Polyline({
           map, path, zIndex: 2,
@@ -384,11 +542,18 @@
   }
 
   /* ---------- 변경 동작 ---------- */
+  // 사용자가 일정을 고쳤을 때
   function changed(day, { reroute = false, fit = false } = {}) {
-    save();
+    if (day) syncLegs(day);
+    save(true);
     render();
     draw(fit);
     if (reroute && day) ensureRoute(day);
+  }
+  // 화면만 바뀔 때 (탭 이동 등)
+  function view(fit = false) {
+    render();
+    draw(fit);
   }
 
   function addPlace(place, dayIndex = active) {
@@ -412,11 +577,12 @@
 
   // 클릭 이벤트 위임
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-tab],[data-act],[data-goto],[data-menu],#menuBtn");
+    const t = e.target.closest("[data-tab],[data-act],[data-goto],[data-menu],[data-legmode],#menuBtn,#saveAllBtn");
     if (!e.target.closest("#menu, #menuBtn")) $("#menu").hidden = true;
     if (!t) return;
 
     if (t.id === "menuBtn") { $("#menu").hidden = !$("#menu").hidden; return; }
+    if (t.id === "saveAllBtn") { saveForAll(); return; }
     if (t.dataset.menu) { $("#menu").hidden = true; menuAction(t.dataset.menu); return; }
 
     if (t.dataset.tab) {
@@ -424,13 +590,17 @@
         const last = trip.days[trip.days.length - 1];
         trip.days.push(newDay(addDays(last?.date, 1)));
         active = trip.days.length - 1;
-      } else active = Number(t.dataset.tab);
+        focusId = null;
+        changed(curDay(), { fit: true });
+        return;
+      }
+      active = Number(t.dataset.tab);
       focusId = null;
       infoWin?.close();
-      changed(curDay(), { fit: true });
+      view(true);
       return;
     }
-    if (t.dataset.goto) { active = Number(t.dataset.goto); changed(curDay(), { fit: true }); return; }
+    if (t.dataset.goto) { active = Number(t.dataset.goto); view(true); return; }
 
     const day = curDay();
     const act = t.dataset.act;
@@ -439,6 +609,27 @@
       trip.days.splice(active, 1);
       active = Math.min(active, trip.days.length - 1);
       changed(curDay(), { fit: true });
+      return;
+    }
+    // 구간(장소 사이) 이동 수단·시간
+    const legEl = t.closest(".leg");
+    if (legEl && day) {
+      const leg = day.legs[Number(legEl.dataset.leg)];
+      if (!leg) return;
+      if (t.dataset.legmode) {
+        if (legMode(day, leg) === t.dataset.legmode) return;
+        leg.mode = t.dataset.legmode;
+        delete leg.manualMin; // 직접 입력한 시간은 이전 수단 기준이라 지움
+        changed(day, { reroute: true });
+      } else if (act === "leg-manual") {
+        leg.manualMin = leg.key === legKey(day, Number(legEl.dataset.leg)) && !leg.fail ? Math.round((leg.sec || 0) / 60) : 0;
+        changed(day);
+        const inp = document.querySelector(`.leg[data-leg="${legEl.dataset.leg}"] input[data-legmin]`);
+        inp?.focus(); inp?.select();
+      } else if (act === "leg-auto") {
+        delete leg.manualMin;
+        changed(day);
+      }
       return;
     }
     const li = t.closest(".place");
@@ -454,10 +645,30 @@
   document.addEventListener("change", (e) => {
     const t = e.target;
     const day = curDay();
-    if (t.id === "tripTitle") { trip.title = t.value.trim() || "일본 여행"; save(); document.title = trip.title; return; }
+    if (t.id === "tripTitle") { trip.title = t.value.trim() || "일본 여행"; save(true); document.title = trip.title; render(); return; }
+    if (t.dataset.legmin !== undefined && day) {
+      const leg = day.legs[Number(t.closest(".leg").dataset.leg)];
+      if (!leg) return;
+      if (t.value.trim() === "") delete leg.manualMin;
+      else leg.manualMin = Math.max(0, Math.round(Number(t.value) || 0));
+      changed(day);
+      return;
+    }
+    if (t.dataset.day === "mode" && day) {
+      const prev = modeOf(day), next = t.value;
+      if (!MODES[next] || next === prev) return;
+      const all = day.legs.length > 0 && confirm(`이 날의 모든 구간을 ${MODES[next].icon} ${MODES[next].label}(으)로 바꿀까요?\n(취소하면 지금 구간은 그대로 두고, 새로 생기는 구간에만 적용돼요)`);
+      day.legs.forEach((l) => {
+        if (all) { l.mode = next; if (next !== "TRANSIT") delete l.manualMin; }
+        else l.mode = legMode(day, l); // 기존 구간은 지금 수단으로 고정
+      });
+      day.mode = next;
+      changed(day, { reroute: true });
+      return;
+    }
     if (t.dataset.day && day) {
       day[t.dataset.day] = t.value;
-      changed(day, { reroute: t.dataset.day === "mode" });
+      changed(day);
       return;
     }
     if (t.dataset.p && day) {
@@ -501,7 +712,7 @@
   function menuAction(a) {
     if (a === "sample") {
       if (trip.days.some((d) => d.places.length) && !confirm("지금 일정을 예시 일정(간사이 3일)으로 바꿀까요?")) return;
-      trip = sampleTrip(); active = 0; focusId = null;
+      trip = migrate(sampleTrip()); active = 0; focusId = null;
       changed(curDay(), { fit: true });
       trip.days.forEach((d) => ensureRoute(d));
     } else if (a === "export") {
@@ -512,13 +723,13 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } else if (a === "bundled") {
       if (!confirm("이 기기에서 바꾼 내용을 지우고 공유된 기본 일정으로 되돌릴까요?")) return;
-      loadBundled().then((b) => {
-        if (!b) { toast("공유된 기본 일정이 없어요"); return; }
-        trip = b; active = 0; focusId = null;
-        changed(curDay(), { fit: true });
-        trip.days.forEach((d) => ensureRoute(d));
+      fetchLatest().then((b) => {
+        if (!b) { toast("공유된 기본 일정을 불러오지 못했어요"); return; }
+        adopt(b);
         toast("기본 일정으로 되돌렸어요");
       });
+    } else if (a === "token") {
+      openTokenDialog();
     } else if (a === "import") {
       $("#importFile").click();
     } else if (a === "key") {
@@ -536,8 +747,7 @@
     try {
       const t = JSON.parse(await f.text());
       if (!Array.isArray(t.days) || !t.days.length) throw new Error();
-      t.days.forEach((d) => { d.id ||= uid(); d.places ||= []; d.legs ||= []; d.places.forEach((p) => (p.id ||= uid())); });
-      trip = t; active = 0; focusId = null;
+      trip = migrate(t); active = 0; focusId = null;
       changed(curDay(), { fit: true });
       trip.days.forEach((d) => ensureRoute(d));
       toast("일정을 불러왔어요");
@@ -675,6 +885,191 @@
     return { title: "간사이 3일 자동차 여행", days: [d1, d2, d3] };
   }
 
+  /* ---------- 공유 일정 받기 / 모두에게 저장 (GitHub) ---------- */
+  const getToken = () => (safeGet(TOKEN_STORE) || "").trim();
+
+  // 공유 일정으로 교체 (이 기기의 변경 없음 상태)
+  function adopt(t) {
+    trip = migrate(t);
+    meta = { baseUpdatedAt: t.updatedAt || "", dirty: false, skip: "" };
+    if (active >= trip.days.length) active = 0;
+    focusId = null;
+    infoWin?.close();
+    save();
+    document.title = trip.title;
+    render();
+    draw(true);
+    trip.days.forEach((d) => ensureRoute(d));
+  }
+
+  // 비교용: 일정 내용만 (경로 캐시 제외)
+  const sig = (t) => JSON.stringify([t.title, t.days.map((d) => [d.date, d.start, modeOf(d), d.note || "",
+    d.places.map((p) => [p.name, p.lat, p.lng, Number(p.stay) || 0, p.fixed || "", p.memo || ""]),
+    d.legs.map((l) => [legMode(d, l), hasManual(l) ? Number(l.manualMin) : null])])]);
+
+  // 페이지를 열 때: 공유된 최신 일정과 이 기기의 일정을 맞춤
+  async function syncFromShared() {
+    const remote = await fetchLatest();
+    if (!remote) return;
+    migrate(remote);
+    const rt = remote.updatedAt || "";
+    if (!saved || saved.title === SAMPLE_TITLE) { adopt(remote); return; }
+    if (!hadMeta) {
+      // 이 기능 이전부터 쓰던 기기: 내용이 같으면 공유본으로, 다르면 '고친 내용 있음'으로
+      if (sig(trip) === sig(remote)) { adopt(remote); return; }
+      meta.dirty = true; saveMeta(); render();
+    }
+    const base = meta.baseUpdatedAt || "";
+    if (rt === base || (rt && base && rt < base)) return; // 이미 최신 (Pages 캐시가 더 옛것일 수도)
+    if (!rt) return; // 공유본에 저장 시각이 없으면 비교 불가 → 이 기기 것 유지
+    if (!meta.dirty) { adopt(remote); toast("새로 저장된 일정을 불러왔어요"); return; }
+    if (meta.skip === rt) return;
+    const take = await choose("일정이 새로 저장됐어요",
+      "다른 기기에서 일정이 업데이트됐어요. 이 기기에서 고친 내용도 있어요. 어느 쪽을 쓸까요?",
+      [{ v: "remote", label: "새 일정 불러오기", primary: true }, { v: "local", label: "이 기기 것 유지" }]);
+    if (take === "remote") { adopt(remote); toast("새 일정을 불러왔어요"); }
+    else { meta.skip = rt; saveMeta(); }
+  }
+
+  const b64encode = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  };
+  const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(String(b64).replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+  const ghHeaders = (token) => ({ Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, "X-GitHub-Api-Version": "2022-11-28" });
+  function ghError(status, writing = false) {
+    if (status === 401) return new Error("토큰이 맞지 않거나 만료됐어요. '저장 권한 설정'에서 다시 넣어 주세요");
+    if (status === 403 || status === 404) return new Error(writing ? "토큰에 쓰기 권한이 없어요 (Contents: Read and write 필요)" : "토큰으로 이 저장소를 볼 수 없어요 (okinawa_trip 저장소 선택 확인)");
+    return new Error(`GitHub 응답 ${status}`);
+  }
+  async function ghGet(token) {
+    const r = await fetch(`${GH_API}?ref=${GH.branch}`, { headers: ghHeaders(token), cache: "no-store" });
+    if (!r.ok) throw ghError(r.status);
+    const j = await r.json();
+    let t = null;
+    try { t = JSON.parse(b64decode(j.content)); } catch { /* 형식 오류 */ }
+    return { sha: j.sha, trip: t };
+  }
+
+  let savingAll = false;
+  async function saveForAll(force = false) {
+    const token = getToken();
+    if (!token) { openTokenDialog(); return; }
+    if (savingAll) return;
+    savingAll = true;
+    const btn = $("#saveAllBtn");
+    btn.disabled = true; btn.textContent = "저장 중…";
+    try {
+      const cur = await ghGet(token);
+      const rt = cur.trip?.updatedAt || "";
+      if (!force && rt !== (meta.baseUpdatedAt || "")) { await onConflict(cur.trip); return; }
+      const updatedAt = new Date().toISOString();
+      const startEdits = editCount;
+      const out = { ...trip, updatedAt };
+      const r = await fetch(GH_API, {
+        method: "PUT",
+        headers: { ...ghHeaders(token), "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "일정 업데이트 (웹에서 저장)", content: b64encode(JSON.stringify(out, null, 1)), sha: cur.sha, branch: GH.branch }),
+      });
+      if (r.status === 409 || r.status === 422) { await onConflict(null); return; }
+      if (!r.ok) throw ghError(r.status, true);
+      trip.updatedAt = updatedAt;
+      meta = { baseUpdatedAt: updatedAt, dirty: editCount !== startEdits, skip: "" };
+      save();
+      render();
+      toast("저장했어요. 다른 기기에는 1~2분 뒤 보여요.");
+    } catch (e) {
+      console.error(e);
+      toast(`저장하지 못했어요: ${e.message}`);
+    } finally {
+      savingAll = false;
+      btn.disabled = false; btn.textContent = "모두에게 저장";
+    }
+  }
+
+  // 다른 곳에서 먼저 저장된 경우
+  async function onConflict(remoteTrip) {
+    const v = await choose("일정이 먼저 바뀌었어요",
+      "다른 기기(또는 다른 창)에서 일정이 먼저 저장됐어요. 어떻게 할까요?",
+      [{ v: "reload", label: "최신 일정 불러오기" }, { v: "overwrite", label: "내 일정으로 덮어쓰기", primary: true }, { v: "", label: "취소" }]);
+    if (v === "reload") {
+      let t = remoteTrip;
+      if (!t) { try { t = (await ghGet(getToken())).trip; } catch { t = await fetchLatest(); } }
+      if (t && Array.isArray(t.days)) { adopt(t); toast("최신 일정을 불러왔어요"); } else toast("최신 일정을 불러오지 못했어요");
+    } else if (v === "overwrite") {
+      savingAll = false;
+      await saveForAll(true);
+    }
+  }
+
+  /* ---------- 대화상자 ---------- */
+  const dlg = $("#dlg");
+  function openDialog(html) {
+    dlg.innerHTML = `<div class="dlg-body">${html}</div>`;
+    if (!dlg.open) dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+    return dlg;
+  }
+  function closeDialog() { dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) closeDialog(); });
+
+  // 버튼 여러 개 중 고르기 → 고른 값 (닫으면 "")
+  function choose(title, text, buttons) {
+    return new Promise((resolve) => {
+      openDialog(`<h2>${esc(title)}</h2><p>${esc(text)}</p>
+        <div class="dlg-actions">${buttons.map((b) => `<button class="btn ${b.primary ? "primary" : ""}" data-choose="${esc(b.v)}">${esc(b.label)}</button>`).join("")}</div>`);
+      const done = (v) => { dlg.removeEventListener("close", onClose); dlg.removeEventListener("click", onClick); resolve(v); };
+      const onClose = () => done("");
+      const onClick = (e) => { const b = e.target.closest("[data-choose]"); if (b) { dlg.removeEventListener("close", onClose); closeDialog(); done(b.dataset.choose); } };
+      dlg.addEventListener("close", onClose);
+      dlg.addEventListener("click", onClick);
+    });
+  }
+
+  function openTokenDialog(msg = "") {
+    const has = !!getToken();
+    openDialog(`
+      <h2>저장 권한 설정</h2>
+      <p>여기서 고친 일정을 가족 모두에게 보여 주려면 GitHub 토큰이 필요해요. <b>일정 주인만</b> 하면 돼요. 토큰은 이 브라우저에만 저장되고, 어디에도 올라가지 않아요.</p>
+      <ol>
+        <li>github.com 로그인 → 오른쪽 위 프로필 사진 → <b>Settings</b></li>
+        <li>왼쪽 맨 아래 <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+        <li>이름은 아무거나, 만료일은 여행이 끝난 뒤로 (예: 2027-03-31)</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>${esc(GH.repo)}</b></li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+        <li><b>Generate token</b> → 나온 토큰(github_pat_…)을 복사해 아래에 붙여넣기</li>
+      </ol>
+      ${has ? `<p class="ok">✓ 이 기기에 토큰이 저장돼 있어요. 새 토큰을 넣으면 바뀌어요.</p>` : ""}
+      <div class="row">
+        <input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" />
+        <button class="btn primary" id="tokenSave">저장</button>
+      </div>
+      <div class="err" id="tokenErr">${esc(msg)}</div>
+      <div class="dlg-actions">
+        ${has ? `<button class="btn ghost-danger" id="tokenClear">토큰 지우기</button>` : ""}
+        <span class="spacer"></span>
+        <button class="btn" data-close>닫기</button>
+      </div>`);
+    $("#tokenSave").onclick = async () => {
+      const k = $("#tokenInput").value.trim();
+      if (!k) return;
+      const btn = $("#tokenSave");
+      btn.disabled = true; btn.textContent = "확인 중…";
+      try {
+        await ghGet(k); // 읽기 권한 확인
+        safeSet(TOKEN_STORE, k);
+        closeDialog();
+        renderSync();
+        toast("저장 권한을 설정했어요. 이제 '모두에게 저장'을 쓸 수 있어요");
+      } catch (e) {
+        $("#tokenErr").textContent = e.message === "Failed to fetch" ? "GitHub에 연결하지 못했어요. 잠시 뒤 다시 해 주세요" : e.message;
+      } finally { btn.disabled = false; btn.textContent = "저장"; }
+    };
+    const clr = $("#tokenClear");
+    if (clr) clr.onclick = () => { safeSet(TOKEN_STORE, null); closeDialog(); renderSync(); toast("이 기기에서 토큰을 지웠어요"); };
+  }
+
   /* ---------- 기타 ---------- */
   let toastTimer;
   function toast(msg) {
@@ -687,13 +1082,7 @@
 
   /* ---------- 시작 ---------- */
   (async () => {
-  // 저장된 일정이 없거나 예시 일정뿐이면, 함께 올려 둔 기본 일정을 연다
-  if (!saved || saved.title === "간사이 3일 자동차 여행") {
-    const b = await loadBundled();
-    if (b) { trip = b; save(); }
-  }
-  document.title = trip.title;
-  render();
+  if (saved && saved.title !== SAMPLE_TITLE) { document.title = trip.title; render(); }
   const cfgKey = (window.APP_CONFIG?.GOOGLE_MAPS_API_KEY || "").trim();
   apiKey = cfgKey || safeGet(KEY_STORE) || "";
   if (!apiKey) {
@@ -707,5 +1096,9 @@
     loadGoogle(apiKey);
     initMap().catch((e) => { console.error(e); showKeySetup(`지도를 불러오지 못했어요: ${e.message}`); });
   }
+  // 공유된 최신 일정 확인 (없거나 실패하면 이 기기의 일정 그대로)
+  await syncFromShared();
+  document.title = trip.title;
+  render();
   })();
 })();

@@ -48,7 +48,12 @@ button { cursor: pointer; }
   font-size: 20px; font-weight: 700; padding: 4px 6px; border-radius: 8px;
 }
 .trip-title:hover, .trip-title:focus { background: var(--bg); outline: none; }
-.head-actions { position: relative; }
+.head-actions { position: relative; display: flex; align-items: center; gap: 6px; }
+.save-all { height: 36px; white-space: nowrap; }
+.save-all[hidden] { display: none; }
+.save-all:disabled { opacity: .6; cursor: default; }
+.sync-note { font-size: 12px; color: var(--muted); align-self: center; }
+.sync-note::before { content: "● "; color: var(--warn); }
 .icon-btn {
   border: 1px solid var(--line); background: var(--panel);
   width: 36px; height: 36px; border-radius: 10px; font-size: 18px; line-height: 1;
@@ -142,15 +147,41 @@ button { cursor: pointer; }
 .mini:disabled { opacity: .25; cursor: default; }
 
 .leg {
-  display: flex; align-items: center; gap: 8px; padding: 6px 0 6px 26px;
-  font-size: 13px; color: var(--muted); position: relative; min-height: 34px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 0 6px 44px;
+  font-size: 13px; color: var(--muted); position: relative; min-height: 38px;
 }
 .leg::before {
   content: ""; position: absolute; left: 28px; top: 0; bottom: 0; width: 3px;
   background: var(--leg-color, var(--line)); border-radius: 2px; opacity: .6;
 }
-.leg span { padding-left: 18px; }
-.leg.fail span { color: var(--warn); }
+.leg.transit::before {
+  background: repeating-linear-gradient(to bottom, var(--leg-color, var(--line)) 0 5px, transparent 5px 9px);
+}
+.leg.fail .leg-txt { color: var(--warn); }
+.leg-modes { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+.leg-modes button {
+  border: 0; background: var(--panel); width: 30px; height: 26px; padding: 0; font-size: 14px;
+  opacity: .45; filter: grayscale(1);
+}
+.leg-modes button + button { border-left: 1px solid var(--line); }
+.leg-modes button.on { opacity: 1; filter: none; background: var(--bg); }
+.leg-modes button:hover { opacity: 1; }
+.leg-info { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.leg-txt { color: var(--text); }
+.leg-min { display: inline-flex; align-items: center; gap: 4px; color: var(--text); }
+.leg-min input {
+  width: 58px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px;
+  padding: 3px 6px; font-size: 13px; color: var(--text);
+}
+.leg-warn { color: var(--warn); }
+.leg-sub { font-size: 12px; }
+.leg-link { color: var(--muted); font-size: 12px; }
+.leg-edit, .leg-clear {
+  border: 0; background: none; color: var(--muted); font-size: 12px; padding: 2px 4px; border-radius: 4px;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.leg-clear { text-decoration: none; }
+.leg-edit:hover, .leg-clear:hover { background: var(--bg); color: var(--text); }
 
 .empty { text-align: center; color: var(--muted); padding: 32px 16px; font-size: 14px; line-height: 1.7; }
 
@@ -204,6 +235,23 @@ button { cursor: pointer; }
 .setup .row { display: flex; gap: 8px; }
 .setup input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); }
 .setup .err { color: var(--accent); font-size: 13px; margin-top: 10px; }
+
+/* 대화상자 */
+.dlg {
+  border: 1px solid var(--line); border-radius: 16px; padding: 0; background: var(--panel); color: var(--text);
+  max-width: min(480px, calc(100% - 24px)); width: 100%; box-shadow: var(--shadow);
+}
+.dlg::backdrop { background: rgba(0, 0, 0, .35); }
+.dlg-body { padding: 22px; line-height: 1.6; }
+.dlg h2 { margin: 0 0 8px; font-size: 18px; }
+.dlg p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+.dlg ol { margin: 0 0 14px; padding-left: 20px; font-size: 14px; }
+.dlg .row { display: flex; gap: 8px; }
+.dlg input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--panel); color: var(--text); }
+.dlg .err { color: var(--accent); font-size: 13px; margin-top: 8px; min-height: 1em; }
+.dlg .err:empty { display: none; }
+.dlg .ok { color: #2f855a; }
+.dlg-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px; }
 
 .iw { font-family: "Noto Sans KR", sans-serif; color: #1f1d1a; max-width: 240px; }
 .iw b { display: block; font-size: 14px; margin-bottom: 2px; }
