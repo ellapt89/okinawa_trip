@@ -10,6 +10,12 @@
   const KEY_STORE = "jtm.apiKey";
   const COLORS = ["#E4572E", "#2E86AB", "#3BB273", "#8E44AD", "#E09F3E", "#D1495B", "#1B998B", "#5C6BC0", "#6D597A", "#00798C"];
   const ALL = -1;
+  const CHECK = -2; // 준비물 탭
+  const EDIT_STORE = "jtm.editMode";
+  const CHECKS_STORE = "jtm.checks";     // 준비물 체크(이 기기만)
+  const CHANGED_STORE = "jtm.changed";   // 새로 바뀐 장소 표시
+  const WEATHER_STORE = "jtm.weather";
+  const TAGS = { baby: "👶 수유실", wc: "🚻 화장실 편함", parking: "🅿️ 주차 쉬움" };
   // 모두에게 저장: 이 저장소의 trip.json을 GitHub API로 커밋
   const GH = { owner: "ellapt89", repo: "okinawa_trip", branch: "main", path: "trip.json" };
   const GH_API = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
@@ -149,7 +155,8 @@
     return (await get(`${GH_API}?ref=${GH.branch}`, { headers })) || (await get("trip.json", { cache: "no-cache" }));
   }
   const colorOf = (i) => COLORS[i % COLORS.length];
-  const curDay = () => (active === ALL ? null : trip.days[active]);
+  const curDay = () => (active < 0 ? null : trip.days[active]);
+  let editMode = safeGet(EDIT_STORE) === "1";
 
   /* ---------- 일정 계산 ---------- */
   function schedule(day) {
@@ -237,7 +244,7 @@
       routing.delete(day.id);
       render();
       // 경로가 새로 나오면 그날(또는 전체) 동선이 한눈에 보이게 맞춤
-      draw(active === ALL || trip.days[active] === day);
+      draw(active < 0 || trip.days[active] === day);
     }
     return ok;
   }
@@ -294,11 +301,17 @@
 
   /* ---------- 패널 렌더 ---------- */
   function render() {
+    document.body.classList.toggle("edit-mode", editMode);
+    document.body.classList.toggle("view-mode", !editMode);
     $("#tripTitle").value = trip.title;
+    $("#tripTitle").readOnly = !editMode;
+    $("#modeBtn").innerHTML = editMode ? "✓ 완료" : "✎ 편집";
+    $("#modeBtn").classList.toggle("primary", editMode);
     renderSync();
     renderTabs();
     const day = curDay();
-    $("#addBox").style.display = day ? "" : "none";
+    $("#addBox").style.display = day && editMode ? "" : "none";
+    if (active === CHECK) { renderChecklist(); return; }
     if (!day) { renderOverview(); return; }
     renderDayHead(day);
     renderPlaces(day);
@@ -308,30 +321,35 @@
   // 저장 상태: 토큰이 있으면 '모두에게 저장' 버튼, 공유본과 다르면 '이 기기에만 저장됨'
   function renderSync() {
     const btn = $("#saveAllBtn");
-    btn.hidden = !getToken();
+    btn.hidden = !getToken() || !editMode;
     btn.classList.toggle("primary", meta.dirty);
   }
-  const syncNote = () => (meta.dirty ? `<span class="sync-note" title="'모두에게 저장' 전까지는 이 기기에서만 보여요">이 기기에만 저장됨</span>` : "");
+  const syncNote = () => (meta.dirty && editMode ? `<span class="sync-note" title="'모두에게 저장' 전까지는 이 기기에서만 보여요">이 기기에만 저장됨</span>` : "");
 
   function renderTabs() {
     const tabs = [`<button class="tab ${active === ALL ? "active" : ""}" data-tab="${ALL}">전체</button>`];
     trip.days.forEach((d, i) => {
-      tabs.push(`<button class="tab ${active === i ? "active" : ""}" data-tab="${i}"><span class="dot" style="background:${colorOf(i)}"></span>Day ${i + 1} <small>${esc(fmtDate(d.date))}</small></button>`);
+      const isToday = d.date === nowJST().date;
+      tabs.push(`<button class="tab ${active === i ? "active" : ""} ${isToday ? "today-tab" : ""}" data-tab="${i}"><span class="dot" style="background:${colorOf(i)}"></span>${isToday ? "오늘 · " : ""}Day ${i + 1} <small>${esc(fmtDate(d.date))}</small>${hasChanged(d) ? `<span class="chg-dot" title="새로 바뀐 곳 있음"></span>` : ""}</button>`);
     });
-    tabs.push(`<button class="tab add" data-tab="add">+ 일자 추가</button>`);
+    tabs.push(`<button class="tab ${active === CHECK ? "active" : ""}" data-tab="check">🧳 준비물</button>`);
+    if (editMode) tabs.push(`<button class="tab add" data-tab="add">+ 일자 추가</button>`);
     $("#tabs").innerHTML = tabs.join("");
     $("#tabs .tab.active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
   function renderDayHead(day) {
     const i = active;
-    $("#dayHead").innerHTML = `
+    let w = weatherText(day.date);
+    if ((weatherOf(day.date)?.rain ?? 0) >= 50) w += `<span class="rain-alert">☔ 비 예보 · ${day.places.some((p) => p.rain) ? "카드의 '비 올 때 대안'을 확인하세요" : "실내 대안을 생각해 두세요"}</span>`;
+    const top = `
       <div class="day-row">
         <div class="day-name"><span class="dot" style="background:${colorOf(i)}"></span>Day ${i + 1}</div>
         <span class="spacer"></span>
         ${day.places.length >= 2 ? `<a class="btn" href="${gmapsLink(day)}" target="_blank" rel="noopener">구글맵 길안내 ↗</a>` : ""}
-        ${trip.days.length > 1 ? `<button class="btn ghost-danger" data-act="del-day">일자 삭제</button>` : ""}
-      </div>
+        ${editMode && trip.days.length > 1 ? `<button class="btn ghost-danger" data-act="del-day">일자 삭제</button>` : ""}
+      </div>`;
+    const info = editMode ? `
       <div class="day-row">
         <label class="field">날짜 <input type="date" data-day="date" value="${esc(day.date)}"></label>
         <label class="field">출발 시간 <input type="time" data-day="start" value="${esc(day.start)}"></label>
@@ -339,7 +357,10 @@
           ${MODE_KEYS.map((k) => `<option value="${k}" ${modeOf(day) === k ? "selected" : ""}>${MODES[k].icon} ${MODES[k].label}</option>`).join("")}
         </select></label>
       </div>
-      ${day.note ? `<p class="day-note">${esc(day.note)}</p>` : ""}`;
+      ${w ? `<div class="day-weather">${w}</div>` : ""}` : `
+      <div class="day-info"><b>${esc(fmtDate(day.date))}</b> · ${esc(day.start)} 출발 · ${MODES[modeOf(day)].icon} ${MODES[modeOf(day)].label}</div>
+      ${w ? `<div class="day-weather">${w}</div>` : ""}`;
+    $("#dayHead").innerHTML = top + info + (day.note ? `<p class="day-note">${esc(day.note)}</p>` : "");
   }
 
   function renderPlaces(day) {
@@ -352,27 +373,37 @@
     const color = colorOf(active);
     const busy = routing.has(day.id);
     const html = [];
+    const todayCard = renderToday(day, sch);
+    if (todayCard) html.push(todayCard);
+    const rainy = (weatherOf(day.date)?.rain ?? 0) >= 50;
     day.places.forEach((p, i) => {
-      if (i > 0) html.push(legRow(day, i - 1, color, busy));
+      if (i > 0) html.push(legRow(day, i - 1, color, busy, sch));
       const s = sch[i];
       const badges = [];
+      if (p.critical && p.fixed) badges.push(`<span class="badge crit">⏰ ${esc(p.fixed)} 꼭</span>`);
       if (s.late > 0) badges.push(`<span class="badge warn">희망보다 ${fmtDur(s.late)} 늦음</span>`);
       if (s.wait > 0) badges.push(`<span class="badge wait">${fmtDur(s.wait)} 여유</span>`);
+      const hi = hoursIssue(day, p, s);
+      if (hi) badges.push(`<span class="badge warn" title="${esc(hi.text)}">⚠ 영업시간 확인</span>`);
+      if (napOverlap(s.arrive, s.depart)) badges.push(`<span class="badge nap">😴 낮잠 시간</span>`);
+      const chg = isChanged(p.id);
       html.push(`
-        <li class="place ${focusId === p.id ? "focus" : ""}" data-id="${p.id}">
-          <div class="num" style="background:${color}" title="끌어서 순서 바꾸기" draggable="true">${i + 1}</div>
+        <li class="place ${focusId === p.id ? "focus" : ""} ${chg ? "changed" : ""}" data-id="${p.id}">
+          <div class="num" style="background:${color}" title="${editMode ? "끌어서 순서 바꾸기" : ""}" ${editMode ? 'draggable="true"' : ""}>${i + 1}</div>
           <div class="p-main">
-            <div class="p-name" title="눌러서 자세히 보기·수정">${esc(p.name)}</div>
-            ${p.address ? `<div class="p-addr">${esc(p.address)}</div>` : ""}
+            <div class="p-name" title="눌러서 자세히 보기">${chg ? `<span class="chg-label">바뀜</span>` : ""}${esc(p.name)}</div>
+            <div class="p-time"><span class="range">${fmtClock(s.arrive)} – ${fmtClock(s.depart)}</span>${badges.join("")}</div>
+            ${p.tags?.length ? `<div class="p-tags">${p.tags.filter((t) => TAGS[t]).map((t) => `<span>${TAGS[t]}</span>`).join("")}</div>` : ""}
+            ${p.address && editMode ? `<div class="p-addr">${esc(p.address)}</div>` : ""}
             ${p.ja?.addr ? `<button class="p-ja" data-act="ja-big" lang="ja" title="큰 글자로 보기">🇯🇵 ${esc(p.ja.addr)}</button>` : ""}
             ${p.memo ? `<div class="p-memo">${esc(p.memo)}</div>` : ""}
-            <div class="p-time"><span class="range">${fmtClock(s.arrive)} – ${fmtClock(s.depart)}</span>${badges.join("")}</div>
-            <div class="p-inputs">
+            ${p.rain ? `<div class="p-rain ${rainy ? "on" : ""}">☔ ${rainy ? "비 예보 · " : "비 오면 "}${esc(p.rain)}</div>` : ""}
+            <div class="p-inputs edit-only">
               <label class="field">머무는 시간 <input type="number" min="0" step="10" inputmode="numeric" data-p="stay" value="${Number(p.stay) || 0}"><span class="unit">분</span></label>
               <label class="field">희망 도착 <input type="time" data-p="fixed" value="${esc(p.fixed || "")}"></label>
             </div>
           </div>
-          <div class="p-actions">
+          <div class="p-actions edit-only">
             <button class="mini" data-act="up" aria-label="위로" ${i === 0 ? "disabled" : ""}>▲</button>
             <button class="mini" data-act="down" aria-label="아래로" ${i === day.places.length - 1 ? "disabled" : ""}>▼</button>
             <button class="mini" data-act="del" aria-label="삭제">✕</button>
@@ -382,10 +413,24 @@
     list.innerHTML = html.join("");
   }
 
-  function legRow(day, li, color, busy) {
+  function legRow(day, li, color, busy, sch) {
     const leg = day.legs[li];
     const md = legMode(day, leg);
     const a = day.places[li], b = day.places[li + 1];
+    const napMove = sch && napOverlap(sch[li].depart, sch[li].depart + legMin(day, leg)) ? `<span class="leg-nap">😴 낮잠 이동</span>` : "";
+    if (!editMode) {
+      // 보기 모드: 수단 아이콘 + 시간만
+      let txt;
+      if (md === "TRANSIT") txt = hasManual(leg) ? fmtDur(Number(leg.manualMin)) : "시간 미정";
+      else if (hasManual(leg)) txt = fmtDur(Number(leg.manualMin));
+      else if (leg.key !== legKey(day, li)) txt = "계산 중…";
+      else if (leg.fail) txt = "경로 없음";
+      else txt = `${fmtDur(leg.sec / 60)} · ${fmtKm(leg.m)}`;
+      return `<li class="leg view ${md === "TRANSIT" ? "transit" : ""}" data-leg="${li}" style="--leg-color:${color}">
+        <span class="leg-ic">${MODES[md].icon}</span><span class="leg-txt">${txt}</span>${napMove}
+        ${md === "TRANSIT" ? `<a class="leg-link" href="https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=transit" target="_blank" rel="noopener">대중교통 경로 ↗</a>` : ""}
+      </li>`;
+    }
     const modes = MODE_KEYS.map((k) => `<button class="${k === md ? "on" : ""}" data-legmode="${k}" title="${MODES[k].label}" aria-label="${MODES[k].label}" aria-pressed="${k === md}">${MODES[k].icon}</button>`).join("");
     const minInput = (val, ph = "") => `<label class="leg-min"><input type="number" min="0" step="5" inputmode="numeric" data-legmin value="${val}" placeholder="${ph}" aria-label="이동 시간(분)">분</label>`;
     let info;
@@ -413,7 +458,7 @@
     }
     return `<li class="leg ${leg.fail && md !== "TRANSIT" && !hasManual(leg) ? "fail" : ""} ${md === "TRANSIT" ? "transit" : ""}" data-leg="${li}" style="--leg-color:${color}">
       <div class="leg-modes" role="group" aria-label="이동 수단">${modes}</div>
-      <div class="leg-info">${info}</div>
+      <div class="leg-info">${info}${napMove}</div>
     </li>`;
   }
 
@@ -438,12 +483,26 @@
       MODE_KEYS.forEach((k) => { tot.byMode[k] += s.byMode[k]; tot.count[k] += s.count[k]; });
       tot.dist += s.dist; tot.missing += s.missing;
     });
+    const now = nowJST();
+    const first = trip.days[0]?.date, last = trip.days[trip.days.length - 1]?.date;
+    let banner = "";
+    if (first && now.date < first) {
+      const dd = Math.round((new Date(first + "T00:00") - new Date(now.date + "T00:00")) / 86400000);
+      banner = `<div class="ov-banner">✈️ 여행까지 <b>D-${dd}</b> · ${esc(fmtDate(first))} 출발</div>`;
+    } else if (first && now.date <= last) {
+      const ti = trip.days.findIndex((d) => d.date === now.date);
+      if (ti >= 0) banner = `<div class="ov-banner" data-goto="${ti}">🧭 오늘은 <b>Day ${ti + 1}</b> · 눌러서 오늘 일정 보기</div>`;
+    }
     $("#places").innerHTML = `
       <li class="overview">
+        ${banner}
         ${trip.days.map((d, i) => {
           const s = daySummary(d);
+          const crit = d.places.filter((p) => p.critical && p.fixed).map((p) => `⏰ ${esc(p.fixed)} ${esc(p.name)}`);
+          const w = weatherText(d.date, true);
           return `<div class="ov-day" data-goto="${i}">
-            <div class="ov-title"><span class="dot" style="background:${colorOf(i)}"></span>Day ${i + 1} · ${esc(fmtDate(d.date))}</div>
+            <div class="ov-title"><span class="dot" style="background:${colorOf(i)}"></span>Day ${i + 1} · ${esc(fmtDate(d.date))}${d.date === now.date ? ` <span class="badge crit">오늘</span>` : ""}${hasChanged(d) ? `<span class="chg-dot"></span>` : ""}${w ? `<span class="ov-w">${w}</span>` : ""}</div>
+            ${crit.length ? `<div class="ov-crit">${crit.join(" · ")}</div>` : ""}
             <div class="ov-places">${d.places.length ? d.places.map((p) => esc(p.name)).join(" → ") : "장소 없음"}</div>
             ${d.places.length ? `<div class="ov-meta">${esc(d.start)} 출발${d.legs.length ? ` · ${moveText(s)}` : ""} · ${fmtClock(s.end)} 종료${s.lates ? ` · <span style="color:var(--warn)">⚠ 늦는 곳 ${s.lates}곳</span>` : ""}</div>` : ""}
           </div>`;
@@ -473,7 +532,7 @@
     if (!gmReady) return;
     overlays.forEach((o) => (o.setMap ? o.setMap(null) : (o.map = null)));
     overlays = [];
-    const show = active === ALL ? trip.days.map((_, i) => i) : [active];
+    const show = active < 0 ? trip.days.map((_, i) => i) : [active];
     const bounds = new google.maps.LatLngBounds();
     let any = false;
 
@@ -500,11 +559,11 @@
         const el = document.createElement("div");
         el.className = "pin";
         el.style.background = color;
-        el.innerHTML = `<span>${active === ALL ? `${di + 1}-${pi + 1}` : pi + 1}</span>`;
-        if (active === ALL) { el.style.width = el.style.height = "34px"; }
+        el.innerHTML = `<span>${active < 0 ? `${di + 1}-${pi + 1}` : pi + 1}</span>`;
+        if (active < 0) { el.style.width = el.style.height = "34px"; }
         const m = new AdvancedMarker({ map, position: { lat: p.lat, lng: p.lng }, content: el, title: p.name, zIndex: 10 + pi });
         m.addListener("click", () => {
-          if (active === ALL) { active = di; render(); draw(true); }
+          if (active < 0) { active = di; render(); draw(true); }
           focusPlace(p.id, true);
         });
         overlays.push(m);
@@ -558,7 +617,7 @@
   }
 
   function addPlace(place, dayIndex = active) {
-    if (dayIndex === ALL) dayIndex = 0;
+    if (dayIndex < 0) dayIndex = 0;
     const day = trip.days[dayIndex];
     day.places.push({ id: uid(), stay: 60, fixed: "", ...place });
     active = dayIndex;
@@ -581,15 +640,26 @@
 
   // 클릭 이벤트 위임
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-tab],[data-act],[data-goto],[data-menu],[data-legmode],#menuBtn,#saveAllBtn");
+    const t = e.target.closest("[data-tab],[data-act],[data-goto],[data-menu],[data-legmode],[data-nav],#menuBtn,#saveAllBtn,#modeBtn");
     if (!e.target.closest("#menu, #menuBtn")) $("#menu").hidden = true;
     // 장소 카드를 누르면 자세히 보기 팝업 (입력칸·버튼은 제외)
+    const op = e.target.closest("[data-open]");
+    if (op && !e.target.closest("a, button")) { openPlace(op.dataset.open); return; }
     const card = e.target.closest("#places .place");
     if (card && !e.target.closest("input, label, button, a, select, textarea, .num")) { openPlace(card.dataset.id); return; }
     if (!t) return;
 
     if (t.id === "menuBtn") { $("#menu").hidden = !$("#menu").hidden; return; }
     if (t.id === "saveAllBtn") { saveForAll(); return; }
+    if (t.id === "modeBtn") {
+      editMode = !editMode;
+      safeSet(EDIT_STORE, editMode ? "1" : null);
+      infoWin?.close();
+      view();
+      toast(editMode ? "편집 모드예요. 다 고치면 '✓ 완료'를 눌러 주세요" : "보기 모드예요");
+      return;
+    }
+    if (t.dataset.nav) { openBig(t.dataset.nav, t.dataset.kind || "tel"); return; }
     if (t.dataset.menu) { $("#menu").hidden = true; menuAction(t.dataset.menu); return; }
 
     if (t.dataset.tab) {
@@ -601,7 +671,7 @@
         changed(curDay(), { fit: true });
         return;
       }
-      active = Number(t.dataset.tab);
+      active = t.dataset.tab === "check" ? CHECK : Number(t.dataset.tab);
       focusId = null;
       infoWin?.close();
       view(true);
@@ -611,6 +681,7 @@
 
     const day = curDay();
     const act = t.dataset.act;
+    if (act && act.startsWith("chk-")) { checklistAction(act, t); return; }
     if (act === "del-day") {
       if (!confirm(`Day ${active + 1} 일정을 삭제할까요?`)) return;
       trip.days.splice(active, 1);
@@ -645,13 +716,14 @@
     if (act === "up") move(day, idx, idx - 1);
     else if (act === "down") move(day, idx, idx + 1);
     else if (act === "del") { day.places.splice(idx, 1); infoWin?.close(); changed(day, { reroute: true }); }
-    else if (act === "ja-big") openJaBig(day.places[idx].id, "addr");
+    else if (act === "ja-big") openBig(day.places[idx].id, "addr");
   });
 
   // 입력 변경
   document.addEventListener("change", (e) => {
     const t = e.target;
     const day = curDay();
+    if (t.dataset.chk) { const c = loadChecks(); c[t.dataset.chk] = t.checked; safeSet(CHECKS_STORE, JSON.stringify(c)); renderChecklist(); return; }
     if (t.id === "tripTitle") { trip.title = t.value.trim() || "일본 여행"; save(true); document.title = trip.title; render(); return; }
     if (t.dataset.legmin !== undefined && day) {
       const leg = day.legs[Number(t.closest(".leg").dataset.leg)];
@@ -737,6 +809,10 @@
       });
     } else if (a === "token") {
       openTokenDialog();
+    } else if (a === "settings") {
+      openSettings();
+    } else if (a === "install") {
+      openInstall();
     } else if (a === "import") {
       $("#importFile").click();
     } else if (a === "key") {
@@ -863,9 +939,9 @@
     }
     const box = document.createElement("div");
     box.className = "iw";
-    const targets = active === ALL ? trip.days.map((_, i) => i) : [active];
+    const targets = active < 0 ? trip.days.map((_, i) => i) : [active];
     box.innerHTML = `<b>${esc(info.name)}</b>${info.address ? `<small>${esc(info.address)}</small>` : "<small>&nbsp;</small>"}
-      <div class="iw-actions">${targets.map((i) => `<button data-add="${i}">Day ${i + 1}에 추가</button>`).join("")}</div>`;
+      ${editMode ? `<div class="iw-actions">${targets.map((i) => `<button data-add="${i}">Day ${i + 1}에 추가</button>`).join("")}</div>` : `<small>장소를 추가하려면 위의 '✎ 편집'을 눌러 주세요</small>`}`;
     box.addEventListener("click", (ev) => {
       const b = ev.target.closest("[data-add]");
       if (!b) return;
@@ -912,8 +988,8 @@
 
   // 비교용: 일정 내용만 (경로 캐시 제외)
   const sig = (t) => JSON.stringify([t.title, t.days.map((d) => [d.date, d.start, modeOf(d), d.note || "",
-    d.places.map((p) => [p.name, p.lat, p.lng, Number(p.stay) || 0, p.fixed || "", p.memo || ""]),
-    d.legs.map((l) => [legMode(d, l), hasManual(l) ? Number(l.manualMin) : null])])]);
+    d.places.map((p) => [p.name, p.lat, p.lng, Number(p.stay) || 0, p.fixed || "", p.memo || "", p.rain || "", p.tags || [], !!p.critical, p.tel || "", p.mapcode || "", p.ja?.manual ? [p.ja.name, p.ja.addr] : null]),
+    d.legs.map((l) => [legMode(d, l), hasManual(l) ? Number(l.manualMin) : null])]), t.settings || {}, (t.checklist || []).map((c) => c.text)]);
 
   // 페이지를 열 때: 공유된 최신 일정과 이 기기의 일정을 맞춤
   async function syncFromShared() {
@@ -930,12 +1006,12 @@
     const base = meta.baseUpdatedAt || "";
     if (rt === base || (rt && base && rt < base)) return; // 이미 최신 (Pages 캐시가 더 옛것일 수도)
     if (!rt) return; // 공유본에 저장 시각이 없으면 비교 불가 → 이 기기 것 유지
-    if (!meta.dirty) { adopt(remote); toast("새로 저장된 일정을 불러왔어요"); return; }
+    if (!meta.dirty) { const n = markChanges(trip, remote); adopt(remote); toast(n ? `새 일정을 불러왔어요 · 바뀐 곳 ${n}곳 (바뀜 표시)` : "새로 저장된 일정을 불러왔어요"); return; }
     if (meta.skip === rt) return;
     const take = await choose("일정이 새로 저장됐어요",
       "다른 기기에서 일정이 업데이트됐어요. 이 기기에서 고친 내용도 있어요. 어느 쪽을 쓸까요?",
       [{ v: "remote", label: "새 일정 불러오기", primary: true }, { v: "local", label: "이 기기 것 유지" }]);
-    if (take === "remote") { adopt(remote); toast("새 일정을 불러왔어요"); }
+    if (take === "remote") { const n = markChanges(trip, remote); adopt(remote); toast(n ? `새 일정을 불러왔어요 · 바뀐 곳 ${n}곳` : "새 일정을 불러왔어요"); }
     else { meta.skip = rt; saveMeta(); }
   }
 
@@ -1012,6 +1088,248 @@
     }
   }
 
+  /* ---------- 지금 시각 (일본 시간) ---------- */
+  // 테스트용: 주소 뒤에 ?now=2027-02-25T13:00 을 붙이면 그 시각으로 봄
+  function nowJST() {
+    const q = new URLSearchParams(location.search).get("now");
+    if (q && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(q)) return { date: q.slice(0, 10), min: toMin(q.slice(11)) };
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, min: Number(parts.hour) * 60 + Number(parts.minute) };
+  }
+
+  const telOf = (p) => p.tel || p.ja?.tel || "";
+  const navKindOf = (p) => (telOf(p) ? "tel" : p.mapcode ? "mapcode" : "name");
+  function navUrl(p, md = "DRIVE") {
+    const u = new URL("https://www.google.com/maps/dir/");
+    u.searchParams.set("api", "1");
+    u.searchParams.set("destination", `${p.lat},${p.lng}`);
+    if (p.placeId) u.searchParams.set("destination_place_id", p.placeId);
+    u.searchParams.set("travelmode", { DRIVE: "driving", WALK: "walking", TRANSIT: "transit" }[md] || "driving");
+    return u.toString();
+  }
+
+  /* ---------- 오늘 · 다음 목적지 ---------- */
+  function renderToday(day, sch) {
+    const now = nowJST();
+    if (day.date !== now.date || !day.places.length) return "";
+    const m = now.min;
+    const i = day.places.findIndex((_, k) => sch[k].depart > m);
+    if (i < 0) return `<li class="today done"><div class="td-label">🧭 오늘 · ${fmtClock(m)}</div><div class="td-now">🎉 오늘 일정 끝! 푹 쉬세요</div></li>`;
+    // 첫 장소(숙소 등)에서 출발 전이면 '지금 그곳'으로 보고 다음 장소를 안내
+    const cur = sch[i].arrive <= m || (i === 0 && day.places.length > 1) ? day.places[i] : null;
+    const ni = cur ? i + 1 : i;
+    const next = day.places[ni];
+    let html = `<li class="today"><div class="td-label">🧭 오늘 · ${fmtClock(m)} 기준</div>`;
+    if (cur) html += `<div class="td-now">지금 <b>${esc(cur.name)}</b> · ${fmtClock(sch[i].depart)}${sch[i].arrive > m ? " 출발 예정" : "까지"}</div>`;
+    if (next) {
+      const md = ni > 0 ? legMode(day, day.legs[ni - 1]) : "DRIVE";
+      const mins = ni > 0 ? legMin(day, day.legs[ni - 1]) : 0;
+      html += `<div class="td-next" data-open="${next.id}"><span class="td-tag">다음</span><b>${esc(next.name)}</b>
+        <div class="td-sub">${ni > 0 ? `${fmtClock(sch[ni - 1].depart)} 출발 → ` : ""}${fmtClock(sch[ni].arrive)} 도착 예정${ni > 0 ? ` · ${MODES[md].icon}${mins ? ` ${fmtDur(mins)}` : ""}` : ""}</div></div>
+        <div class="td-actions">
+          <a class="btn primary" href="${navUrl(next, md)}" target="_blank" rel="noopener">🧭 길안내</a>
+          <button class="btn" data-nav="${next.id}" data-kind="${navKindOf(next)}">🚗 내비 정보</button>
+        </div>`;
+    } else html += `<div class="td-sub">오늘의 마지막 장소예요.</div>`;
+    const crit = day.places.map((p, k) => ({ p, k })).find(({ p }) => p.critical && p.fixed && toMin(p.fixed) > m);
+    if (crit) {
+      const late = sch[crit.k].late;
+      html += `<div class="td-crit">⏰ ${esc(crit.p.name)} <b>${esc(crit.p.fixed)}</b>까지 · ${fmtDur(toMin(crit.p.fixed) - m)} 남음${late > 0 ? ` · <b>지금 일정대로면 ${fmtDur(late)} 늦어요!</b>` : ""}</div>`;
+    }
+    return html + `</li>`;
+  }
+
+  /* ---------- 영업시간 (구글 정보) ---------- */
+  // p.hours: [[열린요일, 열린분, 닫는요일, 닫는분], ...]  (요일 0=일, 닫는요일 null=24시간)
+  function hoursFor(day, p) {
+    if (!Array.isArray(p.hours) || !p.hours.length || !day.date) return null;
+    const wd = new Date(day.date + "T00:00").getDay();
+    const out = [];
+    for (const [od, om, cd, cm] of p.hours) {
+      if (cd == null) return "24h";
+      if (od !== wd) continue;
+      let close = ((cd - od + 7) % 7) * 1440 + cm;
+      if (close <= om) close += 1440;
+      out.push([om, close]);
+    }
+    return out;
+  }
+  function hoursText(day, p) {
+    const h = hoursFor(day, p);
+    if (!h) return "";
+    if (h === "24h") return "24시간 영업";
+    return h.length ? h.map(([a, b]) => `${fmtClock(a)}–${fmtClock(b)}`).join(", ") : "쉬는 날 (구글 기준)";
+  }
+  function hoursIssue(day, p, s) {
+    const h = hoursFor(day, p);
+    if (!h || h === "24h") return null;
+    if (!h.length) return { text: "이날은 쉬는 날일 수 있어요" };
+    const txt = h.map(([a, b]) => `${fmtClock(a)}–${fmtClock(b)}`).join(", ");
+    const inside = h.find(([a, b]) => s.arrive >= a && s.arrive < b);
+    if (!inside) return { text: `도착(${fmtClock(s.arrive)}) 때 문을 안 열었을 수 있어요 · 영업 ${txt}` };
+    if ((Number(p.stay) || 0) > 0 && s.depart > inside[1] + 5) return { text: `영업이 ${fmtClock(inside[1])}에 끝나요 (일정은 ${fmtClock(s.depart)}까지)` };
+    return null;
+  }
+
+  /* ---------- 아기 낮잠 ---------- */
+  function napOf() {
+    const n = trip.settings?.nap;
+    const a = toMin(n?.start), b = toMin(n?.end);
+    return a != null && b != null && b > a ? [a, b] : null;
+  }
+  function napOverlap(x, y) {
+    const n = napOf();
+    return !!n && y > x && x < n[1] && y > n[0];
+  }
+
+  /* ---------- 날씨 (Open-Meteo, 출발 16일 전부터) ---------- */
+  let weather = null;
+  const weatherOf = (date) => weather?.[date] || null;
+  const wIcon = (c) => (c === 0 ? "☀️" : c <= 2 ? "🌤" : c === 3 ? "☁️" : c <= 48 ? "🌫" : c <= 57 ? "🌦" : c <= 67 ? "🌧" : c <= 77 ? "🌨" : c <= 82 ? "🌦" : "⛈");
+  function weatherText(date, short = false) {
+    const w = weatherOf(date);
+    if (w) return `${wIcon(w.code)} ${Math.round(w.max)}°/${Math.round(w.min)}°${w.rain != null ? ` · 비 ${w.rain}%` : ""}`;
+    if (short || !date) return "";
+    const now = nowJST().date;
+    if (date > now && (new Date(date + "T00:00") - new Date(now + "T00:00")) / 86400000 > 15) return `<span class="muted">🌤 날씨는 출발 2주 전부터 보여요</span>`;
+    return "";
+  }
+  async function loadWeather() {
+    const now = nowJST().date, end = addDays(now, 15);
+    const dates = trip.days.map((d) => d.date).filter((d) => d && d >= now && d <= end).sort();
+    if (!dates.length) return;
+    try {
+      const c = JSON.parse(safeGet(WEATHER_STORE));
+      if (c && Date.now() - c.at < 3 * 3600e3 && dates.every((d) => c.data[d])) { weather = c.data; render(); return; }
+    } catch { /* 무시 */ }
+    const pts = trip.days.flatMap((d) => d.places);
+    if (!pts.length) return;
+    const lat = pts.reduce((a, p) => a + p.lat, 0) / pts.length, lng = pts.reduce((a, p) => a + p.lng, 0) / pts.length;
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lng.toFixed(3)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${dates[0]}&end_date=${dates[dates.length - 1]}`);
+      if (!r.ok) return;
+      const j = await r.json();
+      const data = {};
+      (j.daily?.time || []).forEach((d, i) => {
+        data[d] = { code: j.daily.weather_code[i], max: j.daily.temperature_2m_max[i], min: j.daily.temperature_2m_min[i], rain: j.daily.precipitation_probability_max?.[i] ?? null };
+      });
+      weather = data;
+      safeSet(WEATHER_STORE, JSON.stringify({ at: Date.now(), data }));
+      render();
+    } catch { /* 오프라인 등 */ }
+  }
+
+  /* ---------- 새로 바뀐 곳 표시 ---------- */
+  const placeSig = (p) => JSON.stringify([p.name, ll5(p), Number(p.stay) || 0, p.fixed || "", p.memo || "", p.rain || "", !!p.critical]);
+  function loadChanged() {
+    try { const c = JSON.parse(safeGet(CHANGED_STORE)); if (c && Date.now() - c.at < 3 * 86400e3) return c; } catch { /* 무시 */ }
+    return { ids: [], at: 0 };
+  }
+  let changedSet = new Set(loadChanged().ids);
+  const isChanged = (id) => changedSet.has(id);
+  const hasChanged = (d) => d.places.some((p) => changedSet.has(p.id));
+  function markChanges(oldTrip, newTrip) {
+    const old = new Map(oldTrip.days.flatMap((d) => d.places).map((p) => [p.id, placeSig(p)]));
+    const ids = newTrip.days.flatMap((d) => d.places).filter((p) => old.get(p.id) !== placeSig(p)).map((p) => p.id);
+    changedSet = new Set(ids);
+    safeSet(CHANGED_STORE, ids.length ? JSON.stringify({ ids, at: Date.now() }) : null);
+    return ids.length;
+  }
+  function clearChanged(id) {
+    if (!changedSet.delete(id)) return;
+    safeSet(CHANGED_STORE, JSON.stringify({ ids: [...changedSet], at: loadChanged().at || Date.now() }));
+  }
+
+  /* ---------- 준비물 ---------- */
+  const DEFAULT_CHECK = ["여권 (가족 모두)", "운전면허증 + 국제운전면허증", "렌터카·숙소 예약 확인서", "카시트 예약 확인", "엔화 현금 · 카드",
+    "돼지코 (일본 콘센트 변환 플러그)", "충전기 · 보조배터리", "기저귀 · 물티슈", "분유 · 젖병 · 이유식", "아기 상비약 (해열제 등)",
+    "아기띠 · 유모차", "아기 여벌 옷 · 겉옷", "우산 · 우비", "선크림", "여행자 보험"];
+  const loadChecks = () => { try { return JSON.parse(safeGet(CHECKS_STORE)) || {}; } catch { return {}; } };
+  function renderChecklist() {
+    $("#dayHead").innerHTML = "";
+    const list = trip.checklist || [];
+    const c = loadChecks();
+    const done = list.filter((it) => c[it.id]).length;
+    $("#daySummary").innerHTML = (list.length ? `<span>챙김 <b>${done}/${list.length}</b>${done === list.length ? " 🎉" : ""}</span>` : "") + syncNote();
+    $("#places").innerHTML = `<li class="checklist">
+      <div class="ck-head"><b>🧳 준비물</b><span class="pv-muted">체크는 이 폰에만 저장돼요 (각자 챙기기)</span></div>
+      ${list.length ? `<ul class="ck-list">${list.map((it) => `<li class="${c[it.id] ? "done" : ""}"><label><input type="checkbox" data-chk="${it.id}" ${c[it.id] ? "checked" : ""}><span>${esc(it.text)}</span></label>${editMode ? `<button class="mini" data-act="chk-del" data-id="${it.id}" aria-label="삭제">✕</button>` : ""}</li>`).join("")}</ul>`
+        : `<p class="empty">아직 준비물 목록이 없어요.${editMode ? "" : "<br>위의 '✎ 편집'에서 만들 수 있어요."}</p>`}
+      ${editMode ? `<div class="ck-add"><input id="ckInput" placeholder="준비물 추가 (예: 아기 수영복)" enterkeyhint="done" autocomplete="off"><button class="btn primary" data-act="chk-add">추가</button></div>
+        ${list.length ? "" : `<button class="btn" data-act="chk-seed">👶 아기 동반 기본 목록 넣기</button>`}` : ""}
+    </li>`;
+    const inp = $("#ckInput");
+    if (inp) inp.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) checklistAction("chk-add"); };
+  }
+  function checklistAction(act, t) {
+    trip.checklist ||= [];
+    if (act === "chk-add") {
+      const v = $("#ckInput")?.value.trim();
+      if (!v) return;
+      trip.checklist.push({ id: uid(), text: v });
+    } else if (act === "chk-del") {
+      trip.checklist = trip.checklist.filter((x) => x.id !== t.dataset.id);
+    } else if (act === "chk-seed") {
+      trip.checklist.push(...DEFAULT_CHECK.map((text) => ({ id: uid(), text })));
+    } else return;
+    save(true);
+    renderSync();
+    renderChecklist();
+    if (act === "chk-add") $("#ckInput")?.focus();
+  }
+
+  /* ---------- 가족 설정 · 홈 화면 추가 안내 ---------- */
+  function openSettings() {
+    const n = trip.settings?.nap || {};
+    dlg.dataset.sticky = "1";
+    openDialog(`<h2>👨‍👩‍👧 가족 설정</h2>
+      <div class="pe-form">
+        <div class="pe-field"><span>😴 아기 낮잠 시간 <small>(비우면 표시 안 함)</small></span>
+          <div class="pe-row"><input type="time" id="napS" value="${esc(n.start || "")}"><span>~</span><input type="time" id="napE" value="${esc(n.end || "")}"></div>
+          <small>이 시간에 차로 이동하면 '😴 낮잠 이동', 장소에 머무르면 '😴 낮잠 시간'으로 표시해요.</small></div>
+      </div>
+      <div class="dlg-actions dlg-sticky"><button class="btn" data-close>취소</button><button class="btn primary" data-setsave>저장</button></div>`);
+    dlg.onclick = (e) => {
+      if (!e.target.closest("[data-setsave]")) return;
+      const a = $("#napS").value, b = $("#napE").value;
+      trip.settings ||= {};
+      if (a && b && toMin(b) > toMin(a)) trip.settings.nap = { start: a, end: b };
+      else if (!a && !b) delete trip.settings.nap;
+      else { toast("낮잠 시작·끝 시간을 확인해 주세요"); return; }
+      closeDialog();
+      changed(curDay());
+      toast("설정을 저장했어요");
+    };
+  }
+  function openInstall() {
+    dlg.dataset.sticky = "";
+    openDialog(`<h2>📲 홈 화면에 추가하기</h2>
+      <p>홈 화면에 추가하면 앱처럼 열려요. <b>인터넷이 끊겨도 일정·내비 정보·일본어 주소를 볼 수 있어요.</b> 지도는 인터넷이 있을 때만 보여요.</p>
+      <ol>
+        <li><b>아이폰 크롬:</b> 주소창 오른쪽 <b>공유(⬆︎)</b> → <b>홈 화면에 추가</b></li>
+        <li><b>아이폰 사파리:</b> 아래쪽 <b>공유(⬆︎)</b> → <b>홈 화면에 추가</b></li>
+        <li><b>안드로이드 크롬:</b> 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b></li>
+      </ol>
+      <p>여행 전에 와이파이에서 한 번 열어 두면, 비행기 모드에서도 일정이 열려요.</p>
+      <div class="dlg-actions"><button class="btn primary" data-close>알겠어요</button></div>`);
+  }
+
+  /* ---------- 장소 정보 미리 받기 (일본어 이름·주소·전화·영업시간) ---------- */
+  async function fillPlaceInfo() {
+    if (!apiKey || !navigator.onLine) return;
+    const seen = new Set(), todo = [];
+    trip.days.forEach((d) => d.places.forEach((p) => {
+      if (p.placeId && !(p.ja?.v >= 2) && !seen.has(p.placeId)) { seen.add(p.placeId); todo.push(p); }
+    }));
+    let n = 0;
+    for (const p of todo) {
+      try { await fetchJa(p); n++; } catch (e) { console.warn(e); break; }
+      await new Promise((r) => setTimeout(r, 120));
+    }
+    if (n) render();
+  }
+
   /* ---------- 일본어로 보기·듣기 ---------- */
   // 구글에 등록된 일본어 장소 이름 + 짧은 주소 (한 번 받으면 일정에 저장)
   const cleanAddr = (a) => String(a || "").normalize("NFKC").replace(/^日本、?\s*/, "").replace(/〒?\d{3}-\d{4}\s*/, "").trim();
@@ -1019,14 +1337,22 @@
     if (!p.placeId) return null;
     if (!apiKey) throw new Error("Google API 키가 없어요");
     const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(p.placeId)}?languageCode=ja&regionCode=JP`, {
-      headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": "displayName,shortFormattedAddress,formattedAddress" },
+      headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": "displayName,shortFormattedAddress,formattedAddress,nationalPhoneNumber,regularOpeningHours" },
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j?.error?.message || `HTTP ${r.status}`);
-    const ja = { name: j.displayName?.text || "", addr: cleanAddr(j.shortFormattedAddress || j.formattedAddress) };
-    trip.days.forEach((d) => d.places.forEach((q) => { if (q.placeId === p.placeId && !q.ja?.manual) q.ja = { ...ja }; }));
+    const info = { name: j.displayName?.text || "", addr: cleanAddr(j.shortFormattedAddress || j.formattedAddress), tel: (j.nationalPhoneNumber || "").normalize("NFKC"), v: 2 };
+    const periods = j.regularOpeningHours?.periods;
+    const hours = Array.isArray(periods)
+      ? periods.filter((x) => x.open).map((x) => [x.open.day, x.open.hour * 60 + (x.open.minute || 0), x.close ? x.close.day : null, x.close ? x.close.hour * 60 + (x.close.minute || 0) : null])
+      : null;
+    trip.days.forEach((d) => d.places.forEach((q) => {
+      if (q.placeId !== p.placeId) return;
+      q.ja = q.ja?.manual ? { ...q.ja, tel: info.tel, v: 2 } : { ...info };
+      if (hours) q.hours = hours; else delete q.hours;
+    }));
     save(); // 캐시 (이 기기 변경으로 치지 않음)
-    return ja;
+    return p.ja;
   }
 
   function speakJa(text) {
@@ -1047,11 +1373,11 @@
     for (const d of trip.days) { const p = d.places.find((x) => x.id === id); if (p) return { day: d, p }; }
     return null;
   }
-  // 일본어 정보 (없으면 구글에서 받아 옴)
+  const needsInfo = (p) => !!p.placeId && !(p.ja?.v >= 2);
+  // 일본어·전화·영업시간 (없으면 구글에서 받아 옴)
   async function ensureJa(p) {
-    if (p.ja && (p.ja.name || p.ja.addr)) return p.ja;
-    if (!p.placeId) return null;
-    return fetchJa(p);
+    if (needsInfo(p) && navigator.onLine) await fetchJa(p);
+    return p.ja || null;
   }
 
   /* ---------- 장소 팝업: 자세히 보기 / 수정 ---------- */
@@ -1067,64 +1393,95 @@
     const f = findPlace(id);
     if (!f) return;
     const { day, p } = f;
+    const di = trip.days.indexOf(day);
     const i = day.places.indexOf(p);
     const s = schedule(day)[i];
-    const jaRow = (kind, label) => {
-      const v = p.ja?.[kind];
-      return v ? `<div class="pv-ja-row"><button class="pv-ja" data-big="${kind}" lang="ja">${esc(v)}</button>
-        <button class="btn spk" data-say="${esc(v)}" aria-label="${label} 일본어로 읽기">🔊</button></div>` : "";
-    };
+    if (isChanged(id)) { clearChanged(id); render(); }
+    const tel = telOf(p), ja = p.ja || {};
+    const row = (kind, label, v, extra = "") => `<div class="pv-ja-row"><button class="pv-ja ${kind === "tel" || kind === "mapcode" ? "pv-digits" : ""}" data-big="${kind}" ${kind === "name" || kind === "addr" ? 'lang="ja"' : ""}><small>${label}</small>${esc(v)}</button>${extra}</div>`;
+    const navRows = [];
+    if (tel) navRows.push(row("tel", "📞 전화번호 · 내비 '電話番号' 검색", tel, `<a class="btn spk" href="tel:${esc(tel.replace(/[^\d+]/g, ""))}" aria-label="전화 걸기">📞</a>`));
+    if (p.mapcode) navRows.push(row("mapcode", "🔢 맵코드 · 내비 'マップコード' 검색", p.mapcode));
+    if (ja.name) navRows.push(row("name", "🇯🇵 일본어 이름", ja.name, `<button class="btn spk" data-say="${esc(ja.name)}" aria-label="일본어로 읽기">🔊</button>`));
+    if (ja.addr) navRows.push(row("addr", "🇯🇵 일본어 상세주소", ja.addr, `<button class="btn spk" data-say="${esc(ja.addr)}" aria-label="일본어로 읽기">🔊</button>`));
+    const loading = needsInfo(p) && navigator.onLine;
+    if (!tel && !p.mapcode && !loading) navRows.push(`<p class="pv-muted">전화번호·맵코드가 없어요.${editMode ? " <b>✎ 수정</b>에서 넣을 수 있어요." : ""}
+      <a href="https://www.google.com/search?q=${encodeURIComponent((ja.name || p.name) + " マップコード")}" target="_blank" rel="noopener">맵코드 찾아보기 ↗</a></p>`);
+    const hi = hoursIssue(day, p, s), ht = hoursText(day, p);
+    const md = i > 0 ? legMode(day, day.legs[i - 1]) : "DRIVE";
     dlg.dataset.sticky = "";
+    dlg.dataset.pid = id;
     openDialog(`
-      <div class="pv-head"><span class="pv-num" style="background:${colorOf(trip.days.indexOf(day))}">${i + 1}</span><h2>${esc(p.name)}</h2></div>
+      <div class="pv-head"><span class="pv-num" style="background:${colorOf(di)}">${i + 1}</span><h2>${esc(p.name)}</h2></div>
       ${p.address ? `<p class="pv-addr">${esc(p.address)}</p>` : ""}
-      <p class="pv-time">Day ${trip.days.indexOf(day) + 1} · ${fmtClock(s.arrive)} – ${fmtClock(s.depart)} (${fmtDur(Number(p.stay) || 0)} 머묾)</p>
+      <p class="pv-time">Day ${di + 1} · ${fmtClock(s.arrive)} – ${fmtClock(s.depart)} (${fmtDur(Number(p.stay) || 0)} 머묾)
+        ${p.critical && p.fixed ? `<span class="badge crit">⏰ ${esc(p.fixed)} 꼭</span>` : ""}${s.late > 0 ? `<span class="badge warn">희망보다 ${fmtDur(s.late)} 늦음</span>` : ""}</p>
+      ${p.tags?.length ? `<div class="p-tags">${p.tags.filter((t) => TAGS[t]).map((t) => `<span>${TAGS[t]}</span>`).join("")}</div>` : ""}
       <div class="pv-sec">
-        <div class="pv-label">🇯🇵 일본어 이름·상세주소 <small>누르면 크게 보여요</small></div>
-        <div id="pvJa">${p.ja && (p.ja.name || p.ja.addr) ? jaRow("name", "이름") + jaRow("addr", "주소")
-          : p.placeId ? `<p class="pv-muted">불러오는 중…</p>` : `<p class="pv-muted">구글에 등록되지 않은 장소예요. <b>수정</b>에서 일본어 이름·주소를 넣어 주세요.</p>`}</div>
+        <div class="pv-label">🚗 내비 정보 <small>누르면 크게 보여요</small></div>
+        ${navRows.join("")}
+        ${loading ? `<p class="pv-muted" id="pvLoading">구글에서 전화번호·일본어 정보를 불러오는 중…</p>` : ""}
       </div>
+      ${ht ? `<div class="pv-sec"><div class="pv-label">🕘 이날 영업시간 <small>구글 정보라 다를 수 있어요</small></div>
+        <p class="pv-memo">${esc(ht)}</p>
+        ${hi ? `<p class="pv-warn">⚠ ${esc(hi.text)}${tel ? ` · <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">📞 전화로 확인</a>` : ""}</p>` : ""}</div>` : ""}
+      ${p.rain ? `<div class="pv-sec"><div class="pv-label">☔ 비 올 때 대안</div><p class="pv-memo">${esc(p.rain)}</p></div>` : ""}
       <div class="pv-sec">
-        <div class="pv-label">메모 <button class="pv-edit-memo" data-pmemo>✎ 메모 ${p.memo ? "수정" : "쓰기"}</button></div>
-        ${p.memo ? `<p class="pv-memo" data-pmemo>${esc(p.memo)}</p>` : `<p class="pv-muted" data-pmemo>메모가 없어요. 눌러서 써 보세요.</p>`}
+        <div class="pv-label">메모 ${editMode ? `<button class="pv-edit-memo" data-pmemo>✎ 메모 ${p.memo ? "수정" : "쓰기"}</button>` : ""}</div>
+        ${p.memo ? `<p class="pv-memo" ${editMode ? "data-pmemo" : ""}>${esc(p.memo)}</p>` : `<p class="pv-muted" ${editMode ? "data-pmemo" : ""}>메모가 없어요.${editMode ? " 눌러서 써 보세요." : ""}</p>`}
       </div>
       <div class="dlg-actions">
+        <a class="btn" href="${navUrl(p, md)}" target="_blank" rel="noopener">🧭 길안내</a>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}${p.placeId ? `&query_place_id=${encodeURIComponent(p.placeId)}` : ""}" target="_blank" rel="noopener">구글맵 ↗</a>
         <span class="spacer"></span>
         <button class="btn" data-close>닫기</button>
-        <button class="btn primary" data-pedit="${p.id}">✎ 수정</button>
+        ${editMode ? `<button class="btn primary" data-pedit="${p.id}">✎ 수정</button>` : ""}
       </div>`);
-    if (!(p.ja && (p.ja.name || p.ja.addr)) && p.placeId) {
-      ensureJa(p).then(() => { if (dlg.open && $("#pvJa")) $("#pvJa").innerHTML = (jaRow("name", "이름") + jaRow("addr", "주소")) || `<p class="pv-muted">일본어 정보가 없어요.</p>`; renderPlaces(curDay() || day); })
-        .catch((e) => { if ($("#pvJa")) $("#pvJa").innerHTML = `<p class="pv-muted">일본어 정보를 불러오지 못했어요 (${esc(e.message)})</p>`; });
+    if (loading) {
+      ensureJa(p).then(() => { if (dlg.open && dlg.dataset.pid === id && $("#pvLoading")) { placeView(id); renderPlaces(curDay() || day); } })
+        .catch((e) => { const el = $("#pvLoading"); if (el) el.textContent = `정보를 불러오지 못했어요 (${e.message})`; });
     }
     dlg.onclick = (e) => {
       const big = e.target.closest("[data-big]");
-      if (big) openJaBig(p.id, big.dataset.big);
+      if (big) { openBig(p.id, big.dataset.big); return; }
       if (e.target.closest("[data-pedit]")) placeEditView(p.id);
       else if (e.target.closest("[data-pmemo]")) placeEditView(p.id, "memo");
     };
   }
 
-  // 수정: 이름 · 장소 바꾸기(검색) · 메모 · 일본어 이름/주소
+  // 수정: 이름 · 메모 · 비 올 때 · 태그 · 꼭 지킬 시간 · 내비 정보 · 일본어 · 장소 바꾸기(검색)
   function placeEditView(id, focusField = "") {
     const f = findPlace(id);
     if (!f) return;
     const { day, p } = f;
     let picked = null; // 검색으로 고른 새 장소
     const ja = p.ja || {};
+    const tags = new Set(p.tags || []);
     dlg.dataset.sticky = "1"; // 바깥을 눌러도 닫히지 않게 (입력 내용 보호)
+    dlg.dataset.pid = id;
     openDialog(`
       <h2>장소 수정</h2>
       <div class="pe-form">
         <label>장소 이름 <input id="peName" value="${esc(p.name)}" autocomplete="off" enterkeyhint="done"></label>
-        <label>메모 <textarea id="peMemo" rows="4" placeholder="예: 주차장은 건물 뒤, 아기 의자 있음">${esc(p.memo || "")}</textarea></label>
-        <label>일본어 이름 <small>${p.placeId ? "(비우면 구글에서 자동)" : "(구글에 없는 장소라 직접 넣어 주세요)"}</small>
-          <input id="peJaName" lang="ja" value="${esc(ja.name || "")}" placeholder="例: 美ら海水族館" autocomplete="off"></label>
-        <label>일본어 상세주소 <small>(짧게)</small>
-          <input id="peJaAddr" lang="ja" value="${esc(ja.addr || "")}" placeholder="例: 本部町石川424" autocomplete="off"></label>
+        <label>메모 <textarea id="peMemo" rows="3" placeholder="예: 주차장은 건물 뒤, 아기 의자 있음">${esc(p.memo || "")}</textarea></label>
+        <label>☔ 비 올 때 대안 <input id="peRain" value="${esc(p.rain || "")}" placeholder="예: 실내 매장 위주로 짧게 / 아메리칸빌리지 쇼핑몰" autocomplete="off"></label>
+        <div class="pe-field"><span>표시</span>
+          <div class="pe-tags">${Object.entries(TAGS).map(([k, v]) => `<label class="pe-chk"><input type="checkbox" data-tag="${k}" ${tags.has(k) ? "checked" : ""}> ${v}</label>`).join("")}</div>
+        </div>
+        <div class="pe-field"><span>⏰ 꼭 지켜야 하는 시간 <small>(렌터카 반납·체크인·비행기 등)</small></span>
+          <div class="pe-row"><input type="time" id="peFixed" value="${esc(p.fixed || "")}" aria-label="희망 도착 시간">
+          <label class="pe-chk"><input type="checkbox" id="peCrit" ${p.critical ? "checked" : ""}> 꼭 지킬 시간</label></div>
+        </div>
+        <label>📞 전화번호 <small>${ja.tel && !p.tel ? `(구글: ${esc(ja.tel)})` : "(내비 검색용)"}</small>
+          <input id="peTel" type="tel" inputmode="tel" value="${esc(p.tel || "")}" placeholder="${esc(ja.tel || "예: 0980-48-3748")}" autocomplete="off"></label>
+        <label>🔢 맵코드 <small>(숙소 안내문이나 '장소명 マップコード' 검색)</small>
+          <input id="peMap" inputmode="text" value="${esc(p.mapcode || "")}" placeholder="예: 553 075 797*77" autocomplete="off"></label>
+        <label>🇯🇵 일본어 이름 <small>${p.placeId ? "(비우면 구글에서 자동)" : "(구글에 없는 장소라 직접 넣어 주세요)"}</small>
+          <input id="peJaName" lang="ja" value="${esc(ja.manual ? ja.name || "" : "")}" placeholder="${esc(ja.name || "例: 美ら海水族館")}" autocomplete="off"></label>
+        <label>🇯🇵 일본어 상세주소 <small>(짧게)</small>
+          <input id="peJaAddr" lang="ja" value="${esc(ja.manual ? ja.addr || "" : "")}" placeholder="${esc(ja.addr || "例: 本部町石川424")}" autocomplete="off"></label>
         <div class="pe-field">
-          <span>장소 바꾸기 <small>(주소·장소 검색)</small></span>
+          <span>📍 장소 바꾸기 <small>(주소·장소 검색)</small></span>
           <div id="peSearch" class="ac-slot"></div>
           <div id="pePicked" class="pv-muted">${placesLib ? `지금: ${esc(p.address || p.name)}` : "지도가 연결되면 검색할 수 있어요."}</div>
         </div>
@@ -1149,8 +1506,7 @@
           $("#pePicked").innerHTML = `새 장소: <b>${esc(picked.name)}</b> ${esc(picked.address)}`;
           const nameEl = $("#peName");
           if (nameEl.value.trim() === p.name) nameEl.value = picked.name; // 이름을 안 바꿨으면 새 장소 이름으로
-          // 새 장소의 일본어는 저장 후 구글에서 다시 받음 (직접 넣은 값이 없을 때)
-          $("#peJaName").value = ""; $("#peJaAddr").value = "";
+          ["#peJaName", "#peJaAddr", "#peTel"].forEach((s) => { $(s).value = ""; $(s).placeholder = "저장하면 구글에서 다시 받아요"; });
         } catch (err) { console.error(err); toast("장소 정보를 가져오지 못했어요"); }
       };
       ac.addEventListener("gmp-select", (ev) => ev.placePrediction && pick(ev.placePrediction.toPlace()));
@@ -1159,60 +1515,92 @@
     dlg.onclick = (e) => {
       if (e.target.closest("[data-pcancel]")) { placeView(id); return; }
       if (!e.target.closest("[data-psave]")) return;
-      const name = $("#peName").value.trim() || p.name;
-      const memo = $("#peMemo").value.trim();
-      const jn = $("#peJaName").value.trim(), jaAddr = $("#peJaAddr").value.trim();
-      p.name = name;
-      p.memo = memo;
+      p.name = $("#peName").value.trim() || p.name;
+      p.memo = $("#peMemo").value.trim();
+      const rain = $("#peRain").value.trim();
+      if (rain) p.rain = rain; else delete p.rain;
+      const tg = [...dlg.querySelectorAll("[data-tag]")].filter((x) => x.checked).map((x) => x.dataset.tag);
+      if (tg.length) p.tags = tg; else delete p.tags;
+      p.fixed = $("#peFixed").value || "";
+      if ($("#peCrit").checked) p.critical = true; else delete p.critical;
+      if (p.critical && !p.fixed) toast("꼭 지킬 시간을 넣어야 ⏰ 표시가 보여요");
       let moved = false;
       if (picked) {
         Object.assign(p, { address: picked.address, lat: picked.lat, lng: picked.lng });
         if (picked.placeId) p.placeId = picked.placeId; else delete p.placeId;
+        delete p.hours;
         moved = true;
       }
-      const oldJa = p.ja || {};
-      if (jn || jaAddr) {
-        if (moved || jn !== (oldJa.name || "") || jaAddr !== (oldJa.addr || "")) {
-          p.ja = { name: jn, addr: jaAddr, manual: true };
-          // 같은 위치(같은 숙소 등)의 다른 카드에도 함께 적용
-          trip.days.forEach((d) => d.places.forEach((q) => { if (q !== p && ll5(q) === ll5(p)) q.ja = { ...p.ja }; }));
-        }
-      } else delete p.ja;
+      const tel = $("#peTel").value.trim(), mc = $("#peMap").value.trim();
+      const jn = $("#peJaName").value.trim(), jaAddr = $("#peJaAddr").value.trim();
+      if (tel) p.tel = tel; else delete p.tel;
+      if (mc) p.mapcode = mc; else delete p.mapcode;
+      if (jn || jaAddr) p.ja = { ...(moved ? {} : p.ja || {}), name: jn, addr: jaAddr, manual: true };
+      else if (moved || p.ja?.manual) delete p.ja;
+      // 같은 위치(같은 숙소 등)의 다른 카드에도 내비·일본어 정보를 함께 적용
+      trip.days.forEach((d) => d.places.forEach((q) => {
+        if (q === p || ll5(q) !== ll5(p)) return;
+        if (p.tel) q.tel = p.tel; else delete q.tel;
+        if (p.mapcode) q.mapcode = p.mapcode; else delete q.mapcode;
+        if (p.ja?.manual) q.ja = { ...p.ja };
+      }));
       changed(day, { reroute: moved, fit: moved });
-      if (!p.ja && p.placeId) fetchJa(p).then(() => render()).catch(() => {});
+      if (needsInfo(p)) fetchJa(p).then(() => { render(); if (dlg.open && dlg.dataset.pid === id && !dlg.dataset.sticky) placeView(id); }).catch(() => {});
       toast("장소를 수정했어요");
       placeView(id);
     };
     $("#peName").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
   }
 
-  // 일본어 이름/주소를 아주 크게 + 읽어주기
-  async function openJaBig(id, kind = "addr") {
+  // 크게 보기: 전화번호 · 맵코드 · 일본어 이름 · 일본어 상세주소 (+ 일본어 읽기)
+  async function openBig(id, kind = "addr") {
     const f = findPlace(id);
     if (!f) return;
     const { p } = f;
     dlg.dataset.sticky = "";
-    let ja = null, err = "";
-    try { ja = await ensureJa(p); } catch (e) { err = e.message; }
-    const text = ja?.[kind] || ja?.name || ja?.addr || "";
-    if (!text) {
-      openDialog(`<h2>🇯🇵 일본어</h2><p>${p.placeId ? `일본어 정보를 불러오지 못했어요${err ? ` (${esc(err)})` : ""}.` : "구글에 등록되지 않은 장소라 일본어 정보가 없어요. 수정에서 직접 넣어 주세요."}</p>
-        <div class="dlg-actions"><button class="btn" data-back>뒤로</button></div>`);
+    dlg.dataset.pid = id;
+    let err = "";
+    if (needsInfo(p)) {
+      openDialog(`<p class="pv-muted">불러오는 중…</p>`);
+      try { await ensureJa(p); } catch (e) { err = e.message; }
+    }
+    const ja = p.ja || {}, tel = telOf(p);
+    const items = [
+      ["tel", "📞 전화", tel, "렌터카 내비의 '電話番号(전화번호)' 검색에 입력하세요."],
+      ["mapcode", "🔢 맵코드", p.mapcode, "렌터카 내비의 'マップコード(맵코드)' 검색에 입력하세요."],
+      ["name", "🇯🇵 이름", ja.name, "현지 분이나 택시 기사님께 보여 주세요."],
+      ["addr", "🇯🇵 주소", ja.addr, "현지 분이나 택시 기사님께 보여 주세요."],
+    ].filter((x) => x[2]);
+    const cur = items.find((x) => x[0] === kind) || items[0];
+    if (!cur) {
+      openDialog(`<h2>🚗 내비 정보</h2><p>${err ? `정보를 불러오지 못했어요 (${esc(err)}).` : "아직 전화번호·맵코드·일본어 정보가 없어요."}</p>
+        <p>${editMode ? "<b>✎ 수정</b>에서 직접 넣을 수 있어요." : "편집 모드의 <b>✎ 수정</b>에서 넣을 수 있어요."}
+        <a href="https://www.google.com/search?q=${encodeURIComponent(p.name + " マップコード")}" target="_blank" rel="noopener">맵코드 찾아보기 ↗</a></p>
+        <div class="dlg-actions"><button class="btn" data-back>장소 보기</button><button class="btn" data-close>닫기</button></div>`);
     } else {
-      const other = kind === "addr" ? ja.name : ja.addr;
+      const [k, , text, hint] = cur;
+      const isJa = k === "name" || k === "addr";
+      const other = k === "addr" ? ja.name : k === "name" ? ja.addr : "";
       openDialog(`
-        <p class="ja-hint">${esc(p.name)} · ${kind === "addr" ? "상세주소" : "장소 이름"}</p>
-        <div class="ja-big" lang="ja">${esc(text)}</div>
+        <p class="ja-hint">${esc(p.name)}</p>
+        ${items.length > 1 ? `<div class="big-tabs">${items.map(([kk, label]) => `<button class="${kk === k ? "on" : ""}" data-bigk="${kk}">${label}</button>`).join("")}</div>` : ""}
+        <div class="ja-big ${isJa ? "" : "digits"}" ${isJa ? 'lang="ja"' : ""}>${esc(text)}</div>
         ${other ? `<div class="ja-sub" lang="ja">${esc(other)}</div>` : ""}
-        <button class="btn primary ja-speak" data-say="${esc(text)}">🔊 일본어로 읽어주기</button>
+        <p class="ja-hint">${hint}</p>
+        ${isJa ? `<button class="btn primary ja-speak" data-say="${esc(text)}">🔊 일본어로 읽어주기</button>`
+          : k === "tel" ? `<a class="btn primary ja-speak" href="tel:${esc(text.replace(/[^\d+]/g, ""))}">📞 전화 걸기</a>` : ""}
         <div class="dlg-actions">
           <button class="btn" data-copy="${esc(text)}">복사</button>
           <span class="spacer"></span>
-          <button class="btn" data-back>뒤로</button>
+          <button class="btn" data-back>장소 보기</button>
           <button class="btn" data-close>닫기</button>
         </div>`);
     }
-    dlg.onclick = (e) => { if (e.target.closest("[data-back]")) placeView(id); };
+    dlg.onclick = (e) => {
+      const b = e.target.closest("[data-bigk]");
+      if (b) { openBig(id, b.dataset.bigk); return; }
+      if (e.target.closest("[data-back]")) placeView(id);
+    };
   }
 
   document.addEventListener("click", (e) => {
@@ -1303,7 +1691,9 @@
   }
 
   /* ---------- 시작 ---------- */
+  let startedToday = false;
   (async () => {
+  { const ti = trip.days.findIndex((d) => d.date === nowJST().date); if (ti >= 0) { active = ti; startedToday = true; } }
   if (saved && saved.title !== SAMPLE_TITLE) { document.title = trip.title; render(); }
   const cfgKey = (window.APP_CONFIG?.GOOGLE_MAPS_API_KEY || "").trim();
   apiKey = cfgKey || safeGet(KEY_STORE) || "";
@@ -1316,11 +1706,25 @@
       showKeySetup("API 키가 거부됐어요. 키가 맞는지, Maps JavaScript API가 켜져 있는지, 키의 웹사이트 제한에 이 주소가 들어 있는지 확인해 주세요.");
     };
     loadGoogle(apiKey);
-    initMap().catch((e) => { console.error(e); showKeySetup(`지도를 불러오지 못했어요: ${e.message}`); });
+    initMap().catch((e) => {
+      console.error(e);
+      if (!navigator.onLine) {
+        const ov = $("#mapOverlay");
+        ov.innerHTML = `<div class="setup"><h2>📴 오프라인이에요</h2><p>지도는 인터넷이 연결되면 보여요. 일정·내비 정보·일본어 주소는 지금도 볼 수 있어요.</p></div>`;
+        ov.classList.add("show");
+      } else showKeySetup(`지도를 불러오지 못했어요: ${e.message}`);
+    });
+    window.addEventListener("online", () => { if (!gmReady) location.reload(); }, { once: true });
   }
   // 공유된 최신 일정 확인 (없거나 실패하면 이 기기의 일정 그대로)
   await syncFromShared();
   document.title = trip.title;
+  const ti = trip.days.findIndex((d) => d.date === nowJST().date);
+  if (ti >= 0 && !startedToday) { active = ti; startedToday = true; }
   render();
+  if (gmReady) draw(true);
+  loadWeather();
+  fillPlaceInfo();
+  if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
   })();
 })();

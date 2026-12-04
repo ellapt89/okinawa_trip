@@ -393,3 +393,91 @@ button { cursor: pointer; }
   .dlg-sticky { bottom: 0; margin: 14px -18px -18px; padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); }
   .dlg-actions .btn { padding: 10px 14px; font-size: 14px; }
 }
+
+/* ===== 보기/편집 모드 ===== */
+.view-mode .edit-only { display: none !important; }
+#modeBtn { white-space: nowrap; }
+#modeBtn.primary { font-weight: 700; }
+.view-mode .trip-title { pointer-events: none; }
+.view-mode .place { grid-template-columns: 34px 1fr; }
+.view-mode .p-name { white-space: normal; font-size: 16px; }
+.view-mode .p-time { font-size: 15px; }
+.view-mode .p-memo { font-size: 13px; }
+.view-mode .num { cursor: pointer; }
+.day-info { font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.day-weather { font-size: 14px; }
+.muted { color: var(--muted); }
+.today-tab:not(.active) { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.chg-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2563eb; margin-left: 2px; vertical-align: middle; }
+
+/* 오늘 · 다음 목적지 */
+.today {
+  list-style: none; margin: 0 0 12px; padding: 14px; border-radius: var(--radius);
+  background: var(--accent-soft); border: 1px solid var(--accent); display: grid; gap: 8px;
+}
+.today.done { border-style: dashed; }
+.td-label { font-size: 13px; font-weight: 700; color: var(--accent); }
+.td-now { font-size: 15px; }
+.td-next { font-size: 18px; cursor: pointer; line-height: 1.35; }
+.td-next b { word-break: keep-all; }
+.td-tag { display: inline-block; font-size: 12px; background: var(--accent); color: #fff; border-radius: 999px; padding: 2px 8px; margin-right: 6px; vertical-align: 2px; }
+.td-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.td-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.td-actions .btn { justify-content: center; padding: 12px 10px; font-size: 15px; font-weight: 700; }
+.td-crit { font-size: 14px; background: var(--panel); border-radius: 8px; padding: 8px 10px; color: var(--warn); }
+
+/* 배지·태그·비 대안 */
+.badge.crit { background: var(--accent); color: #fff; }
+.badge.nap { background: #ede9fe; color: #5b21b6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge.nap { background: #2e2550; color: #c4b5fd; } }
+.p-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.p-tags span { font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+.p-rain { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.p-rain.on { color: #1d4ed8; background: #dbeafe; border-radius: 6px; padding: 4px 8px; font-weight: 500; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .p-rain.on { background: #1e2a4a; color: #93c5fd; } }
+.chg-label { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #2563eb; border-radius: 999px; padding: 1px 7px; margin-right: 6px; vertical-align: 2px; }
+.place.changed { border-color: #2563eb; }
+
+/* 보기 모드 이동 줄 */
+.leg.view { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.leg-ic { font-size: 16px; }
+.leg-nap { font-size: 12px; color: #5b21b6; background: #ede9fe; border-radius: 999px; padding: 1px 8px; }
+
+/* 전체 보기 */
+.ov-banner { margin: 0 0 12px; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-soft); color: var(--text); font-size: 15px; font-weight: 500; }
+.ov-banner[data-goto] { cursor: pointer; }
+.ov-crit { font-size: 13px; color: var(--accent); margin-top: 6px; }
+.ov-w { font-size: 13px; font-weight: 400; margin-left: auto; }
+
+/* 팝업 추가분 */
+.dlg p.pv-warn, .pv-warn { margin: 6px 0 0; font-size: 14px; color: var(--warn); background: var(--warn-soft); border-radius: 8px; padding: 6px 10px; }
+.pv-ja.pv-digits { font-family: inherit; font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; letter-spacing: .5px; }
+.pv-ja small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-bottom: 2px; font-family: "Noto Sans KR", sans-serif; }
+.pe-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pe-row input[type=time] { width: auto; flex: 1 1 120px; min-width: 0; }
+.pe-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.pe-form label.pe-chk { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: 14px; }
+.pe-form .pe-chk input { width: 20px; height: 20px; padding: 0; flex: none; }
+.big-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+.big-tabs button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+.big-tabs button.on { background: var(--text); color: var(--panel); border-color: var(--text); }
+.ja-big.digits { font-family: inherit; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+
+/* 준비물 */
+.checklist { list-style: none; padding: 4px 0 16px; }
+.ck-head { display: grid; gap: 4px; margin-bottom: 10px; font-size: 17px; }
+.ck-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.ck-list li { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.ck-list label { flex: 1; display: flex; align-items: center; gap: 10px; padding: 12px; font-size: 15px; cursor: pointer; min-width: 0; }
+.ck-list input { width: 22px; height: 22px; flex: none; accent-color: var(--accent); }
+.ck-list li.done span { text-decoration: line-through; color: var(--muted); }
+.ck-add { display: flex; gap: 8px; margin-bottom: 10px; }
+.ck-add input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 10px; color: var(--text); }
+
+@media (max-width: 860px) {
+  #modeBtn { height: 40px; padding: 0 10px; font-size: 13px; }
+  .view-mode .place { grid-template-columns: 30px 1fr; }
+  .td-next { font-size: 17px; }
+}
+.rain-alert { display: block; margin-top: 6px; font-size: 14px; font-weight: 500; color: #1d4ed8; background: #dbeafe; border-radius: 8px; padding: 6px 10px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rain-alert { background: #1e2a4a; color: #93c5fd; } }
