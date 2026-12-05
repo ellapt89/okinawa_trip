@@ -360,7 +360,10 @@
       ${w ? `<div class="day-weather">${w}</div>` : ""}` : `
       <div class="day-info"><b>${esc(fmtDate(day.date))}</b> · ${esc(day.start)} 출발 · ${MODES[modeOf(day)].icon} ${MODES[modeOf(day)].label}</div>
       ${w ? `<div class="day-weather">${w}</div>` : ""}`;
-    $("#dayHead").innerHTML = top + info + (day.note ? `<p class="day-note">${esc(day.note)}</p>` : "");
+    const note = editMode
+      ? `<label class="day-note-edit"><span>📝 이날 메모</span><textarea data-day="note" rows="3" placeholder="예: 9:00 체크아웃. 아기는 출발 뒤 차에서 낮잠.">${esc(day.note || "")}</textarea></label>`
+      : day.note ? `<p class="day-note">${esc(day.note)}</p>` : "";
+    $("#dayHead").innerHTML = top + info + note;
   }
 
   function renderPlaces(day) {
@@ -743,6 +746,14 @@
       });
       day.mode = next;
       changed(day, { reroute: true });
+      return;
+    }
+    if (t.dataset.day === "note" && day) {
+      const v = t.value.trim();
+      if (v === (day.note || "")) return;
+      if (v) day.note = v; else delete day.note;
+      save(true); renderSync(); renderSummary(day);
+      toast("이날 메모를 저장했어요");
       return;
     }
     if (t.dataset.day && day) {
@@ -1403,7 +1414,7 @@
     if (tel) navRows.push(row("tel", "📞 전화번호 · 내비 '電話番号' 검색", tel, `<a class="btn spk" href="tel:${esc(tel.replace(/[^\d+]/g, ""))}" aria-label="전화 걸기">📞</a>`));
     if (p.mapcode) navRows.push(row("mapcode", "🔢 맵코드 · 내비 'マップコード' 검색", p.mapcode));
     if (ja.name) navRows.push(row("name", "🇯🇵 일본어 이름", ja.name, `<button class="btn spk" data-say="${esc(ja.name)}" aria-label="일본어로 읽기">🔊</button>`));
-    if (ja.addr) navRows.push(row("addr", "🇯🇵 일본어 상세주소", ja.addr, `<button class="btn spk" data-say="${esc(ja.addr)}" aria-label="일본어로 읽기">🔊</button>`));
+    if (ja.addr && ja.addr !== ja.name) navRows.push(row("addr", "🇯🇵 일본어 상세주소", ja.addr, `<button class="btn spk" data-say="${esc(ja.addr)}" aria-label="일본어로 읽기">🔊</button>`));
     const loading = needsInfo(p) && navigator.onLine;
     if (!tel && !p.mapcode && !loading) navRows.push(`<p class="pv-muted">전화번호·맵코드가 없어요.${editMode ? " <b>✎ 수정</b>에서 넣을 수 있어요." : ""}
       <a href="https://www.google.com/search?q=${encodeURIComponent((ja.name || p.name) + " マップコード")}" target="_blank" rel="noopener">맵코드 찾아보기 ↗</a></p>`);
@@ -1569,7 +1580,7 @@
       ["tel", "📞 전화", tel, "렌터카 내비의 '電話番号(전화번호)' 검색에 입력하세요."],
       ["mapcode", "🔢 맵코드", p.mapcode, "렌터카 내비의 'マップコード(맵코드)' 검색에 입력하세요."],
       ["name", "🇯🇵 이름", ja.name, "현지 분이나 택시 기사님께 보여 주세요."],
-      ["addr", "🇯🇵 주소", ja.addr, "현지 분이나 택시 기사님께 보여 주세요."],
+      ["addr", "🇯🇵 주소", ja.addr !== ja.name ? ja.addr : "", "현지 분이나 택시 기사님께 보여 주세요."],
     ].filter((x) => x[2]);
     const cur = items.find((x) => x[0] === kind) || items[0];
     if (!cur) {
@@ -1580,7 +1591,7 @@
     } else {
       const [k, , text, hint] = cur;
       const isJa = k === "name" || k === "addr";
-      const other = k === "addr" ? ja.name : k === "name" ? ja.addr : "";
+      const other = ja.name === ja.addr ? "" : k === "addr" ? ja.name : k === "name" ? ja.addr : "";
       openDialog(`
         <p class="ja-hint">${esc(p.name)}</p>
         ${items.length > 1 ? `<div class="big-tabs">${items.map(([kk, label]) => `<button class="${kk === k ? "on" : ""}" data-bigk="${kk}">${label}</button>`).join("")}</div>` : ""}
