@@ -325,11 +325,7 @@ button { cursor: pointer; }
 .dlg .ok { color: #2f855a; }
 .dlg-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px; }
 
-.iw { font-family: "Noto Sans KR", sans-serif; color: #1f1d1a; max-width: 240px; }
-.iw b { display: block; font-size: 14px; margin-bottom: 2px; }
-.iw small { color: #77726a; display: block; margin-bottom: 8px; }
-.iw .iw-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.iw button { border: 0; background: #d6453d; color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+/* (말풍선 스타일은 아래 "지도 말풍선"으로 옮김) */
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
@@ -700,4 +696,40 @@ body { letter-spacing: -.01em; }
 @media (max-width: 860px) {
   /* backdrop-filter가 있으면 고정 메뉴가 헤더 안에 갇힘 → 모바일은 불투명 배경 */
   .panel-top { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
+}
+
+/* ---------- 지도 말풍선 (B안) ---------- */
+.gm-style .gm-style-iw-c { padding: 0 !important; border-radius: 14px !important; box-shadow: 0 6px 24px rgba(0,0,0,.18) !important; background: var(--panel) !important; }
+.gm-style .gm-style-iw-d { overflow: auto !important; padding: 0 !important; max-height: none !important; }
+.gm-style .gm-style-iw-tc::after { background: var(--panel) !important; }
+.iw { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; color: var(--text); width: 248px; max-width: 72vw; padding: 12px 12px 12px 14px; box-sizing: border-box; }
+.iw-head { display: flex; align-items: flex-start; gap: 8px; }
+.iw-head b { flex: 1; font-size: 16px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.iw-num { flex: none; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.iw-x { flex: none; width: 26px; height: 26px; margin: -4px -4px 0 0; border: 0; border-radius: 50%; background: var(--fill, rgba(120,120,128,.12)); color: #8e8e93; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.iw-x svg { width: 12px; height: 12px; }
+.iw-st { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--text); }
+.iw-st b { font-weight: 700; }
+.iw-st.now { color: var(--accent, #0a84ff); }
+.iw-st.next { color: var(--accent, #0a84ff); }
+.iw-st.done { color: #8e8e93; font-weight: 500; }
+.iw-st.plain { color: #8e8e93; font-weight: 500; }
+.iw-bar { height: 4px; border-radius: 2px; background: var(--fill, rgba(120,120,128,.16)); margin-top: 6px; overflow: hidden; }
+.iw-bar i { display: block; height: 100%; background: var(--accent, #0a84ff); border-radius: 2px; }
+.iw-facts { margin-top: 6px; font-size: 13px; color: #8e8e93; line-height: 1.45; }
+.iw-flags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; }
+.iw-memo { margin-top: 8px; padding: 7px 9px; border-radius: 8px; background: var(--fill, rgba(120,120,128,.12)); font-size: 12.5px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.iw-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.iw-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: var(--fill, rgba(120,120,128,.12)); color: var(--accent, #0a84ff); font: 600 14px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.iw-btn.primary { background: var(--accent, #0a84ff); color: #fff; }
+.iw-btn.icon { flex: none; width: 34px; padding: 0; }
+.iw-btn svg { width: 16px; height: 16px; }
+.iw :focus:not(:focus-visible) { outline: none; }
+@media (prefers-color-scheme: dark) {
+  .gm-style .gm-style-iw-c, .gm-style .gm-style-iw-tc::after { background: #2c2c2e !important; }
+  .iw, .iw-st, .iw-memo { color: #f2f2f7; }
+  .iw-st.now, .iw-st.next { color: #409cff; }
+  .iw-x, .iw-btn, .iw-memo, .iw-bar { background: rgba(120,120,128,.28); }
+  .iw-btn { color: #409cff; }
+  .iw-btn.primary { background: #0a84ff; color: #fff; }
 }
