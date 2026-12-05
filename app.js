@@ -615,13 +615,89 @@
     if (!p) return;
     if (gmReady) {
       if (!fromMap) map.panTo({ lat: p.lat, lng: p.lng });
-      const s = schedule(day)[day.places.indexOf(p)];
-      infoWin.setContent(`<div class="iw"><b>${esc(p.name)}</b><small>${fmtClock(s.arrive)} – ${fmtClock(s.depart)} · ${fmtDur(Number(p.stay) || 0)} 머묾</small></div>`);
+      infoWin.setContent(iwPlace(day, p));
       infoWin.setPosition({ lat: p.lat, lng: p.lng });
       infoWin.open({ map });
+      iwPid = p.id;
     }
     document.querySelector(`.place[data-id="${id}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
+
+  /* ---------- 지도 말풍선 ---------- */
+  let iwPid = null;
+  const fmtLeft = (min) => (min >= 60 ? `${Math.floor(min / 60)}시간${min % 60 ? ` ${min % 60}분` : ""}` : `${Math.max(1, min)}분`);
+  // 시간 맥락에 따라: 지금 여기 / 다음 목적지 / 오늘 나중 / 다녀온 곳 / 다른 날
+  function iwPlace(day, p) {
+    const i = day.places.indexOf(p), sch = schedule(day), s = sch[i];
+    const di = trip.days.indexOf(day), color = colorOf(di);
+    const now = nowJST(), isToday = day.date === now.date, m = now.min;
+    let status = "", bar = "", here = false;
+    if (isToday) {
+      const ci = day.places.findIndex((_, k) => sch[k].depart > m); // 지금 또는 다음
+      const atStart = ci === 0 && sch[0].arrive > m;
+      if (s.depart <= m && !(i === 0 && atStart)) status = `<div class="iw-st done">다녀온 곳 · ${fmtClock(s.depart)} 출발</div>`;
+      else if (s.arrive <= m || (i === 0 && atStart)) {
+        here = true;
+        const left = s.depart - m;
+        status = `<div class="iw-st now">지금 여기 · ${fmtClock(s.depart)} 출발까지 <b>${fmtLeft(left)}</b></div>`;
+        const stay = s.depart - s.arrive;
+        if (stay > 0 && s.arrive <= m) bar = `<div class="iw-bar"><i style="width:${Math.min(100, Math.round(((m - s.arrive) / stay) * 100))}%"></i></div>`;
+      } else {
+        const nextI = atStart ? 1 : sch[ci]?.arrive <= m ? ci + 1 : ci;
+        const isNext = i === nextI;
+        status = `<div class="iw-st ${isNext ? "next" : ""}">${isNext ? "다음 목적지 · " : ""}${fmtClock(s.arrive)} 도착 · <b>${fmtLeft(s.arrive - m)} 뒤</b></div>`;
+      }
+    } else {
+      status = `<div class="iw-st plain">Day ${di + 1} · ${esc(fmtDate(day.date))} · ${fmtClock(s.arrive)}${s.depart > s.arrive ? `–${fmtClock(s.depart)}` : ""}</div>`;
+    }
+    const facts = [];
+    const gone = isToday && s.depart <= m && !here;
+    if (isToday && !here && !gone) facts.push(`${fmtClock(s.arrive)}${s.depart > s.arrive ? `–${fmtClock(s.depart)} · ${fmtDur(s.depart - s.arrive)} 머묾` : " 출발"}`);
+    if (i > 0 && !here && !gone) {
+      const lm = legMin(day, day.legs[i - 1]), md = legMode(day, day.legs[i - 1]);
+      if (lm) facts.push(`앞 장소에서 ${MODES[md].go} ${fmtDur(lm)}`);
+    }
+    const ht = hoursText(day, p);
+    if (ht) facts.push(/영업/.test(ht) ? ht : `영업 ${ht}`);
+    // 지도 위 공간이 좁아서 두 줄로 묶음
+    if (facts.length > 2) facts.splice(1, facts.length - 1, facts.slice(1).join(" · "));
+    const flags = [];
+    if (p.critical && p.fixed) flags.push(`<span class="flag crit">${esc(p.fixed)}까지 꼭 도착</span>`);
+    if (s.late > 0) flags.push(`<span class="flag red">희망보다 ${fmtDur(s.late)} 늦음</span>`);
+    const hi = hoursIssue(day, p, s);
+    if (hi) flags.push(`<span class="flag orange">${esc(hi.text)}</span>`);
+    if (napOverlap(s.arrive, s.depart)) flags.push(`<span class="flag purple">낮잠 시간</span>`);
+    const tel = telOf(p);
+    const md = i > 0 ? legMode(day, day.legs[i - 1]) : "DRIVE";
+    const box = document.createElement("div");
+    box.className = "iw";
+    box.innerHTML = `
+      <div class="iw-head"><span class="iw-num" style="background:${color}">${i + 1}</span><b>${esc(p.name)}</b>
+        <button class="iw-x" data-iw="close" aria-label="닫기">${svg('<path d="M6 6l12 12M18 6 6 18"/>', 14)}</button></div>
+      ${status}${bar}
+      ${facts.length ? `<div class="iw-facts">${facts.map(esc).join("<br>")}</div>` : ""}
+      ${flags.length ? `<div class="iw-flags">${flags.join("")}</div>` : ""}
+      ${p.memo ? `<div class="iw-memo">${esc(p.memo)}</div>` : ""}
+      <div class="iw-actions">
+        <a class="iw-btn primary" href="${navUrl(p, md)}" target="_blank" rel="noopener">${IC.nav}길안내</a>
+        <button class="iw-btn" data-iw="more">자세히</button>
+        ${tel ? `<a class="iw-btn icon" href="tel:${esc(tel.replace(/[^\d+]/g, ""))}" aria-label="전화">${IC.phone}</a>` : ""}
+      </div>`;
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-iw]");
+      if (!b) return;
+      if (b.dataset.iw === "close") { infoWin.close(); iwPid = null; }
+      else openPlace(p.id);
+    });
+    return box;
+  }
+  // 1분마다: 오늘 화면의 남은 시간·다음 목적지·말풍선 새로 그림
+  setInterval(() => {
+    const day = curDay();
+    if (!day || day.date !== nowJST().date || document.hidden) return;
+    renderDayHead(day);
+    if (iwPid && gmReady && infoWin.isOpen) { const p = day.places.find((x) => x.id === iwPid); if (p) infoWin.setContent(iwPlace(day, p)); }
+  }, 60e3);
 
   /* ---------- 변경 동작 ---------- */
   // 사용자가 일정을 고쳤을 때
@@ -929,7 +1005,8 @@
       mapTypeControl: false, streetViewControl: false, fullscreenControl: false,
       clickableIcons: true,
     });
-    infoWin = new InfoWindow();
+    infoWin = new InfoWindow({ headerDisabled: true, maxWidth: 300 });
+    infoWin.addListener("closeclick", () => { iwPid = null; });
     gmReady = true;
 
     setupAutocomplete(places);
@@ -984,9 +1061,12 @@
     const box = document.createElement("div");
     box.className = "iw";
     const targets = active < 0 ? trip.days.map((_, i) => i) : [active];
-    box.innerHTML = `<b>${esc(info.name)}</b>${info.address ? `<small>${esc(info.address)}</small>` : "<small>&nbsp;</small>"}
-      ${editMode ? `<div class="iw-actions">${targets.map((i) => `<button data-add="${i}">Day ${i + 1}에 추가</button>`).join("")}</div>` : `<small>장소를 추가하려면 위의 '✎ 편집'을 눌러 주세요</small>`}`;
+    box.innerHTML = `<div class="iw-head"><b>${esc(info.name)}</b><button class="iw-x" data-iw="close" aria-label="닫기">${svg('<path d="M6 6l12 12M18 6 6 18"/>', 14)}</button></div>
+      ${info.address ? `<div class="iw-facts">${esc(info.address)}</div>` : ""}
+      ${editMode ? `<div class="iw-actions">${targets.map((i) => `<button class="iw-btn primary" data-add="${i}">Day ${i + 1}에 추가</button>`).join("")}</div>` : `<div class="iw-facts">장소를 추가하려면 위의 '편집'을 눌러 주세요</div>`}`;
+    iwPid = null;
     box.addEventListener("click", (ev) => {
+      if (ev.target.closest("[data-iw='close']")) { infoWin.close(); return; }
       const b = ev.target.closest("[data-add]");
       if (!b) return;
       let name = info.name;
