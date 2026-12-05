@@ -539,7 +539,7 @@ body { letter-spacing: -.01em; }
 #dayHead { padding: 16px 16px 0; gap: 0; display: block; }
 .dh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
 .dh-date { font-size: 13px; font-weight: 600; color: var(--muted); }
-.dh-title { margin: 2px 0 2px; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; }
+.dh-title { margin: 2px 0 2px; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
 .dh-sub { font-size: 15px; color: var(--muted); }
 #dayHead .day-note { margin: 14px 0 0; background: var(--panel); border-radius: var(--radius); padding: 12px 14px; font-size: 15px; line-height: 1.55; color: var(--text); }
 .sec-h { font-size: 13px; color: var(--muted); margin: 22px 4px 7px; font-weight: 500; }
@@ -682,7 +682,7 @@ body { letter-spacing: -.01em; }
   .tab { padding: 4px 0; font-size: 15px; }
   .tab:first-child, .tab[data-tab="check"], .tab.add { font-size: 13px; padding: 0 10px; }
   #dayHead { padding: 14px 12px 0; }
-  .dh-title { font-size: 28px; }
+  .dh-title { font-size: 21px; }
   #places { margin: 0 12px; }
   #places .place { grid-template-columns: 48px minmax(0, 1fr) 14px; padding: 11px 12px; gap: 10px; }
   .edit-mode #places .place { grid-template-columns: 48px minmax(0, 1fr) 30px; }
