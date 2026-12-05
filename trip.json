@@ -55,12 +55,18 @@
     {
      "id": "p52yka",
      "name": "모토부 빌라 (숙소)",
-     "address": "모토부조 비세 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.701178,
-     "lng": 127.881734,
+     "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
+     "lat": 26.6779608,
+     "lng": 127.8886178,
      "stay": 0,
      "fixed": "16:30",
-     "memo": "체크인 → 장보기, 저녁은 숙소 주방"
+     "memo": "체크인 → 장보기, 저녁은 숙소 주방",
+     "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
+     "ja": {
+      "name": "本部町浦崎285-11",
+      "addr": "本部町浦崎285-11",
+      "manual": true
+     }
     }
    ],
    "legs": [
@@ -97,12 +103,18 @@
     {
      "id": "p7y9gt",
      "name": "모토부 빌라 (숙소)",
-     "address": "모토부조 비세 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.701178,
-     "lng": 127.881734,
+     "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
+     "lat": 26.6779608,
+     "lng": 127.8886178,
      "stay": 0,
      "fixed": "",
-     "memo": "7:30 아침"
+     "memo": "7:30 아침",
+     "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
+     "ja": {
+      "name": "本部町浦崎285-11",
+      "addr": "本部町浦崎285-11",
+      "manual": true
+     }
     },
     {
      "id": "p83yg6",
@@ -118,12 +130,18 @@
     {
      "id": "p9pus8",
      "name": "모토부 빌라 (숙소)",
-     "address": "모토부조 비세 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.701178,
-     "lng": 127.881734,
+     "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
+     "lat": 26.6779608,
+     "lng": 127.8886178,
      "stay": 120,
      "fixed": "",
-     "memo": "낮잠 (수족관에서 차로 2분)"
+     "memo": "낮잠 (수족관에서 차로 2분)",
+     "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
+     "ja": {
+      "name": "本部町浦崎285-11",
+      "addr": "本部町浦崎285-11",
+      "manual": true
+     }
     },
     {
      "id": "panxzg",
@@ -161,12 +179,18 @@
     {
      "id": "pdzc8d",
      "name": "모토부 빌라 (숙소)",
-     "address": "모토부조 비세 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.701178,
-     "lng": 127.881734,
+     "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
+     "lat": 26.6779608,
+     "lng": 127.8886178,
      "stay": 0,
      "fixed": "",
-     "memo": "숙소 BBQ (해 지기 전)"
+     "memo": "숙소 BBQ (해 지기 전)",
+     "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
+     "ja": {
+      "name": "本部町浦崎285-11",
+      "addr": "本部町浦崎285-11",
+      "manual": true
+     }
     }
    ],
    "legs": [
@@ -213,12 +237,18 @@
     {
      "id": "pf58uw",
      "name": "모토부 빌라 (숙소)",
-     "address": "모토부조 비세 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.701178,
-     "lng": 127.881734,
+     "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
+     "lat": 26.6779608,
+     "lng": 127.8886178,
      "stay": 0,
      "fixed": "",
-     "memo": "9:00 체크아웃"
+     "memo": "9:00 체크아웃",
+     "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
+     "ja": {
+      "name": "本部町浦崎285-11",
+      "addr": "本部町浦崎285-11",
+      "manual": true
+     }
     },
     {
      "id": "pgef9e",
@@ -245,12 +275,18 @@
     {
      "id": "pif6ie",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 60,
      "fixed": "15:00",
-     "memo": "체크인 → 미야기 해안 산책로"
+     "memo": "체크인 → 미야기 해안 산책로",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     },
     {
      "id": "pjueb3",
@@ -266,12 +302,18 @@
     {
      "id": "pk95ae",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 0,
      "fixed": "",
-     "memo": ""
+     "memo": "",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     }
    ],
    "legs": [
@@ -313,12 +355,18 @@
     {
      "id": "pmedeg",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 0,
      "fixed": "",
-     "memo": "부부 A 서핑 출발"
+     "memo": "부부 A 서핑 출발",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     },
     {
      "id": "pn23qj",
@@ -345,12 +393,18 @@
     {
      "id": "pp5j4z",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 120,
      "fixed": "",
-     "memo": "낮잠"
+     "memo": "낮잠",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     },
     {
      "id": "pqwwg4",
@@ -377,12 +431,18 @@
     {
      "id": "ps79vr",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 0,
      "fixed": "",
-     "memo": ""
+     "memo": "",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     }
    ],
    "legs": [
@@ -429,12 +489,18 @@
     {
      "id": "puoslq",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 150,
      "fixed": "",
-     "memo": "서핑 · 미야기 공원 · 점심 · 낮잠"
+     "memo": "서핑 · 미야기 공원 · 점심 · 낮잠",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     },
     {
      "id": "pv5xkq",
@@ -461,12 +527,18 @@
     {
      "id": "pxxb2a",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 0,
      "fixed": "",
-     "memo": ""
+     "memo": "",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     }
    ],
    "legs": [
@@ -498,12 +570,18 @@
     {
      "id": "pzpt6t",
      "name": "차탄 해안 독채 (숙소)",
-     "address": "차탄조 미야기 해안 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.328938,
-     "lng": 127.744062,
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
      "stay": 0,
      "fixed": "",
-     "memo": "10:00 체크아웃"
+     "memo": "10:00 체크아웃",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true
+     }
     },
     {
      "id": "p109vga",
@@ -541,12 +619,18 @@
     {
      "id": "p13n1f4",
      "name": "국제거리 아파트 (숙소)",
-     "address": "마키시역 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.217306,
-     "lng": 127.6925,
+     "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
+     "lat": 26.2186168,
+     "lng": 127.6887224,
      "stay": 15,
      "fixed": "15:00",
-     "memo": "가족 하차·체크인 (전용 주차 없음, 정차 짧게)"
+     "memo": "가족 하차·체크인 (전용 주차 없음, 정차 짧게)",
+     "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
+     "ja": {
+      "name": "比嘉アパート",
+      "addr": "那覇市牧志2丁目13-14",
+      "manual": true
+     }
     },
     {
      "id": "p14akfi",
@@ -599,12 +683,18 @@
     {
      "id": "p16jihp",
      "name": "국제거리 아파트 (숙소)",
-     "address": "마키시역 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.217306,
-     "lng": 127.6925,
+     "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
+     "lat": 26.2186168,
+     "lng": 127.6887224,
      "stay": 0,
      "fixed": "",
-     "memo": ""
+     "memo": "",
+     "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
+     "ja": {
+      "name": "比嘉アパート",
+      "addr": "那覇市牧志2丁目13-14",
+      "manual": true
+     }
     },
     {
      "id": "p17ztmv",
@@ -631,12 +721,18 @@
     {
      "id": "p19wp4q",
      "name": "국제거리 아파트 (숙소)",
-     "address": "마키시역 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.217306,
-     "lng": 127.6925,
+     "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
+     "lat": 26.2186168,
+     "lng": 127.6887224,
      "stay": 120,
      "fixed": "",
-     "memo": "낮잠 (비 오면 택시)"
+     "memo": "낮잠 (비 오면 택시)",
+     "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
+     "ja": {
+      "name": "比嘉アパート",
+      "addr": "那覇市牧志2丁目13-14",
+      "manual": true
+     }
     },
     {
      "id": "p1a4wzi",
@@ -700,12 +796,18 @@
     {
      "id": "p1doygp",
      "name": "국제거리 아파트 (숙소)",
-     "address": "마키시역 부근 · 정확한 주소로 바꿔 주세요",
-     "lat": 26.217306,
-     "lng": 127.6925,
+     "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
+     "lat": 26.2186168,
+     "lng": 127.6887224,
      "stay": 75,
      "fixed": "",
-     "memo": "7:00 아침 → 8:00 체크아웃 → 8:15 택시 2대"
+     "memo": "7:00 아침 → 8:00 체크아웃 → 8:15 택시 2대",
+     "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
+     "ja": {
+      "name": "比嘉アパート",
+      "addr": "那覇市牧志2丁目13-14",
+      "manual": true
+     }
     },
     {
      "id": "p1eiux0",
