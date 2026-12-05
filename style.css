@@ -718,7 +718,7 @@ body { letter-spacing: -.01em; }
 .iw-bar i { display: block; height: 100%; background: var(--accent, #0a84ff); border-radius: 2px; }
 .iw-facts { margin-top: 6px; font-size: 13px; color: #8e8e93; line-height: 1.45; }
 .iw-flags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; }
-.iw-memo { margin-top: 8px; padding: 7px 9px; border-radius: 8px; background: var(--fill, rgba(120,120,128,.12)); font-size: 12.5px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.iw-memo { margin-top: 8px; padding: 6px 9px; border-radius: 8px; background: var(--fill, rgba(120,120,128,.12)); font-size: 12.5px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .iw-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .iw-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 34px; padding: 0 10px; border: 0; border-radius: 9px; background: var(--fill, rgba(120,120,128,.12)); color: var(--accent, #0a84ff); font: 600 14px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .iw-btn.primary { background: var(--accent, #0a84ff); color: #fff; }
@@ -733,3 +733,31 @@ body { letter-spacing: -.01em; }
   .iw-btn { color: #409cff; }
   .iw-btn.primary { background: #0a84ff; color: #fff; }
 }
+
+/* ---------- 아기 일과 · 숙소 줄 · 타베로그 · 예약 · 일본어 ---------- */
+.td-baby { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--text); margin: -2px 0 12px; padding-bottom: 12px; border-bottom: .5px solid var(--sep); }
+.td-baby > span { flex: none; font-size: 12px; font-weight: 600; color: var(--purple); }
+.td-baby b { font-weight: 600; }
+#places .baby-mark { list-style: none; display: flex; gap: 8px; align-items: baseline; padding: 5px 14px 5px 24px; font-size: 12.5px; color: var(--purple); background: var(--panel); border-top: .5px solid var(--sep); }
+#places .baby-mark span { width: 40px; flex: none; font-variant-numeric: tabular-nums; font-weight: 600; }
+#places .place.lodge { padding-top: 8px; padding-bottom: 8px; }
+#places .place.lodge .p-name { font-size: 15px; color: var(--muted); }
+#places .place.lodge .p-time { font-size: 14px; font-weight: 500; color: var(--muted); }
+#places .place.lodge .p-ja { display: none; }
+.pv-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.pv-links .btn { flex: 1 1 auto; justify-content: center; }
+.iw-tb { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 13px; }
+.iw-tb > span { color: #8e8e93; font-size: 12px; }
+.iw-link { color: var(--accent, #0a84ff); font-weight: 600; text-decoration: none; }
+.rsv-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.rsv-list li { display: flex; gap: 6px; }
+.rsv-name { flex: 1; min-width: 0; text-align: left; border: 0; background: var(--fill); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer; }
+.rsv-name small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.phr-list { margin-top: 12px; }
+.phr-list .pv-ja span { display: block; font-size: 16px; }
+.phr-list .pv-ja.on { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (prefers-color-scheme: dark) { .iw-link { color: #409cff; } }
+.iw-actions { flex-wrap: nowrap; }
+.iw-btn:not(.primary):not(.icon) { flex: 0 1 auto; padding: 0 9px; font-size: 13px; }
+.iw-head b { cursor: pointer; }
+.iw { width: 276px; max-width: 76vw; } .iw-btn.primary { flex: 1 0 auto; padding: 0 10px; }
