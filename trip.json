@@ -7,7 +7,7 @@
    "date": "2027-02-24",
    "start": "11:00",
    "mode": "DRIVE",
-   "note": "11:00 착륙 → 12:30 차 수령 → 12:45 점심. 고속도로로 북부 가며 차에서 낮잠. 저녁은 숙소에서 걸어서, 21시엔 아기 재우고 교대로 한잔.",
+   "note": "11:00 착륙 → 12:00 차 수령 → 13:00 점심. 고속도로로 북부 가며 차에서 낮잠 → 15:30 이온 나고점에서 첫 장보기(기저귀·이유식·아침거리). 저녁은 숙소에서 걸어서, 21시엔 아기 재우고 교대로 한잔.",
    "places": [
     {
      "id": "p11sq3",
@@ -15,7 +15,7 @@
      "address": "150 Kagamizu, Naha",
      "lat": 26.20013,
      "lng": 127.646645,
-     "stay": 30,
+     "stay": 46,
      "fixed": "",
      "memo": "11:00 착륙, 롯데렌터카 셔틀 타기",
      "placeId": "ChIJjSyLjsRp5TQRkP5WN6rOTFA",
@@ -32,9 +32,9 @@
      "address": "1-1174 Toyosaki, Tomigusuku",
      "lat": 26.158141,
      "lng": 127.654825,
-     "stay": 45,
-     "fixed": "",
-     "memo": "12:30 차 수령 (국제운전면허증·여권)",
+     "stay": 40,
+     "fixed": "12:00",
+     "memo": "12:00 셔틀 도착 → 차 수령 (국제운전면허증·여권)",
      "placeId": "ChIJj33pFcVp5TQRZjNB_ar60Y8",
      "hours": [
       [
@@ -92,9 +92,9 @@
      "address": "570-1 Bin, Tomigusuku, Okinawa 901-0214",
      "lat": 26.161988200000003,
      "lng": 127.68926759999998,
-     "stay": 50,
-     "fixed": "",
-     "memo": "12:45 점심 → 고속도로로 북부, 차에서 낮잠. 소키소바·다이토소바. 좌식(座敷)·키즈메뉴가 있어요. 구글 4.4, 타베로그 3.2. 한국어 후기는 적어요. 화 휴무",
+     "stay": 60,
+     "fixed": "13:00",
+     "memo": "13:00 점심 (아기는 공항에서 간식으로 버티기) → 고속도로로 북부, 차에서 낮잠. 소키소바·다이토소바. 좌식(座敷)·키즈메뉴가 있어요. 구글 4.4, 타베로그 3.2. 한국어 후기는 적어요. 화 휴무",
      "placeId": "ChIJlS6d7Ldp5TQRRh9mgOOxLyU",
      "ja": {
       "name": "ドライブインナナチ",
@@ -147,13 +147,75 @@
      "id": "ppos6tj"
     },
     {
+     "id": "phjnj7",
+     "name": "이온 나고점 (아기용품·장보기)",
+     "address": "4472 Nago",
+     "lat": 26.609693,
+     "lng": 127.9840272,
+     "stay": 54,
+     "fixed": "15:30",
+     "memo": "첫 장보기(첫 3일분). 2층 아기용품(기저귀·물티슈·이유식 파우치), 1층 슈퍼에서 아침거리·빵·물·우유·맥주까지 한 번에. 8~23시. 부족하면 2km 옆 니시마쓰야 나고오미나미점",
+     "placeId": "ChIJG1MS9PtV5DQRWRDTmYFzAko",
+     "ja": {
+      "name": "イオン名護店",
+      "addr": "名護市名護４４７２ 名護市字名護見取川原",
+      "v": 2,
+      "tel": "0980-54-8000"
+     },
+     "tel": "0980-54-8000",
+     "hours": [
+      [
+       0,
+       480,
+       0,
+       1380
+      ],
+      [
+       1,
+       480,
+       1,
+       1380
+      ],
+      [
+       2,
+       480,
+       2,
+       1380
+      ],
+      [
+       3,
+       480,
+       3,
+       1380
+      ],
+      [
+       4,
+       480,
+       4,
+       1380
+      ],
+      [
+       5,
+       480,
+       5,
+       1380
+      ],
+      [
+       6,
+       480,
+       6,
+       1380
+      ]
+     ]
+    },
+    {
      "id": "p37rkg",
      "name": "나고 파인애플 파크",
      "address": "1195 Biimata, Nago",
      "lat": 26.616497,
      "lng": 127.969574,
-     "stay": 75,
-     "fixed": "",
+     "stay": 60,
+     "fixed": "16:30",
      "memo": "비 오면 실내 매장 위주로 짧게",
      "placeId": "ChIJpRkTRFL_5DQRaoYquVrISOQ",
      "hours": [
@@ -208,68 +270,13 @@
      }
     },
     {
-     "id": "p4q1e2",
-     "name": "야에다케 베이커리",
-     "address": "1254 Izumi, Motobu",
-     "lat": 26.642255,
-     "lng": 127.928956,
-     "stay": 20,
-     "fixed": "",
-     "memo": "빵 사기 (다음 날 아침용)",
-     "placeId": "ChIJYXSwZC_55DQRGy1JNPZUpII",
-     "hours": [
-      [
-       0,
-       540,
-       0,
-       1020
-      ],
-      [
-       1,
-       540,
-       1,
-       1020
-      ],
-      [
-       2,
-       540,
-       2,
-       1020
-      ],
-      [
-       3,
-       540,
-       3,
-       1020
-      ],
-      [
-       4,
-       540,
-       4,
-       1020
-      ],
-      [
-       5,
-       540,
-       5,
-       1020
-      ]
-     ],
-     "ja": {
-      "name": "八重岳ベーカリー",
-      "addr": "本部町伊豆味1254",
-      "tel": "0980-47-5642",
-      "v": 2
-     }
-    },
-    {
      "id": "p52yka",
      "name": "모토부 빌라 (숙소)",
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 60,
-     "fixed": "",
+     "stay": 19,
+     "fixed": "18:00",
      "memo": "체크인. 아침거리는 걸어서 3분 패밀리마트(해양박공원 앞점)",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
@@ -286,7 +293,7 @@
      "address": "1421-5 Yamagawa, Motobu, Kunigami District, Okinawa 905-0205",
      "lat": 26.682197199999997,
      "lng": 127.88360469999999,
-     "stay": 75,
+     "stay": 81,
      "fixed": "18:30",
      "memo": "어부 요리 정식·해산물 덮밥. 좌식·테이블이 있어 가족 손님이 많아요. 타베로그 3.48로 이 동네 최고점. 예약 불가 → 18:30 전에 도착. 21:30 마감. 한국인 후기도 많은 편",
      "placeId": "ChIJg5rPB9L75DQRm5lyoH0YXF4",
@@ -395,8 +402,8 @@
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 0,
-     "fixed": "",
+     "stay": 46,
+     "fixed": "20:00",
      "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
@@ -413,7 +420,7 @@
      "address": "669-1 Toyohara, Motobu, Kunigami District, Okinawa 905-0204",
      "lat": 26.685291,
      "lng": 127.88676649999998,
-     "stay": 60,
+     "stay": 49,
      "fixed": "21:00",
      "memo": "카페 & 바, 라이브 음악이 있는 날도 있어요. 구글 4.9. 22시 마감이라 짧게. 목 휴무",
      "placeId": "ChIJqb_4ndP75DQRMacNZIBJHRY",
@@ -544,7 +551,7 @@
      "lat": 26.6779608,
      "lng": 127.8886178,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:00",
      "memo": "",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
@@ -576,27 +583,30 @@
     },
     {
      "a": "ppos6tj",
+     "b": "phjnj7",
+     "mode": "DRIVE",
+     "sec": 4040,
+     "m": 75871,
+     "poly": "}wt~CoijjW~@Bb@DFRyA^}Bt@s@JaA@u@Kq@Um@e@k@s@sAwCiFeL]i@w@}@qAiAuAaAyAi@mAEqB@s@Hm@Rw@d@sG`FgChBMLm@}@W_@Sq@Gu@BaH@eBCo@Qy@[y@o@aA{AuBWo@Ku@C_@By@RkAPaADm@Au@QmAFO}AgJ{@_EgB_Ho@}BuAmE_CyGiIySaEcLsC}IqB}GoBiHiCkKu@kDi@iDUuCM}C?{CN_Ej@_LFyDA}CIqCMkCk@{Ea@_C{@sDwAmEcByD{AmCwAwBqA_BeBmBmCaCyB}AaDgBcAe@gDoAwC}@wFuAsH{A{GcAoDa@MASEeFa@mEYeGQoCA}CHsDXsJ|A{e@hIgCZSDeBHcAB{CE{CU{B]cCk@kC_AsCwAyCcB}BgAsAa@eASkBMiA?cBPoB`@sKnCmB^sBd@sC\\wGh@}BDiD?cBIOI{EYeLgAuFq@yHcAyKgBcJcByEcA_GyAuGsBcDoAeD{AuC{AwEyCoCoBcFgE_DaDiDaEuC_EeBuCqAmCiAsCm@qBi@}Ba@mBa@sCWgDi@uKWgD]yBg@yBu@}BiAcCmAoBqA}AaAaA_BoAkBmAaJ_FcC_BqBeBkBsByAqByAiCeBkDkEkJy@}A_CuDgB_CuCaDcBaB_CiBqBuAsCaBcAi@uEoBcFoByP_G_Bk@cDsAeGcDoEwCoEeDuEuDoQoOcMoKwEoDoCkByCgBaD{AeDqAiDaAmDu@aEm@eJeAaGkAgD}@mEyAgDyAuRgJ_F}BaC_AeA[cCi@oAQgCQcCCiCJ{BVuCp@oBp@uCrAoF~CuErCoDfBsCfAuCz@gFnAmDd@sDVmEJyBAiDMgE_@gC_@yOmDyDo@cCSoBG}B@kCPeDf@iBd@uFvB}EbCm]bRyAp@gCt@gARqBJaBAuAOgASw@UuAm@gAo@_Au@c@c@aAoAeAmBq@aBmAwDeAgEu@{DwAkKs@eE{@qDi@aBu@cBw@yAyAqB{@aAiAeAuB{A}GaE{GwDqKwFsJsEiIqDoFuBuCaAqEoAmEaAsEw@yIgAuAKaHw@sC[aDg@iEcAsCw@kDmA{DeB_FoCgD_CmDoCyEkEqEsE{CoDsFiHcDkEsEqFoAuA{CwCiCwBiDaC{CmB}BiAuCiAw@Wk@MyEy@sDWeEIgJ?yDK{CW{B]sD}@_DmAcCkAgEiC}FuDsC}AaCeAqBo@eCo@aC_@{CYoCGkDBoCNoEf@wEx@qDv@qEnAiFfBaEbBaDzA{DvBsEvCeD`CsD~CeF~EkK|KiDdDwD|C_CdB_CxAkD`B{CjAcCt@aDt@aCb@cD\\oCPoDF{DCkEQgDWoGw@uEy@sEcAeFyA_FeByEmB{DmBgCyAeD{BqDmCwDcD_EyDwCeDeCaDuBwCoB}CeDgGkBaE_D{H}A{EU{@a@eAqAqFgAsF{@}Fo@aGoBqTm@iF{@eFcAsEu@cC{A}DwAwCyAeC_CgDcBmBcC}BwAiAqCqBaCqA}BeAiE}AkEqAuHuBoEsA_C{@wEsBaEaC_DsBqBeBsF_GuBsCoB{CgBcD{AgDsAqDwAyE{@{DaAuFi@cFU_EK}CEmEDkDHiC|@yRFkC?}CEiCQsDa@mE{@cGsBkLi@mD_@{DUcEEaDDgENeDXuCd@mDt@wD`AuDzBiHhDgKrAsEjAaF~@kFn@_Fn@uHR_FHeE?cEIeESmEi@{Gw@iGi@aDgAaFqAsEiAiDcDqIqIuSqByFuB_HaA{DgAiF_AaGu@gGo@wHa@mIc@uMUgI]wHWkDe@eEg@aDe@qBe@kB{@_CkAiCi@}@w@iA_AmAw@y@s@s@sB}AwBoAgBy@{Am@qKmDaDqA_CoAsA_A{@q@iBkByAiBgAeB_AmBaAcCw@sCa@sBg@{Dc@iGk@iJUeCWqBk@}Cu@qC{@iCy@kBsAgCwAuBkB}BeAgAwCaCeEuCoKuGuCwBuCgCeBkByBoCoByCkBiDcB{DuAcEeA{Dq@iDg@iDc@yEYsFKwGEyNCeMQkHSgDa@mEa@wCg@mC}@oDkAuDyAiDaBcDkBuC{BsCgCkCkB_BoCoBaCuA_DyAaDiAkCs@iDo@qC]qCSmCGyCDgCN{Cb@qCl@gDdAgEbBaGrCiI`E}D`BgDhAoEnA_F`AcEl@}Eb@yERoFDeRKuEDsDPwCXiDj@cDt@mDhAgDtAmDlB{CtBgCtBcCbC_CpCqBxCcBvCuAxCoAbDmAzDiAzEo@bDu@~Em@hFYhESvEG`CKtN@`AGdDOrBYzCWxAe@jBq@`B_A~AeAjAoA`AyAt@gA^_BZyALuBCgAIwAYsAc@aB{@aAy@eAkA_A{Ag@iAa@qA]mBKwAGkBD{AJ_AZmB|AeGTyALmA@yBEq@Ms@a@sAm@gA{@_A}@m@gAc@gASiAGyDAuCCsBQu@MM@_Co@iBu@yBmAmAaA}@e@}Ag@m@MuAKaBAqABgACg@Gw@Us@_@e@]gAuAk@oAqAcEaAeC[m@kA_ByAsAcAo@sBcAGIyA{@_D}BmAqA}C_EiBmCmEwHEOcAiB}GkOkCcFeDuFqGyJ_CyCqBwBcCuBcCeB}BqAoCoAoFqBmGkByEmAuG{Aw@OiCu@wAe@aBs@}FeDuBuAoCwBcD{C}L{LwE{EgCaCeBuAcBgAiAo@gAw@mAi@UEo@Ua@WqDqAkDeA}GaBqD[uEYqa@aBwEK{F?_HHiJb@iBJq@BgE~@gEj@gJ|@qBPqDh@gEx@uAZu@XAjBIdAyA`JSrBIvB?vBTrD^bCnBzIT`BHhBAfBM|ASpAwAxGYzBIfACvBDhAL|AXfBoD`AEaAFIx@G?[}@FCGCg@",
+     "key": "DRIVE:26.16199,127.68927|26.60969,127.98403"
+    },
+    {
+     "a": "phjnj7",
      "b": "p37rkg",
-     "sec": 4212,
-     "m": 76202,
-     "poly": "}wt~CoijjW~@Bb@DFRyA^}Bt@s@JaA@u@Kq@Um@e@k@s@sAwCiFeL]i@w@}@qAiAuAaAyAi@mAEqB@s@Hm@Rw@d@sG`FgChBMLm@}@W_@Sq@Gu@BaH@eBCo@Qy@[y@o@aA{AuBWo@Ku@C_@By@RkAPaADm@Au@QmAFO}AgJ{@_EgB_Ho@}BuAmE_CyGiIySaEcLsC}IqB}GoBiHiCkKu@kDi@iDUuCM}C?{CN_Ej@_LFyDA}CIqCMkCk@{Ea@_C{@sDwAmEcByD{AmCwAwBqA_BeBmBmCaCyB}AaDgBcAe@gDoAwC}@wFuAsH{A{GcAoDa@MASEeFa@mEYeGQoCA}CHsDXsJ|A{e@hIgCZSDeBHcAB{CE{CU{B]cCk@kC_AsCwAyCcB}BgAsAa@eASkBMiA?cBPoB`@sKnCmB^sBd@sC\\wGh@}BDiD?cBIOI{EYeLgAuFq@yHcAyKgBcJcByEcA_GyAuGsBcDoAeD{AuC{AwEyCoCoBcFgE_DaDiDaEuC_EeBuCqAmCiAsCm@qBi@}Ba@mBa@sCWgDi@uKWgD]yBg@yBu@}BiAcCmAoBqA}AaAaA_BoAkBmAaJ_FcC_BqBeBkBsByAqByAiCeBkDkEkJy@}A_CuDgB_CuCaDcBaB_CiBqBuAsCaBcAi@uEoBcFoByP_G_Bk@cDsAeGcDoEwCoEeDuEuDoQoOcMoKwEoDoCkByCgBaD{AeDqAiDaAmDu@aEm@eJeAaGkAgD}@mEyAgDyAuRgJ_F}BaC_AeA[cCi@oAQgCQcCCiCJ{BVuCp@oBp@uCrAoF~CuErCoDfBsCfAuCz@gFnAmDd@sDVmEJyBAiDMgE_@gC_@yOmDyDo@cCSoBG}B@kCPeDf@iBd@uFvB}EbCm]bRyAp@gCt@gARqBJaBAuAOgASw@UuAm@gAo@_Au@c@c@aAoAeAmBq@aBmAwDeAgEu@{DwAkKs@eE{@qDi@aBu@cBw@yAyAqB{@aAiAeAuB{A}GaE{GwDqKwFsJsEiIqDoFuBuCaAqEoAmEaAsEw@yIgAuAKaHw@sC[aDg@iEcAsCw@kDmA{DeB_FoCgD_CmDoCyEkEqEsE{CoDsFiHcDkEsEqFoAuA{CwCiCwBiDaC{CmB}BiAuCiAw@Wk@MyEy@sDWeEIgJ?yDK{CW{B]sD}@_DmAcCkAgEiC}FuDsC}AaCeAqBo@eCo@aC_@{CYoCGkDBoCNoEf@wEx@qDv@qEnAiFfBaEbBaDzA{DvBsEvCeD`CsD~CeF~EkK|KiDdDwD|C_CdB_CxAkD`B{CjAcCt@aDt@aCb@cD\\oCPoDF{DCkEQgDWoGw@uEy@sEcAeFyA_FeByEmB{DmBgCyAeD{BqDmCwDcD_EyDwCeDeCaDuBwCoB}CeDgGkBaE_D{H}A{EU{@a@eAqAqFgAsF{@}Fo@aGoBqTm@iF{@eFcAsEu@cC{A}DwAwCyAeC_CgDcBmBcC}BwAiAqCqBaCqA}BeAiE}AkEqAuHuBoEsA_C{@wEsBaEaC_DsBqBeBsF_GuBsCoB{CgBcD{AgDsAqDwAyE{@{DaAuFi@cFU_EK}CEmEDkDHiC|@yRFkC?}CEiCQsDa@mE{@cGsBkLi@mD_@{DUcEEaDDgENeDXuCd@mDt@wD`AuDzBiHhDgKrAsEjAaF~@kFn@_Fn@uHR_FHeE?cEIeESmEi@{Gw@iGi@aDgAaFqAsEiAiDcDqIqIuSqByFuB_HaA{DgAiF_AaGu@gGo@wHa@mIc@uMUgI]wHWkDe@eEg@aDe@qBe@kB{@_CkAiCi@}@w@iA_AmAw@y@s@s@sB}AwBoAgBy@{Am@qKmDaDqA_CoAsA_A{@q@iBkByAiBgAeB_AmBaAcCw@sCa@sBg@{Dc@iGk@iJUeCWqBk@}Cu@qC{@iCy@kBsAgCwAuBkB}BeAgAwCaCeEuCoKuGuCwBuCgCeBkByBoCoByCkBiDcB{DuAcEeA{Dq@iDg@iDc@yEYsFKwGEyNCeMQkHSgDa@mEa@wCg@mC}@oDkAuDyAiDaBcDkBuC{BsCgCkCkB_BoCoBaCuA_DyAaDiAkCs@iDo@qC]qCSmCGyCDgCN{Cb@qCl@gDdAgEbBaGrCiI`E}D`BgDhAoEnA_F`AcEl@}Eb@yERoFDeRKuEDsDPwCXiDj@cDt@mDhAgDtAmDlB{CtBgCtBcCbC_CpCqBxCcBvCuAxCoAbDmAzDiAzEo@bDu@~Em@hFYhESvEG`CKtN@`AGdDOrBYzCWxAe@jBq@`B_A~AeAjAoA`AyAt@gA^_BZyALuBCgAIwAYsAc@aB{@aAy@eAkA_A{Ag@iAa@qA]mBKwAGkBD{AJ_AZmB|AeGTyALmA@yBEq@Ms@a@sAm@gA{@_A}@m@gAc@gASiAGyDAuCCsBQu@MM@_Co@iBu@yBmAmAaA}@e@}Ag@m@MuAKaBAqABgACg@Gw@Us@_@e@]gAuAk@oAqAcEaAeC[m@kA_ByAsAcAo@{E}BkBgAmAaAs@s@cAmAqEaHeB_CyAuAmBuAoBeAmDuA_FiBmCqAkCaBwFyDkBgAcCeAqCy@iBa@cD_@aESkLa@gBMuBa@wAg@eB{@mA{@wAuAqCwCiA_AgAu@aAe@eBk@wBc@uPoCY?qAMsAAyBJ_LpAaEt@aDz@mK~DgB`AeAx@WTOTw@bAwBlD{FdK{AfDa@dA_AtCsPfn@UnAI|@QpFObA[`Ak@t@s@f@q@Ta@HiEf@aDTiBEsBSkBa@oAe@cB{@aBiAsAyA[]eAkBoAwC}DoJw@}Bu@cBkDsIgBmEmBfBURy@pAqBjEu@tAiC~C}F~Ge@^o@Rk@D_@Cg@Ki@YQSiAyAk@c@_@Om@Io@Dq@Rc@Za@`@aAnAk@^k@Pk@DcAK}ASs@A_ALq@ViCxAu@VeAL_A?kD_@_@?",
-     "key": "DRIVE:26.16199,127.68927|26.61650,127.96957"
+     "mode": "DRIVE",
+     "sec": 333,
+     "m": 2320,
+     "poly": "ublaDa|clWBj@HBv@G?Z{@FEHD`A_Bb@EQKCmAn@SNQXITMfAA^Jf@P\\^Xx@d@^ZjCjD|CdENNeJ`MwBpCmD`FeEzFo@nA_@dAYjASrAIjBEnEHdE_ALq@ViCxAu@VeAL_A?kD_@w@@k@H_@J",
+     "key": "DRIVE:26.60969,127.98403|26.61650,127.96957"
     },
     {
      "a": "p37rkg",
-     "b": "p4q1e2",
-     "sec": 872,
-     "m": 9056,
-     "poly": "snmaDo_alWq@Dq@Ps@^a@ZeCjCwBlCqAfAuAv@wAf@sJnB{ARwABgBIqASiCq@_AIkADc@F_D|@y@Do@Cm@KgFkBm@My@CuBJq@Em@Si@[_Ao@i@Ok@Em@F]Jg@Zc@j@mAxCm@`A{B`CmUtUkIjH}DnD}BlBo@^c@N{@P_ADeAIeH}@_BKaADk@NWH{@l@u@x@}AvBq@j@cAb@eCz@u@b@q@r@a@r@[`ASz@[lB{BhK[x@[d@]^q@b@{@X_@FiA@yBIg@Bq@P]R[X]j@Oj@{DdT]bAm@dAmDfFc@bA[tAG~@@~ARvDAtBOrBM|@m@zCQpAE~AJDBTQbEhCV\\PR^Zp@TX`@TVLr@nAd@|Ad@`AxA~B^`@nCdBRHHAn@QH@LHx@bA^HRDNJL\\EVOt@Ox@Uj@Sh@c@jBE\\Ft@Pz@`AfCDTARg@x@E^FRRl@B\\Mx@@Ph@x@`BrBd@Vn@XRZVl@DRTb@jBhCJZBd@BrDSlAGh@DNXP`A@ZHt@ZN@NCv@Wf@Bl@J`EMtAWXAZBvA^jACJBRJZn@H^PPzBd@`@?~Bk@v@CzBJN}@?]IUQKW?oAVa@CmA]OOGWB[Vc@Ue@w@q@Yi@mAkCK_@w@u@[YOq@Kq@",
-     "key": "DRIVE:26.61650,127.96957|26.64225,127.92896"
-    },
-    {
-     "a": "p4q1e2",
      "b": "p52yka",
-     "sec": 1009,
-     "m": 8421,
-     "poly": "{qraDibykWX~AJJz@x@PTLf@fAzBXh@x@r@Rb@Wf@AZHVRNrA\\^AlAWRBPPDVIz@GTB`AZ~Ar@fBHb@Af@CTSZ_@Nc@AiAMq@AuBToANcAF_AP_@DYCu@_@]CODKP?RFNn@RjBf@LN@PIXSj@@RTp@A^MZ]\\cAb@QJO^AXBv@KZa@^SRG\\BXTp@Dn@EVsAnBsAj@c@J_@Ce@Cc@DWLIRC\\J\\h@p@@PIPWRi@LeA?_ARaFdAwA^YP]j@e@bAYRm@XQTSh@WNmDb@a@@gACWHoA|@KRCLBl@Hn@PZPH~@L^NJLFVAb@ELON_@LM?cAYWB_@JUBs@EgAMa@@a@Hy@Xk@JQPC\\H|@R`BEXEHeAt@ULYJ}@DWDc@`@_D`D[ZYHs@Da@GQWGWE}@O[QO_@MaAKQEs@e@_A[sAKi@@YC[DZ`EHrBCdCUjMFnANfAf@jBPf@Pn@Jj@@`AEb@Sj@gBnCiAhBYl@Oh@UrAmB~Se@|D_@lAS|@_@lAm@jAq@z@yAnAm@b@cAdAQZMl@[d@i@p@Qh@AXBlAIlCOrBu@|CW\\]Nu@DcB@c@XYb@u@][IqAGoBVgJhByJ~AiARiI~@qCVyBLcBIeCg@yCgAiFwB_Be@kBYqI}@eD[Cf@ETBjBHpAFzBAPWzAa@z@]b@NFZB",
-     "key": "DRIVE:26.64225,127.92896|26.67796,127.88862"
+     "mode": "DRIVE",
+     "sec": 1257,
+     "m": 13250,
+     "poly": "wqmaDw~`lWs@^a@ZeCjCwBlCqAfAuAv@wAf@sJnB{ARwABgBIqASiCq@_AIkADc@F_D|@y@Do@Cm@KgFkBm@My@CuBJq@Em@Si@[_Ao@i@Ok@Em@F]Jg@Zc@j@mAxCm@`A{B`CmUtUkIjH}DnD}BlBo@^c@N{@P_ADeAIeH}@_BKaADk@NWH{@l@u@x@}AvBq@j@cAb@eCz@u@b@q@r@a@r@[`ASz@[lB{BhK[x@[d@]^q@b@{@X_@FiA@yBIg@Bq@P]R[X]j@Oj@{DdT]bAm@dAmDfFc@bA[tAG~@@~ARvDAtBOrBM|@m@zCQpASlF[hBaCpI]t@g@j@gChB[`@Q`@Mt@An@Dd@t@~BdA|CPv@?j@]tBCn@Hz@h@tCDt@CfAGb@{@~DGxACl@G\\QZSTqAp@UNORINOz@InAKd@Uf@oEvHm@dAe@fAq@jDGnA@dBHrAJ`AHlA@lAEvAo@xGE~AHnBHh@XbApAjCLl@@n@E~AAjAMtEAnCJhBtAnQHrBCdCUjMFnANfAf@jBPf@Pn@Jj@@`AEb@Sj@gBnCiAhBYl@Oh@UrAmB~Se@|D_@lAS|@_@lAm@jAq@z@yAnAm@b@cAdAQZMl@[d@i@p@Qh@AXBlAIlCOrBu@|CW\\]Nu@DcB@c@XYb@u@][IqAGoBVgJhByJ~AiARiI~@qCVyBLcBIeCg@yCgAiFwB_Be@kBYqI}@eD[Cf@ETBjBHpAFzBAPWzAa@z@]b@NFZB",
+     "key": "DRIVE:26.61650,127.96957|26.67796,127.88862"
     },
     {
      "a": "p52yka",
@@ -641,7 +651,7 @@
    "id": "pe957b",
    "title": "수족관 가는 날",
    "date": "2027-02-25",
-   "start": "08:15",
+   "start": "08:00",
    "mode": "DRIVE",
    "note": "7:30 숙소 아침(빵·편의점). 수족관 오픈런 → 12:00 숙소 옆 소바 → 낮잠. 비 오면 오후에 수족관 다시 보기(당일 재입장) 또는 오리온 견학을 이날로 당기기.",
    "places": [
@@ -651,7 +661,7 @@
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 0,
+     "stay": 26,
      "fixed": "",
      "memo": "7:30 아침 (전날 산 빵 + 편의점)",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
@@ -670,9 +680,9 @@
      "address": "424 Ishikawa, Motobu",
      "lat": 26.694338,
      "lng": 127.878013,
-     "stay": 195,
+     "stay": 201,
      "fixed": "08:30",
-     "memo": "오픈런 → 10:30 오키짱 극장 돌고래 쇼 → 11:45 나오기",
+     "memo": "오픈런 → 10:30 오키짱 극장 돌고래 쇼 → 11:50 나오기",
      "placeId": "ChIJPZ5hUjH65DQR_p_dD3CmCOo",
      "hours": [
       [
@@ -730,7 +740,7 @@
      "address": "200 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6776403,
      "lng": 127.89049120000001,
-     "stay": 40,
+     "stay": 27,
      "fixed": "12:00",
      "memo": "숙소에서 걸어서 3분이라 먹고 바로 낮잠. 구글 4.7, 한국어 후기 거의 없음. 수·일 휴무. 대안: 이즈미 소바(타베로그 3.58, 차로 15분)",
      "placeId": "ChIJRRcKHPihfmgRVliGVO1iOO4",
@@ -785,8 +795,8 @@
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 105,
-     "fixed": "",
+     "stay": 60,
+     "fixed": "12:30",
      "memo": "낮잠 12:30~13:30 (식당에서 걸어서 3분)",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
@@ -804,8 +814,8 @@
      "address": "538 Kouri, Nakijin",
      "lat": 26.700501,
      "lng": 128.024206,
-     "stay": 60,
-     "fixed": "15:00",
+     "stay": 55,
+     "fixed": "14:30",
      "memo": "",
      "placeId": "ChIJEx3cOjJY5DQRJM-BcuwWU-g",
      "hours": [
@@ -865,8 +875,8 @@
      "address": "나키진손 고우리",
      "lat": 26.686521,
      "lng": 128.017272,
-     "stay": 20,
-     "fixed": "",
+     "stay": 30,
+     "fixed": "15:30",
      "memo": "다리 건너며 드라이브, 잠깐 정차",
      "placeId": "ChIJyy0FRAhZ5DQRIfztLp8vdWc",
      "hours": [
@@ -890,8 +900,8 @@
      "address": "389 Bise, Motobu",
      "lat": 26.701587,
      "lng": 127.880225,
-     "stay": 40,
-     "fixed": "",
+     "stay": 54,
+     "fixed": "16:30",
      "memo": "후쿠기 가로수길 늦은 오후 산책",
      "placeId": "ChIJ6z_osjv65DQRNpoSOgG1iqM",
      "hours": [
@@ -915,8 +925,8 @@
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 0,
-     "fixed": "",
+     "stay": 47,
+     "fixed": "17:30",
      "memo": "",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
@@ -933,7 +943,7 @@
      "address": "189 Hamamoto, Motobu, Kunigami District, Okinawa 905-0216",
      "lat": 26.6725812,
      "lng": 127.88937600000001,
-     "stay": 90,
+     "stay": 77,
      "fixed": "18:30",
      "memo": "원래 하려던 숙소 BBQ 대신. 바다가 보이는 철판구이·빈손 BBQ. 키즈메뉴, 아기에게 고래상어 인형을 줬다는 후기. 완전 예약제",
      "placeId": "ChIJtydgUfv75DQR36bMKcjezKk",
@@ -1001,9 +1011,9 @@
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 0,
-     "fixed": "",
-     "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
+     "stay": 15,
+     "fixed": "20:00",
+     "memo": "20:00 아기 재우기 → 한 명씩 교대로 20:30 섬노래 라이브",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
       "name": "本部町浦崎285-11",
@@ -1019,8 +1029,8 @@
      "address": "463 Yamagawa, Motobu, Kunigami District, Okinawa 905-0205",
      "lat": 26.6837926,
      "lng": 127.8831678,
-     "stay": 60,
-     "fixed": "21:00",
+     "stay": 90,
+     "fixed": "20:30",
      "memo": "섬노래 라이브 이자카야. 2부(20:15~22:00)로 예약. 타베로그 3.3대. 일 휴무",
      "placeId": "ChIJSW83dDD45DQRw3C9uHnN3qs",
      "ja": {
@@ -1081,7 +1091,7 @@
      "lat": 26.6779608,
      "lng": 127.8886178,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:30",
      "memo": "",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
@@ -1197,7 +1207,7 @@
    "date": "2027-02-26",
    "start": "09:00",
    "mode": "DRIVE",
-   "note": "9:00 체크아웃. 오리온 견학 → 11:45 나고 시내 소바 → 차에서 낮잠 → 무나카타도 빵. 비 오면 만좌모 생략하고 고속도로로.",
+   "note": "9:00 체크아웃. 오리온 견학 → 11:30 나고 시내 소바 → 차에서 낮잠 → 만좌모 → 무나카타도 빵 → 15:30부터 차탄에서 아기용품 쇼핑(아카짱혼포·니시마쓰야). 비 오면 만좌모 생략하고 고속도로로.",
    "places": [
     {
      "id": "pf58uw",
@@ -1224,7 +1234,7 @@
      "address": "2-2-1 Agarie, Nago",
      "lat": 26.586788,
      "lng": 127.989497,
-     "stay": 90,
+     "stay": 86,
      "fixed": "10:00",
      "memo": "공장 견학(40분·예약) → 시음. 2층 비어 레스토랑은 안주 위주라 점심은 근처 식당으로",
      "placeId": "ChIJCc1c2JFV5DQRR5LUmCUC5js",
@@ -1278,8 +1288,8 @@
      "address": "1-chōme-9-3 Gusuku, Nago, Okinawa 905-0013",
      "lat": 26.5901622,
      "lng": 127.98226930000001,
-     "stay": 45,
-     "fixed": "",
+     "stay": 60,
+     "fixed": "11:30",
      "memo": "오래된 야에소바집. 국물은 주전자로 셀프 리필. 좌식에 아이용 좌식의자가 있다는 후기. 타베로그 3.47. 전용 주차장 없음(근처 유료), 현금만. 화 휴무",
      "placeId": "ChIJ67qJaIlV5DQRUIVlj5w3NBE",
      "ja": {
@@ -1341,8 +1351,8 @@
      "lat": 26.505235,
      "lng": 127.850478,
      "stay": 30,
-     "fixed": "13:00",
-     "memo": "12:30부터 차에서 낮잠. 어른이 교대로 보기",
+     "fixed": "13:30",
+     "memo": "가는 길 차에서 낮잠(12:30~13:30) → 깨면 산책. 잠이 길면 어른이 교대로 보기",
      "placeId": "ChIJ-adBh3gD5TQRGFnnzG897N8",
      "hours": [
       [
@@ -1401,8 +1411,8 @@
      "address": "1-20-2 Kakazu, Ginowan",
      "lat": 26.26029,
      "lng": 127.737451,
-     "stay": 20,
-     "fixed": "",
+     "stay": 10,
+     "fixed": "15:00",
      "memo": "다음 날 아침 빵 사기 (월~수 휴무라 이날 들러요)",
      "placeId": "ChIJofPhKY5s5TQRtWCWAaXVFLs",
      "hours": [
@@ -1439,14 +1449,137 @@
      }
     },
     {
+     "id": "prq2ml",
+     "name": "아카짱혼포 (한비타운)",
+     "address": "1-2-3 Kitamae, Chatan · 한비타운 2F",
+     "lat": 26.301509,
+     "lng": 127.76055,
+     "stay": 88,
+     "fixed": "15:30",
+     "memo": "이번 여행 메인 아기용품 쇼핑. 이유식(와코도·큐피 병·파우치), 기저귀, 아기 과자, 빨대컵·식기까지 일본 브랜드가 다 모여 있어요. 수유실·기저귀 교환대 있음. 9~22시",
+     "placeId": "ChIJjYmhJVsT5TQRR7cUW_FObpY",
+     "hours": [
+      [
+       0,
+       540,
+       0,
+       1320
+      ],
+      [
+       1,
+       540,
+       1,
+       1320
+      ],
+      [
+       2,
+       540,
+       2,
+       1320
+      ],
+      [
+       3,
+       540,
+       3,
+       1320
+      ],
+      [
+       4,
+       540,
+       4,
+       1320
+      ],
+      [
+       5,
+       540,
+       5,
+       1320
+      ],
+      [
+       6,
+       540,
+       6,
+       1320
+      ]
+     ],
+     "ja": {
+      "name": "アカチャンホンポ ハンビータウン店",
+      "addr": "北谷町北前1丁目2−3 ハンビータウン 2F",
+      "tel": "098-936-9101",
+      "v": 2
+     }
+    },
+    {
+     "id": "p9azd7",
+     "name": "니시마쓰야 차탄미하마점 (아기용품)",
+     "address": "2-18-4 Chatan",
+     "lat": 26.305497199999998,
+     "lng": 127.76060849999999,
+     "stay": 50,
+     "fixed": "17:00",
+     "memo": "아카짱혼포에서 차로 2분. 기저귀·이유식이 가장 싼 곳이라 남은 일정(나하 3박)분 대량 구매는 여기서. 10~21시",
+     "placeId": "ChIJDyl60RgT5TQRznCbperdy6c",
+     "ja": {
+      "name": "西松屋 北谷美浜店",
+      "addr": "北谷町北谷２丁目１８−４",
+      "v": 2,
+      "tel": "070-1182-0135"
+     },
+     "tel": "070-1182-0135",
+     "hours": [
+      [
+       0,
+       600,
+       0,
+       1260
+      ],
+      [
+       1,
+       600,
+       1,
+       1260
+      ],
+      [
+       2,
+       600,
+       2,
+       1260
+      ],
+      [
+       3,
+       600,
+       3,
+       1260
+      ],
+      [
+       4,
+       600,
+       4,
+       1260
+      ],
+      [
+       5,
+       600,
+       5,
+       1260
+      ],
+      [
+       6,
+       600,
+       6,
+       1260
+      ]
+     ]
+    },
+    {
      "id": "pif6ie",
      "name": "차탄 해안 독채 (숙소)",
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 150,
-     "fixed": "15:00",
-     "memo": "체크인 → 미야기 해안 산책로. 편의점은 차로(세븐일레븐 하마가와점)",
+     "stay": 21,
+     "fixed": "18:00",
+     "memo": "18:00 체크인 (아기용품 내려놓고 바로 저녁). 미야기 해안 산책은 2/27·2/28 아침에. 편의점은 차로(세븐일레븐 하마가와점)",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
       "name": "北谷町宮城1-692",
@@ -1462,7 +1595,7 @@
      "address": "2-214 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3295212,
      "lng": 127.74528230000001,
-     "stay": 75,
+     "stay": 81,
      "fixed": "18:30",
      "memo": "하와이안 카페 다이닝. 키즈메뉴, 아이에게 친절하다는 후기. 구글 4.8. 금~일만 영업, 21시 마감",
      "placeId": "ChIJ9dPxb04T5TQRQ-CRBWfjb3w",
@@ -1504,8 +1637,8 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 0,
-     "fixed": "",
+     "stay": 52,
+     "fixed": "20:00",
      "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -1522,7 +1655,7 @@
      "address": "1-135 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.328778699999997,
      "lng": 127.74641039999999,
-     "stay": 75,
+     "stay": 82,
      "fixed": "21:00",
      "memo": "부부가 하는 동네 이자카야. 치마구(족발구이)·소면 찬푸루가 명물, '도쿄에서 먹으러 온다'는 일본인 후기. 23시까지, 일 휴무",
      "placeId": "ChIJszmUbKAT5TQR7pY5YLtJeLw",
@@ -1581,7 +1714,7 @@
      "lat": 26.3249036,
      "lng": 127.7460358,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:30",
      "memo": "",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -1629,11 +1762,30 @@
     },
     {
      "a": "p109vga",
+     "b": "prq2ml",
+     "mode": "DRIVE",
+     "sec": 1204,
+     "m": 7720,
+     "poly": "c|g_DossjWBBh@o@j@_@fAg@fAgBPQdBkAnCkAb@OoAcC[kAc@wC?u@Fy@wAs@eBy@WWQ_@IYKy@Og@Wi@aCgDq@iAyDdHeAdB{@dBgDdGS\\}@hAy@l@i@XsDvAm@`@YZs@bAaCvD}MbWe@r@eAnAQNoC}RQgAg@eBi@iAs@gAaBqBi@i@aB}@wFwBoAo@wA}@sE{D}ByBaBgBwAyBaAcBoFgLsFuLg@}@iAgBeM{QcEgGwBqCmBcB{B_BaFoDcAe@k@UcD{@oDsAoSqIeBaAiAu@mByAmAw@gB{@iBm@y@SeFcAeH{AcCY}@Ic@rHChBeHNuC?uAI{B[n@mEVqA",
+     "key": "DRIVE:26.26029,127.73745|26.30151,127.76055"
+    },
+    {
+     "a": "prq2ml",
+     "b": "p9azd7",
+     "mode": "DRIVE",
+     "sec": 137,
+     "m": 672,
+     "poly": "g}o_DsexjWq@zDUbBwCq@aFcA{HgB{CcARs@",
+     "key": "DRIVE:26.30151,127.76055|26.30550,127.76061"
+    },
+    {
+     "a": "p9azd7",
      "b": "pif6ie",
-     "sec": 1697,
-     "m": 11452,
-     "poly": "c|g_DossjWBBh@o@j@_@fAg@fAgBPQdBkAnCkAb@OoAcC[kAc@wC?u@Fy@wAs@eBy@WWQ_@IYKy@Og@Wi@aCgDq@iAyDdHeAdB{@dBgDdGS\\}@hAy@l@i@XsDvAm@`@YZs@bAaCvD}MbWe@r@eAnAQNoC}RQgAg@eBi@iAs@gAaBqBi@i@aB}@wFwBoAo@wA}@sE{D}ByBaBgBwAyBaAcBoFgLsFuLg@}@iAgBeM{QcEgGwBqCmBcB{B_BaFoDcAe@k@UcD{@oDsAoSqIeBaAiAu@mByAmAw@gB{@iBm@y@SeFcAeH{AcCYaBM}EGsBM{F}@{M}BgCo@sAe@oGyCeB}@o@UeAYwASgAI}@?sBP}AZaC|@}ZpMuGjCuCt@cC`@gIbAwCn@yChA_CjAgBlA{VxSnBfDdI|RwKtJoD|CpD`Jj@lA",
-     "key": "DRIVE:26.26029,127.73745|26.32490,127.74604"
+     "mode": "DRIVE",
+     "sec": 611,
+     "m": 3419,
+     "poly": "myp_DigxjWSr@eOoFy@UiAOqCY_COgA?eALe@LaHzCcBfAoAhAo@v@s@d@{@\\mH`CeBf@wB\\eI~@oBReCf@gAd@{@j@aQxM_A|@c@p@y@`BwA|ArHzQwKtJoD|CpD`Jj@lA",
+     "key": "DRIVE:26.30550,127.76061|26.32490,127.74604"
     },
     {
      "a": "pif6ie",
@@ -1688,7 +1840,7 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 0,
+     "stay": 19,
      "fixed": "",
      "memo": "부부 A 서핑 출발 (8~10시)",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
@@ -1707,8 +1859,8 @@
      "address": "2-21 Chatan",
      "lat": 26.304168,
      "lng": 127.759041,
-     "stay": 200,
-     "fixed": "",
+     "stay": 201,
+     "fixed": "08:30",
      "memo": "해적선 놀이터. 비 오면 9:30 어린이 나라 원더 뮤지엄",
      "placeId": "ChIJHX52eCIT5TQRsh2qfP7jcxI",
      "hours": [
@@ -1767,7 +1919,7 @@
      "address": "10-7 Minato, Chatan, Nakagami District, Okinawa 904-0114",
      "lat": 26.322070999999998,
      "lng": 127.75022299999998,
-     "stay": 40,
+     "stay": 27,
      "fixed": "12:00",
      "memo": "동네 식당. 키즈메뉴. 구글 4.6, 한국어 후기 없음. 14:30 마감, 화·수 휴무",
      "placeId": "ChIJ2-DONwAT5TQRRfBGEm4x9UY",
@@ -1820,8 +1972,8 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 90,
-     "fixed": "",
+     "stay": 60,
+     "fixed": "12:30",
      "memo": "낮잠 12:30~13:30",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -1839,8 +1991,8 @@
      "address": "961-30 Ishikawa Kadekaru, Uruma",
      "lat": 26.421776,
      "lng": 127.796585,
-     "stay": 105,
-     "fixed": "15:00",
+     "stay": 120,
+     "fixed": "14:30",
      "memo": "유람선·물소 수레. 비 오면 이온몰 라이카무",
      "placeId": "ChIJ6QGtahAQ5TQRNzWbOSJf9P8",
      "hours": [
@@ -1889,74 +2041,13 @@
      }
     },
     {
-     "id": "prq2ml",
-     "name": "아카짱혼포 (한비타운)",
-     "address": "1-2-3 Kitamae, Chatan · 한비타운 2F",
-     "lat": 26.301509,
-     "lng": 127.76055,
-     "stay": 40,
-     "fixed": "",
-     "memo": "돌아오는 길에 아기용품 쇼핑",
-     "placeId": "ChIJjYmhJVsT5TQRR7cUW_FObpY",
-     "hours": [
-      [
-       0,
-       540,
-       0,
-       1320
-      ],
-      [
-       1,
-       540,
-       1,
-       1320
-      ],
-      [
-       2,
-       540,
-       2,
-       1320
-      ],
-      [
-       3,
-       540,
-       3,
-       1320
-      ],
-      [
-       4,
-       540,
-       4,
-       1320
-      ],
-      [
-       5,
-       540,
-       5,
-       1320
-      ],
-      [
-       6,
-       540,
-       6,
-       1320
-      ]
-     ],
-     "ja": {
-      "name": "アカチャンホンポ ハンビータウン店",
-      "addr": "北谷町北前1丁目2−3 ハンビータウン 2F",
-      "tel": "098-936-9101",
-      "v": 2
-     }
-    },
-    {
      "id": "pe2fh1c",
      "name": "차탄 해안 독채 (숙소)",
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 0,
-     "fixed": "",
+     "stay": 51,
+     "fixed": "17:30",
      "memo": "",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -1973,7 +2064,7 @@
      "address": "Okinawa, Nakagami District, 中頭郡北谷町Miyagi, 字宮城2-57-2Ｆ",
      "lat": 26.329787399999997,
      "lng": 127.74384839999999,
-     "stay": 75,
+     "stay": 81,
      "fixed": "18:30",
      "memo": "오키나와 요리·스테이크·교자. 좌식에 장난감도 있어 아이 동반이 편하다는 후기. 키즈메뉴. 한국어 후기 거의 없음. 21시 마감, 수·목 휴무",
      "placeId": "ChIJBYLC6p8T5TQRnss4tS-g6Is",
@@ -2028,8 +2119,8 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 0,
-     "fixed": "",
+     "stay": 52,
+     "fixed": "20:00",
      "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -2046,7 +2137,7 @@
      "address": "Okinawa, Nakagami District, Chatan, Miyagi, ２−２０８ 2F",
      "lat": 26.3293364,
      "lng": 127.7440944,
-     "stay": 75,
+     "stay": 82,
      "fixed": "21:00",
      "memo": "2025년에 문 연 이자카야, 새벽 1시까지. 구글 4.8, 한국어 후기 없음. 일 휴무",
      "placeId": "ChIJRZXDEr4T5TQRyOvl83y_b60",
@@ -2134,7 +2225,7 @@
      "lat": 26.3249036,
      "lng": 127.7460358,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:30",
      "memo": "",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -2182,19 +2273,12 @@
     },
     {
      "a": "pqwwg4",
-     "b": "prq2ml",
-     "sec": 2352,
-     "m": 23327,
-     "poly": "cog`Dgh_kWGUIGQBsDpAKTBf@`@pDLxAJf@NXXRRJf@DTNd@n@z@h@^Xp@^NRVx@Jb@CRQV]TOBe@O_@Ak@NMAQSe@aAMKYCm@Bu@AUA_@MMB]Zi@z@QPWJoAyFQ_@SU]Q{Dq@WMWWo@mAWUoAe@YSKSGe@GcB@oAFkBGm@Qc@][c@QyBSi@Qa@a@Si@wAgKq@sFEcABu@Dg@`@aCBi@Gy@y@uDIu@?iA@oAEgAIg@kBmFo@kBlAo@\\Kf@C`@Bf@Lx@d@t@f@`@Rd@Pb@Bb@ApDs@|Aa@TMTQNUv@wA\\u@Xe@l@g@^MnC]z@Wv@_@tCiBp@e@h@o@dAyB`@mANWtAsDpAeCp@mAZw@J_@NoATiCFSfBWj@OhDg@dEaAlDoAtBaAjDaB^OREhFwBp@Wp@[zFsB`@GfE}A^ShG{B`AS~Am@pFsB`D{AzBuApB}AbB_BjB{B|AyBJMfAeBtDyGvGiLx@gAZ[bAo@bAc@lAWjAGpABxJx@`CTvCRxIt@fBPtMdApADjBGlB[jBi@pBu@j@Mj@ADD~@Jz@ZvEpBz@TpALrU?rAJfAXpAl@x@j@r@x@x@lApEzJX\\vGnK~@`AhBnAnA\\`Gx@Gv@DR`A|@X\\rArBVx@JHX`A|@nE\\bA^r@h@l@nApAtCfCR`@nBjB`DrDfDfEvIhLvDjExD|D~CtChDpC`CdBbC`BdDfBrDdBnFjBzDdA~Dv@jDd@pEd@~KlArFv@bDl@zFrAtCz@fHfC|HfD~KlFvJbFvJpFvFdDfCfBxArAtAbB~@vAt@vAhAlCl@tBNFpAzEp@xCHr@Ad@Kl@]j@e@^oAz@]^Qd@E`@Fh@HRPPXf@hC~Bl@d@ZHX@XGb@U`@i@~@iBJPhAhCTr@l@~AXpAHnAEvAQtC@pAL`APt@bBlEdCbGl@dBr@pANd@x@lAfApApA~@~CnBx@r@b@l@h@lATjAN|B@tABZN`GJjERpC`@lCd@nBrAvDlDbJFJ~@xB`ApCd@~BJr@LnAFdCCjAMbBGd@k@~CuAzFq@rDU|BIvB?hBHhBp@lH\\dD^tClHcApA[fBs@fBmAxBgBhDlFzE}DtBsAfCoApCcA|Bi@lL{AfCk@hC{@jc@yQr@Y~Aa@jBQpB@|APxBn@hChApGvCtBr@`B^hF~@jCb@aB|JSdBvCp@n@mEVqA",
-     "key": "DRIVE:26.42178,127.79658|26.30151,127.76055"
-    },
-    {
-     "a": "prq2ml",
      "b": "pe2fh1c",
-     "sec": 715,
-     "m": 4034,
-     "poly": "g}o_DsexjWq@zDUbBwCq@aFcA{HgB{CcAeOoFy@UiAOqCY_COgA?eALe@LaHzCcBfAoAhAo@v@s@d@{@\\mH`CeBf@wB\\eI~@oBReCf@gAd@{@j@aQxM_A|@c@p@y@`BwA|ArHzQwKtJoD|CpD`Jj@lA",
-     "key": "DRIVE:26.30151,127.76055|26.32490,127.74604"
+     "mode": "DRIVE",
+     "sec": 2063,
+     "m": 21081,
+     "poly": "cog`Dgh_kWANGFwEr@ATd@dELxAJf@NXXRRJf@DTNd@n@z@h@^Xp@^NRVx@Jb@CRQV]TOBe@O_@Ak@NMAQSe@aAMKYCm@Bu@AUA_@MMB]Zi@z@QPWJoAyFQ_@SU]Q{Dq@WMWWo@mAWUoAe@YSKSGe@GcB@oAFkBGm@Qc@][c@QyBSi@Qa@a@Si@wAgKq@sFEcABu@Dg@`@aCBi@Gy@y@uDIu@?iA@oAEgAIg@kBmFo@kBlAo@\\Kf@C`@Bf@Lx@d@t@f@`@Rd@Pb@Bb@ApDs@|Aa@TMTQNUv@wA\\u@Xe@l@g@^MnC]z@Wv@_@tCiBp@e@h@o@dAyB`@mANWtAsDpAeCp@mAZw@J_@NoATiCFSfBWj@OhDg@dEaAlDoAtBaAjDaB^OREhFwBp@Wp@[zFsB`@GfE}A^ShG{B`AS~Am@pFsB`D{AzBuApB}AbB_BjB{B|AyBJMfAeBtDyGvGiLx@gAZ[bAo@bAc@lAWjAGpABxJx@`CTvCRxIt@fBPtMdApADjBGlB[jBi@pBu@j@Mj@ADD~@Jz@ZvEpBz@TpALrU?rAJfAXpAl@x@j@r@x@x@lApEzJX\\vGnK~@`AhBnAnA\\`Gx@Gv@DR`A|@X\\rArBVx@JHX`A|@nE\\bA^r@h@l@nApAtCfCR`@nBjB`DrDfDfEvIhLvDjExD|D~CtChDpC`CdBbC`BdDfBrDdBnFjBzDdA~Dv@jDd@pEd@~KlArFv@bDl@zFrAtCz@fHfC|HfD~KlFvJbFvJpFvFdDfCfBxArAtAbB~@vAt@vAhAlCl@tBNFpAzEp@xCHr@Ad@Kl@]j@e@^oAz@]^Qd@E`@Fh@HRPPXf@hC~Bl@d@ZHX@XGb@U`@i@~@iBJPhAhCTr@l@~AXpAHnAEvAQtC@pAL`APt@bBlEdCbGl@dBr@pANd@x@lAfApApA~@~CnBx@r@b@l@h@lATjAN|B@tABZN`GJjERpC`@lCd@nBrAvDlDbJFJ~@xB`ApCd@~BJr@LnAFdCCjAMbBGd@k@~CuAzFq@rDU|BIvB?hBHhBp@lH\\dDb@nDL~A@jBCpBSvEF`@l@dAa@d@yD~C`A|AeC|H`BjC`GdOb@z@~@hCfD_@j@lA",
+     "key": "DRIVE:26.42178,127.79658|26.32490,127.74604"
     },
     {
      "a": "pe2fh1c",
@@ -2249,7 +2333,7 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 180,
+     "stay": 193,
      "fixed": "",
      "memo": "서핑 · 미야기 공원",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
@@ -2267,7 +2351,7 @@
      "address": "14 Sunabe, Chatan, Nakagami District, Okinawa 904-0111",
      "lat": 26.333484499999997,
      "lng": 127.74626339999999,
-     "stay": 40,
+     "stay": 43,
      "fixed": "12:00",
      "memo": "외국인 주택을 고친 델리, 손님 대부분이 현지 미국인. 명물은 루벤 샌드위치. 키즈메뉴. 타베로그 3.4, 한국어 후기 없음. 숙소에서 걸어서 12분. 수 휴무",
      "placeId": "ChIJDZ5JGKIT5TQRvtHOdwDDUb0",
@@ -2328,8 +2412,8 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 90,
-     "fixed": "",
+     "stay": 72,
+     "fixed": "13:00",
      "memo": "낮잠 12:30~13:30 (돌아오는 유모차에서 먼저 잠들 수도)",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -2347,9 +2431,9 @@
      "address": "Raikamu, Kitanakagusuku",
      "lat": 26.314512,
      "lng": 127.796548,
-     "stay": 120,
-     "fixed": "15:00",
-     "memo": "포켓몬센터. 2/27에 갔다면 선셋 비치 산책",
+     "stay": 167,
+     "fixed": "14:30",
+     "memo": "선물 쇼핑 날. 1층 라이카무 로프트(문구), 포켓몬센터 오키나와, 대형 슈퍼. 아기용품은 2/26에 끝냈으니 여유롭게 2시간 반. 선물 후보: 로프트(카르 연필깎이·양면 필통·자포니카 학습장), 포켓몬센터(서모스 물병·도시락)",
      "placeId": "ChIJJ_TSFGIS5TQRa_HkdjGALss",
      "hours": [
       [
@@ -2408,8 +2492,8 @@
      "address": "차탄조 미하마",
      "lat": 26.315877,
      "lng": 127.754007,
-     "stay": 45,
-     "fixed": "",
+     "stay": 24,
+     "fixed": "17:30",
      "memo": "선셋 전 짧게 산책",
      "placeId": "ChIJzZoVCAUT5TQRzIueHYt83hs",
      "hours": [
@@ -2469,8 +2553,8 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 0,
-     "fixed": "",
+     "stay": 21,
+     "fixed": "18:00",
      "memo": "",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -2487,7 +2571,7 @@
      "address": "2-91 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3295753,
      "lng": 127.7453394,
-     "stay": 75,
+     "stay": 81,
      "fixed": "18:30",
      "memo": "인도네시아·태국풍 카페 다이닝. 아이에게 안 매운 서퍼즈 라이스를 추천해 줬다는 후기. 구글 4.6, 한국어 후기 거의 없음. 음식 주문 마감이 19시일 수 있어 도착하자마자 주문. 화 휴무",
      "placeId": "ChIJuRqHJ8IT5TQRg_LKCW3dTro",
@@ -2548,8 +2632,8 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 0,
-     "fixed": "",
+     "stay": 44,
+     "fixed": "20:00",
      "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -2619,7 +2703,7 @@
      "lat": 26.3249036,
      "lng": 127.7460358,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:30",
      "memo": "",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
@@ -2720,7 +2804,7 @@
    "date": "2027-03-01",
    "start": "10:00",
    "mode": "DRIVE",
-   "note": "16:00 렌터카 반납일. 가족은 15시에 숙소로, 운전자만 반납 후 17:15 전후 복귀. 18:30 민요 라이브 저녁.",
+   "note": "16:00 렌터카 반납일. 가족은 15시에 숙소로, 운전자만 반납 후 17:00 전후 복귀. 18:30 민요 라이브 저녁.",
    "places": [
     {
      "id": "pzpt6t",
@@ -2746,8 +2830,8 @@
      "address": "2-chōme-18-3 Minatogawa, Urasoe, Okinawa 901-2134",
      "lat": 26.2625264,
      "lng": 127.714602,
-     "stay": 70,
-     "fixed": "",
+     "stay": 87,
+     "fixed": "10:30",
      "memo": "옛 외국인 주택 거리 산책. 비 오면 건너뛰고 점심으로",
      "placeId": "ChIJU4WYIXpr5TQRYnoNjeiRLIk",
      "ja": {
@@ -2773,7 +2857,7 @@
      "address": "4-chōme-1-15 Gusukuma, Urasoe, Okinawa 901-2133",
      "lat": 26.256401999999998,
      "lng": 127.71772489999998,
-     "stay": 40,
+     "stay": 30,
      "fixed": "12:00",
      "memo": "현지 가족 손님이 많은 미국식 식당. 작은 키즈 공간·키즈메뉴. 한국어 후기 없음. 화 휴무",
      "placeId": "ChIJiT8mdZJr5TQROujTue7q4wg",
@@ -2859,8 +2943,8 @@
      "address": "174-6 Senaga, Tomigusuku",
      "lat": 26.176547,
      "lng": 127.640414,
-     "stay": 30,
-     "fixed": "14:00",
+     "stay": 60,
+     "fixed": "13:30",
      "memo": "차에서 낮잠 → 주차장에서 마저. 비행기 구경. 비 오면 DMM 카리유시 수족관",
      "placeId": "ChIJTXE7iR5o5TQRuIMt_jUINqU",
      "hours": [
@@ -2920,7 +3004,7 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 15,
+     "stay": 30,
      "fixed": "15:00",
      "memo": "가족 하차·체크인 (전용 주차 없음, 정차 짧게)",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
@@ -2941,7 +3025,7 @@
      "lng": 127.654825,
      "stay": 0,
      "fixed": "16:00",
-     "memo": "15:15 운전자만 출발 → 15:45 근처 주유(영수증) → 반납 → 셔틀·유이레일로 마키시역",
+     "memo": "15:30 운전자만 출발 → 근처 주유(영수증) → 16:00 반납 → 셔틀·유이레일로 마키시역",
      "placeId": "ChIJj33pFcVp5TQRZjNB_ar60Y8",
      "hours": [
       [
@@ -3000,8 +3084,8 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 0,
-     "fixed": "",
+     "stay": 85,
+     "fixed": "17:00",
      "memo": "운전자 복귀(셔틀·유이레일). 가족은 숙소에서 쉬기",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
@@ -3018,7 +3102,7 @@
      "address": "Okinawa, Naha, Makishi, 2-chōme−6−３０ ベウラビル 1F",
      "lat": 26.217295,
      "lng": 127.69078800000001,
-     "stay": 90,
+     "stay": 86,
      "fixed": "18:30",
      "memo": "원래 계획한 민요 라이브 저녁. 키즈메뉴, 아이들이 좋아했다는 후기. 라이브석은 전화로 예약. 테이블 차지 1인 638엔",
      "placeId": "ChIJywCY_Fhp5TQRnChFFbUzUEk",
@@ -3086,8 +3170,8 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 0,
-     "fixed": "",
+     "stay": 44,
+     "fixed": "20:00",
      "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
@@ -3163,7 +3247,7 @@
      "lat": 26.2186168,
      "lng": 127.6887224,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:30",
      "memo": "",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
@@ -3266,7 +3350,7 @@
    "id": "p1c3lsv",
    "title": "나하 시장 구경",
    "date": "2027-03-02",
-   "start": "08:10",
+   "start": "08:00",
    "mode": "WALK",
    "note": "차 없이 걷는 날. 7:30 숙소 아침(빵·편의점). 18:30 아구 샤부샤부 → 아기 재우고 21시 숙소 옆 이자카야.",
    "places": [
@@ -3276,7 +3360,7 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 0,
+     "stay": 12,
      "fixed": "",
      "memo": "7:30 아침 (전날 산 빵 + 숙소 옆 편의점)",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
@@ -3295,7 +3379,7 @@
      "address": "1-1-1 Yorimiya, Naha",
      "lat": 26.208458,
      "lng": 127.692373,
-     "stay": 60,
+     "stay": 77,
      "fixed": "08:30",
      "memo": "벚꽃. 비 오면 9:00 현립 박물관·미술관",
      "placeId": "ChIJHc5_-21p5TQRjWPbNZjci1w",
@@ -3320,7 +3404,7 @@
      "address": "2-10-1 Matsuo, Naha",
      "lat": 26.214593,
      "lng": 127.688301,
-     "stay": 105,
+     "stay": 87,
      "fixed": "10:00",
      "memo": "시장 구경 (1층 생선 사서 2층에서 요리해 먹기는 저녁 대안으로)",
      "placeId": "ChIJy1Zdsr9p5TQR2ET-2o69ZKg",
@@ -3380,8 +3464,8 @@
      "address": "2-chōme-12-2 Matsuo, Naha, Okinawa 900-0014",
      "lat": 26.214091999999997,
      "lng": 127.68635990000001,
-     "stay": 40,
-     "fixed": "12:00",
+     "stay": 50,
+     "fixed": "11:30",
      "memo": "고민가 소바집. 17개월 아기에게 범보 의자와 유아 식기를 줬다는 후기. 타베로그 3.46. 예약 불가·18석이라 12시 전에. 카드 X(QR 결제)",
      "placeId": "ChIJd0HL6wFp5TQRHDq02vNdveA",
      "ja": {
@@ -3466,8 +3550,8 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 105,
-     "fixed": "",
+     "stay": 139,
+     "fixed": "12:30",
      "memo": "낮잠 12:30~13:30 (비 오면 택시)",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
@@ -3485,7 +3569,7 @@
      "address": "1-16 Tsuboya, Naha",
      "lat": 26.213093,
      "lng": 127.691277,
-     "stay": 60,
+     "stay": 49,
      "fixed": "15:00",
      "memo": "",
      "placeId": "ChIJq6pPF3Bp5TQRdYWzrypCCIA",
@@ -3502,8 +3586,8 @@
      "address": "Kokusai-dori, Naha",
      "lat": 26.215147,
      "lng": 127.684745,
-     "stay": 90,
-     "fixed": "",
+     "stay": 135,
+     "fixed": "16:00",
      "memo": "기념품·면세 쇼핑",
      "placeId": "ChIJMS9BUXdp5TQRAl6RXvY5aY0",
      "ja": {
@@ -3518,7 +3602,7 @@
      "address": "Okinawa, Naha, Asato, 1-chōme−3−３ 安里ビル ２Ｆ",
      "lat": 26.2187713,
      "lng": 127.69410210000001,
-     "stay": 90,
+     "stay": 79,
      "fixed": "18:30",
      "memo": "아구 돼지 샤부샤부라 아기도 같이 먹기 좋아요. 좌식에 0살 아기를 데려가 담요까지 빌렸다는 후기. 타베로그 3.3",
      "placeId": "ChIJUT0semNp5TQRSYB3fREoLEc",
@@ -3586,8 +3670,8 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 0,
-     "fixed": "",
+     "stay": 60,
+     "fixed": "20:00",
      "memo": "20:00 아기 재우기 → 한 명씩 교대로 21시 한잔",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
@@ -3666,7 +3750,7 @@
      "lat": 26.2186168,
      "lng": 127.6887224,
      "stay": 0,
-     "fixed": "",
+     "fixed": "22:30",
      "memo": "",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
@@ -3777,9 +3861,9 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 75,
+     "stay": 90,
      "fixed": "",
-     "memo": "7:00 아침 → 8:00 체크아웃 → 8:15 택시 2대",
+     "memo": "7:00 아침 → 8:00 체크아웃 → 8:30 택시 2대",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
      "ja": {
       "name": "比嘉アパート",
@@ -3797,7 +3881,7 @@
      "lat": 26.20013,
      "lng": 127.646645,
      "stay": 0,
-     "fixed": "08:40",
+     "fixed": "09:00",
      "memo": "수하물 부치기 전에 면세 세관 확인 → 12:00 출발",
      "placeId": "ChIJjSyLjsRp5TQRkP5WN6rOTFA",
      "ja": {
