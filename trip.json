@@ -7,7 +7,7 @@
    "date": "2027-02-24",
    "start": "11:00",
    "mode": "DRIVE",
-   "note": "11:00 착륙 → 12:00 차 수령 → 13:00 점심. 고속도로로 북부 가며 차에서 낮잠 → 15:30 이온 나고점에서 첫 장보기(기저귀·이유식·아침거리). 저녁은 숙소에서 걸어서, 21시엔 아기 재우고 교대로 한잔.",
+   "note": "11:00 착륙 → 12:00 차 수령 → 13:00 점심. 이시카와까지 고속도로, 그다음 58번 온나 해안도로로 북부 가며 차에서 낮잠 → 15:30 이온 나고점에서 첫 장보기(기저귀·이유식·아침거리). 저녁은 숙소에서 걸어서, 21시엔 아기 재우고 교대로 한잔.",
    "places": [
     {
      "id": "p11sq3",
@@ -145,6 +145,21 @@
      ],
      "mapcode": "232 547 868*84",
      "id": "ppos6tj"
+    },
+    {
+     "id": "pvia58o",
+     "name": "〰 58번 해안도로 (온나 해변, 지나가기)",
+     "address": "Onna",
+     "lat": 26.5065,
+     "lng": 127.879,
+     "stay": 0,
+     "fixed": "",
+     "memo": "고속도로를 이시카와에서 내려 바다 옆 58번 국도로. 문비치·만좌모·부세나 해변을 차창 밖으로 보며 나고까지. 아기는 차에서 낮잠, 정차 없음. 고속도로보다 약 15분 더",
+     "ja": {
+      "name": "国道58号 恩納海岸",
+      "addr": "",
+      "v": 2
+     }
     },
     {
      "id": "phjnj7",
@@ -583,12 +598,21 @@
     },
     {
      "a": "ppos6tj",
+     "b": "pvia58o",
+     "mode": "DRIVE",
+     "sec": 2933,
+     "m": 51235,
+     "poly": "}wt~CoijjW~@Bb@DFRyA^}Bt@s@JaA@u@Kq@Um@e@k@s@sAwCiFeL]i@w@}@qAiAuAaAyAi@mAEqB@s@Hm@Rw@d@sG`FgChBMLm@}@W_@Sq@Gu@BaH@eBCo@Qy@[y@o@aA{AuBWo@Ku@C_@By@RkAPaADm@Au@QmAFO}AgJ{@_EgB_Ho@}BuAmE_CyGiIySaEcLsC}IqB}GoBiHiCkKu@kDi@iDUuCM}C?{CN_Ej@_LFyDA}CIqCMkCk@{Ea@_C{@sDwAmEcByD{AmCwAwBqA_BeBmBmCaCyB}AaDgBcAe@gDoAwC}@wFuAsH{A{GcAoDa@MASEeFa@mEYeGQoCA}CHsDXsJ|A{e@hIgCZSDeBHcAB{CE{CU{B]cCk@kC_AsCwAyCcB}BgAsAa@eASkBMiA?cBPoB`@sKnCmB^sBd@sC\\wGh@}BDiD?cBIOI{EYeLgAuFq@yHcAyKgBcJcByEcA_GyAuGsBcDoAeD{AuC{AwEyCoCoBcFgE_DaDiDaEuC_EeBuCqAmCiAsCm@qBi@}Ba@mBa@sCWgDi@uKWgD]yBg@yBu@}BiAcCmAoBqA}AaAaA_BoAkBmAaJ_FcC_BqBeBkBsByAqByAiCeBkDkEkJy@}A_CuDgB_CuCaDcBaB_CiBqBuAsCaBcAi@uEoBcFoByP_G_Bk@cDsAeGcDoEwCoEeDuEuDoQoOcMoKwEoDoCkByCgBaD{AeDqAiDaAmDu@aEm@eJeAaGkAgD}@mEyAgDyAuRgJ_F}BaC_AeA[cCi@oAQgCQcCCiCJ{BVuCp@oBp@uCrAoF~CuErCoDfBsCfAuCz@gFnAmDd@sDVmEJyBAiDMgE_@gC_@yOmDyDo@cCSoBG}B@kCPeDf@iBd@uFvB}EbCm]bRyAp@gCt@gARqBJaBAuAOgASw@UuAm@gAo@_Au@c@c@aAoAeAmBq@aBmAwDeAgEu@{DwAkKs@eE{@qDi@aBu@cBw@yAyAqB{@aAiAeAuB{A}GaE{GwDqKwFsJsEiIqDoFuBuCaAqEoAmEaAsEw@yIgAuAKaHw@sC[aDg@iEcAsCw@kDmA{DeB_FoCgD_CmDoCyEkEqEsE{CoDsFiHcDkEsEqFoAuA{CwCiCwBiDaC{CmB}BiAuCiAw@Wk@MyEy@sDWeEIgJ?yDK{CW{B]sD}@_DmAcCkAgEiC}FuDsC}AaCeAqBo@eCo@aC_@{CYoCGkDBoCNoEf@wEx@qDv@qEnAiFfBaEbBaDzA{DvBsEvCeD`CsD~CeF~EkK|KiDdDwD|C_CdB_CxAkD`B{CjAcCt@aDt@aCb@cD\\oCPoDF{DCkEQgDWoGw@uEy@sEcAeFyA_FeByEmB{DmBgCyAeD{BqDmCwDcD_EyDwCeDeCaDuBwCoB}CeDgGkBaE_D{H}A{EU{@a@eAqAqFgAsF{@}Fo@aGoBqTm@iF{@eFcAsEu@cC{A}DwAwCyAeC_CgDcBmBcC}BwAiAqCqBaCqA}BeAiE}AkEqAuHuBqCy@MFkCs@qDoAy@UmB]]C_@Io@@}ES_@KKKm@`AaDzGgA~Bq@bAq@l@w@`@q@Rs@Hq@@{@My@Ys@e@uAiAwCyCsAeAu@_@u@YeAQc@Ak@@qALyOz@kLv@}DDqBIiCYqAUQAu@SoBq@OMyBeAyA_A{AuAiDwDuEgF}@{@YSo@Yi@QgAKc@@u@Hu@Xy@n@_A`A{JdMg@j@kA~@{A~@wAf@y@RqC\\WqBwBaMs@eDu@gCc@kAgAoBk@_AkAsAsAgAy@i@oB_AcBi@iB]}AOsACmBBmMx@qBBgACiAMgAUoAc@oAs@kA_AoAuAcUy[uCcEo@}@oDyDmDsDuAeBkAiBeAsBuCsGmA_CkFyIeE}Gs@kAkB{CeAkBa@gASmAGq@IgBB{@J}ATuAzDg`@LmAD{@m@Jk@R}@b@k@RaCp@s@Zy@j@m@x@GJe@[ISFgA",
+     "key": "DRIVE:26.16199,127.68927|26.50650,127.87900"
+    },
+    {
+     "a": "pvia58o",
      "b": "phjnj7",
      "mode": "DRIVE",
-     "sec": 4040,
-     "m": 75871,
-     "poly": "}wt~CoijjW~@Bb@DFRyA^}Bt@s@JaA@u@Kq@Um@e@k@s@sAwCiFeL]i@w@}@qAiAuAaAyAi@mAEqB@s@Hm@Rw@d@sG`FgChBMLm@}@W_@Sq@Gu@BaH@eBCo@Qy@[y@o@aA{AuBWo@Ku@C_@By@RkAPaADm@Au@QmAFO}AgJ{@_EgB_Ho@}BuAmE_CyGiIySaEcLsC}IqB}GoBiHiCkKu@kDi@iDUuCM}C?{CN_Ej@_LFyDA}CIqCMkCk@{Ea@_C{@sDwAmEcByD{AmCwAwBqA_BeBmBmCaCyB}AaDgBcAe@gDoAwC}@wFuAsH{A{GcAoDa@MASEeFa@mEYeGQoCA}CHsDXsJ|A{e@hIgCZSDeBHcAB{CE{CU{B]cCk@kC_AsCwAyCcB}BgAsAa@eASkBMiA?cBPoB`@sKnCmB^sBd@sC\\wGh@}BDiD?cBIOI{EYeLgAuFq@yHcAyKgBcJcByEcA_GyAuGsBcDoAeD{AuC{AwEyCoCoBcFgE_DaDiDaEuC_EeBuCqAmCiAsCm@qBi@}Ba@mBa@sCWgDi@uKWgD]yBg@yBu@}BiAcCmAoBqA}AaAaA_BoAkBmAaJ_FcC_BqBeBkBsByAqByAiCeBkDkEkJy@}A_CuDgB_CuCaDcBaB_CiBqBuAsCaBcAi@uEoBcFoByP_G_Bk@cDsAeGcDoEwCoEeDuEuDoQoOcMoKwEoDoCkByCgBaD{AeDqAiDaAmDu@aEm@eJeAaGkAgD}@mEyAgDyAuRgJ_F}BaC_AeA[cCi@oAQgCQcCCiCJ{BVuCp@oBp@uCrAoF~CuErCoDfBsCfAuCz@gFnAmDd@sDVmEJyBAiDMgE_@gC_@yOmDyDo@cCSoBG}B@kCPeDf@iBd@uFvB}EbCm]bRyAp@gCt@gARqBJaBAuAOgASw@UuAm@gAo@_Au@c@c@aAoAeAmBq@aBmAwDeAgEu@{DwAkKs@eE{@qDi@aBu@cBw@yAyAqB{@aAiAeAuB{A}GaE{GwDqKwFsJsEiIqDoFuBuCaAqEoAmEaAsEw@yIgAuAKaHw@sC[aDg@iEcAsCw@kDmA{DeB_FoCgD_CmDoCyEkEqEsE{CoDsFiHcDkEsEqFoAuA{CwCiCwBiDaC{CmB}BiAuCiAw@Wk@MyEy@sDWeEIgJ?yDK{CW{B]sD}@_DmAcCkAgEiC}FuDsC}AaCeAqBo@eCo@aC_@{CYoCGkDBoCNoEf@wEx@qDv@qEnAiFfBaEbBaDzA{DvBsEvCeD`CsD~CeF~EkK|KiDdDwD|C_CdB_CxAkD`B{CjAcCt@aDt@aCb@cD\\oCPoDF{DCkEQgDWoGw@uEy@sEcAeFyA_FeByEmB{DmBgCyAeD{BqDmCwDcD_EyDwCeDeCaDuBwCoB}CeDgGkBaE_D{H}A{EU{@a@eAqAqFgAsF{@}Fo@aGoBqTm@iF{@eFcAsEu@cC{A}DwAwCyAeC_CgDcBmBcC}BwAiAqCqBaCqA}BeAiE}AkEqAuHuBoEsA_C{@wEsBaEaC_DsBqBeBsF_GuBsCoB{CgBcD{AgDsAqDwAyE{@{DaAuFi@cFU_EK}CEmEDkDHiC|@yRFkC?}CEiCQsDa@mE{@cGsBkLi@mD_@{DUcEEaDDgENeDXuCd@mDt@wD`AuDzBiHhDgKrAsEjAaF~@kFn@_Fn@uHR_FHeE?cEIeESmEi@{Gw@iGi@aDgAaFqAsEiAiDcDqIqIuSqByFuB_HaA{DgAiF_AaGu@gGo@wHa@mIc@uMUgI]wHWkDe@eEg@aDe@qBe@kB{@_CkAiCi@}@w@iA_AmAw@y@s@s@sB}AwBoAgBy@{Am@qKmDaDqA_CoAsA_A{@q@iBkByAiBgAeB_AmBaAcCw@sCa@sBg@{Dc@iGk@iJUeCWqBk@}Cu@qC{@iCy@kBsAgCwAuBkB}BeAgAwCaCeEuCoKuGuCwBuCgCeBkByBoCoByCkBiDcB{DuAcEeA{Dq@iDg@iDc@yEYsFKwGEyNCeMQkHSgDa@mEa@wCg@mC}@oDkAuDyAiDaBcDkBuC{BsCgCkCkB_BoCoBaCuA_DyAaDiAkCs@iDo@qC]qCSmCGyCDgCN{Cb@qCl@gDdAgEbBaGrCiI`E}D`BgDhAoEnA_F`AcEl@}Eb@yERoFDeRKuEDsDPwCXiDj@cDt@mDhAgDtAmDlB{CtBgCtBcCbC_CpCqBxCcBvCuAxCoAbDmAzDiAzEo@bDu@~Em@hFYhESvEG`CKtN@`AGdDOrBYzCWxAe@jBq@`B_A~AeAjAoA`AyAt@gA^_BZyALuBCgAIwAYsAc@aB{@aAy@eAkA_A{Ag@iAa@qA]mBKwAGkBD{AJ_AZmB|AeGTyALmA@yBEq@Ms@a@sAm@gA{@_A}@m@gAc@gASiAGyDAuCCsBQu@MM@_Co@iBu@yBmAmAaA}@e@}Ag@m@MuAKaBAqABgACg@Gw@Us@_@e@]gAuAk@oAqAcEaAeC[m@kA_ByAsAcAo@sBcAGIyA{@_D}BmAqA}C_EiBmCmEwHEOcAiB}GkOkCcFeDuFqGyJ_CyCqBwBcCuBcCeB}BqAoCoAoFqBmGkByEmAuG{Aw@OiCu@wAe@aBs@}FeDuBuAoCwBcD{C}L{LwE{EgCaCeBuAcBgAiAo@gAw@mAi@UEo@Ua@WqDqAkDeA}GaBqD[uEYqa@aBwEK{F?_HHiJb@iBJq@BgE~@gEj@gJ|@qBPqDh@gEx@uAZu@XAjBIdAyA`JSrBIvB?vBTrD^bCnBzIT`BHhBAfBM|ASpAwAxGYzBIfACvBDhAL|AXfBoD`AEaAFIx@G?[}@FCGCg@",
-     "key": "DRIVE:26.16199,127.68927|26.60969,127.98403"
+     "sec": 1981,
+     "m": 23115,
+     "poly": "g_x`DgjokWGfAHRd@Z`@m@RWjAw@v@Y`Cq@v@[l@Yr@SRCZcC`@mBrBaIl@cBpGwNTs@RgA?aAMqCUyBEU]_Aw@kAiCaDoBsB_@Yu@[q@M{@?}@LoBj@{@Jm@Aw@Ku@Yw@m@kDoDiAy@iAg@mAUuBQ{Jo@o@My@Yq@c@s@u@y@wAi@mAWeAI}@C{BH}ELgCNy@\\aAv@cBXcAFs@AkAKq@Uy@[k@_@e@yCkC{CcCq@s@a@s@Wq@a@qBk@}A_@m@q@o@iEoCu@w@i@}@cAmCe@{@e@g@uC{Bk@q@Yi@U}@Iy@?gAFq@Ru@b@y@hE_F\\i@\\{@XcAnAgHJkACmAQ{Ae@{CEkAFw@Pu@Xi@v@{@bAaABI^q@Lc@J_ABUI{@Qm@c@k@Q]uBoC_@a@aBcAmAc@m@OgAKwDCs@Ka@Mw@g@{@}@gAyAk@e@y@c@e@Mk@Ik@?gCF}@Ii@QwAu@yGcEeA_AsAuAw@qA]y@_E_MYi@c@m@sHyHeBoB]_@OIeEuEg@]u@UyDc@sDg@aBSwAYeBk@aBw@wAaAiAeAmA{AwAoBw@}AW{@c@kBKu@IqB@oA\\eEr@yH`@mFR{ARy@Z{@pCqFb@kANcA@g@E_AQaAsA{Fc@cAi@w@gImIoA{Au@mAgC{Es@_A}@{@aQgMiAk@cAYeAKmBOq@Qs@_@k@i@s@aAc@cAc@_BUsAMsBYwNE{BDaAJm@Xy@f@m@XWd@Yt@U~@MjGSjBEv@Kf@Qd@Wp@q@Zi@r@uBj@{BTaAVcCF_ACu@M}@Wq@_@k@u@s@oCiBy@c@w@WcAQuAG_D?sCOaD_@_AYoBk@aBu@aB_AmAaA}@e@}Ag@m@MuAKaBAqABgACg@Gw@Us@_@e@]gAuAk@oAqAcEaAeC[m@kA_ByAsAcAo@sBcAGIyA{@_D}BmAqA}C_EiBmCmEwHEOcAiB}GkOkCcFeDuFqGyJ_CyCqBwBcCuBcCeB}BqAoCoAoFqBmGkByEmAuG{Aw@OiCu@wAe@aBs@}FeDuBuAoCwBcD{C}L{LwE{EgCaCeBuAcBgAiAo@gAw@mAi@UEo@Ua@WqDqAkDeA}GaBqD[uEYqa@aBwEK{F?_HHiJb@iBJq@BgE~@gEj@gJ|@qBPqDh@gEx@uAZu@XAjBIdAyA`JSrBIvB?vBTrD^bCnBzIT`BHhBAfBM|ASpAwAxGYzBIfACvBDhAL|AXfBoD`AEaAFIx@G?[}@FCGCg@",
+     "key": "DRIVE:26.50650,127.87900|26.60969,127.98403"
     },
     {
      "a": "phjnj7",
@@ -1331,7 +1355,7 @@
    "date": "2027-02-26",
    "start": "09:00",
    "mode": "DRIVE",
-   "note": "9:00 체크아웃. 오리온 견학 → 11:30 나고 시내 소바 → 차에서 낮잠 → 만좌모 → 무나카타도 빵 → 15:30부터 차탄에서 아기용품 쇼핑(아카짱혼포·니시마쓰야). 비 오면 만좌모 생략하고 고속도로로.",
+   "note": "9:00 체크아웃. 모토부 해안도로(449번)로 오리온 견학 → 11:30 나고 시내 소바 → 58번 해안도로 따라 차에서 낮잠 → 만좌모 → 무나카타도 빵 → 15:30부터 차탄에서 아기용품 쇼핑(아카짱혼포·니시마쓰야). 비 오면 만좌모 생략하고 고속도로로.",
    "places": [
     {
      "id": "pf58uw",
@@ -3186,7 +3210,7 @@
    "date": "2027-03-01",
    "start": "10:00",
    "mode": "DRIVE",
-   "note": "16:00 렌터카 반납일. 가족은 15시에 숙소로, 운전자만 반납 후 17:00 전후 복귀. 18:30 민요 라이브 저녁.",
+   "note": "16:00 렌터카 반납일. 가족은 15시에 숙소로, 운전자만 반납 후 17:00 전후 복귀. 18:30 민요 라이브 저녁. 아침엔 바다 위 우라소에 북도로로 남쪽 이동.",
    "places": [
     {
      "id": "pzpt6t",
@@ -3206,6 +3230,21 @@
       "v": 2
      },
      "mapcode": "33 554 472*78"
+    },
+    {
+     "id": "pviaura",
+     "name": "〰 해안도로 (기노완 마리나 → 우라소에 북도로, 지나가기)",
+     "address": "Urasoe",
+     "lat": 26.2735,
+     "lng": 127.7169,
+     "stay": 0,
+     "fixed": "",
+     "memo": "58번 대신 기노완 바닷가와 바다 위를 달리는 우라소에 북도로로. 정차 없음, 약 4분 더",
+     "ja": {
+      "name": "浦添北道路",
+      "addr": "",
+      "v": 2
+     }
     },
     {
      "name": "미나토가와 스테이트사이드 타운",
@@ -3645,11 +3684,21 @@
    "legs": [
     {
      "a": "pzpt6t",
+     "b": "pviaura",
+     "mode": "DRIVE",
+     "sec": 1322,
+     "m": 10081,
+     "poly": "art_DokujWk@mAqDaJtGyFpHyGiIcSkBaDMS`OaMxFyEtBsAfCoApCcA|Bi@lL{AfCk@hC{@jc@yQr@Y~Aa@jBQpB@|APxBn@hChApGvCtBr@`B^hF~@|MvB~ANbADbEFtCR|B^vDt@~@VhARlHhBn@RrBfAvAdAf@b@p@d@At@\\z@Td@R\\dHzNLLb@p@~AbB~A|AdAbAv@|@hAbBn@nArEdL`@fAtEtLrBjEbClEfCxD|CfEdDzD|BbC`BxBbA`BdA`Cl@nBXlAx@~FtCfTb@vBbA~C^|@vAbCfMvQtEnGfChE`@^^PNDEp@H`AvAzHHjAJxCA|AMfBc@dEqApHSlAMlAI~BEtH",
+     "key": "DRIVE:26.32490,127.74604|26.27350,127.71690"
+    },
+    {
+     "a": "pviaura",
      "b": "pyydawn",
-     "sec": 1527,
-     "m": 11408,
-     "poly": "art_DokujWk@mAqDaJtGyFpHyGiIcSkBaDMS`OaMxFyEtBsAfCoApCcA|Bi@lL{AfCk@hC{@jc@yQr@Y~Aa@jBQpB@|APxBn@hChApGvCtBr@`B^hF~@|MvB~ANbADbEFtCR|B^vDt@~@VhARlHhBn@RrBfAvAdAf@b@xDbCr@^bUhJbBj@bCl@JDRDlAf@~B~AtG|EhA~@zE|GrMpRfCpD|@bBnCtF`GxMlAjCp@pAvArBp@z@hBpBtFxEnA~@~A`A`Ab@dFjBnAr@lAdAlAvAr@lAz@xBf@rBxBbPbAzGTnBpBzKfGnZn@pEDvAAz@QlDK~@g@pCqB`JM~@K~AClAFhBLrAHd@t@nCn@dBv@pAj@t@~@~@fAv@nAr@pMfGL[j@_AF]A]ScABa@N?",
-     "key": "DRIVE:26.32490,127.74604|26.26253,127.71460"
+     "mode": "DRIVE",
+     "sec": 434,
+     "m": 3308,
+     "poly": "cpj_DsuojW?jNB~RHzCVdC^nBpAjE\\z@tAlCPV~AeA~LiJTMt@m@`Ag@~@SnAI~@Bp@LtAd@~Bz@LHzBv@dATfFv@pA@zDCpAM|DcA~Ci@xAMf@SXYHOBM`AmAf@kAX}@uA}@mE_CqH{DoDmBPi@n@cAF]A]ScABa@N?",
+     "key": "DRIVE:26.27350,127.71690|26.26253,127.71460"
     },
     {
      "a": "pyydawn",
