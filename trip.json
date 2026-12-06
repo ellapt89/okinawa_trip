@@ -653,7 +653,7 @@
    "date": "2027-02-25",
    "start": "08:00",
    "mode": "DRIVE",
-   "note": "7:30 숙소 아침(빵·편의점). 수족관 오픈런 → 12:00 숙소 옆 소바 → 낮잠. 비 오면 오후에 수족관 다시 보기(당일 재입장) 또는 오리온 견학을 이날로 당기기.",
+   "note": "7:30 숙소 아침. 수족관 오픈런 → 숙소 옆 소바 → 아기 낮잠 동안 할머니는 젠자이 → 와루미 대교·고우리섬 바다 카페 드라이브 → 비세 후쿠기길. 밤엔 할머니와 섬노래 라이브.",
    "places": [
     {
      "id": "p7y9gt",
@@ -795,7 +795,7 @@
      "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
      "lat": 26.6779608,
      "lng": 127.8886178,
-     "stay": 60,
+     "stay": 24,
      "fixed": "12:30",
      "memo": "낮잠 12:30~13:30 (식당에서 걸어서 3분)",
      "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
@@ -809,65 +809,103 @@
      "mapcode": "553 016 806*52"
     },
     {
-     "id": "panxzg",
-     "name": "고우리 오션타워",
-     "address": "538 Kouri, Nakijin",
-     "lat": 26.700501,
-     "lng": 128.024206,
-     "stay": 55,
-     "fixed": "14:30",
-     "memo": "",
-     "placeId": "ChIJEx3cOjJY5DQRJM-BcuwWU-g",
+     "id": "pvb3z7",
+     "name": "아라가키 젠자이야 (할머니+어른1, 아기 낮잠 중)",
+     "address": "11-2 Toguchi, Motobu",
+     "lat": 26.6606301,
+     "lng": 127.89582770000001,
+     "stay": 24,
+     "fixed": "13:00",
+     "memo": "아기가 자는 동안 어른 한 명이 할머니를 모시고 차로 7분. 메뉴는 얼음 젠자이 하나뿐인 1951년 창업 노포(타베로그 3.55). 12~18시, 월 휴무",
+     "placeId": "ChIJ75upqV_55DQRijG6Fdq7Mhw",
+     "ja": {
+      "name": "新垣ぜんざい屋",
+      "addr": "本部町渡久地１１−２",
+      "v": 2,
+      "tel": "0980-47-4731"
+     },
+     "tel": "0980-47-4731",
      "hours": [
       [
        0,
-       600,
+       720,
        0,
        1080
       ],
       [
-       1,
-       600,
-       1,
-       1080
-      ],
-      [
        2,
-       600,
+       720,
        2,
        1080
       ],
       [
        3,
-       600,
+       720,
        3,
        1080
       ],
       [
        4,
-       600,
+       720,
        4,
        1080
       ],
       [
        5,
-       600,
+       720,
        5,
        1080
       ],
       [
        6,
-       600,
+       720,
        6,
        1080
       ]
-     ],
+     ]
+    },
+    {
+     "id": "pvila2b",
+     "name": "모토부 빌라 (숙소)",
+     "address": "285-11 Urasaki, Motobu, Kunigami District, Okinawa 905-0217",
+     "lat": 26.6779608,
+     "lng": 127.8886178,
+     "stay": 35,
+     "fixed": "13:30",
+     "memo": "할머니 일행 돌아와 아기 깨면 출발",
+     "placeId": "ChIJ19w_1Nb75DQRyfUemfKhqz4",
      "ja": {
-      "name": "古宇利オーシャンタワー",
-      "addr": "今帰仁村古宇利538",
-      "tel": "0980-56-1616",
+      "name": "本部町浦崎285-11",
+      "addr": "本部町浦崎285-11",
+      "manual": true,
+      "tel": "",
       "v": 2
-     }
+     },
+     "mapcode": "553 016 806*52"
+    },
+    {
+     "id": "pla65u",
+     "name": "와루미 대교 (드라이브)",
+     "address": "〒905-1633 Okinawa, Gabu, ワルミ大橋",
+     "lat": 26.6674401,
+     "lng": 127.99492250000002,
+     "stay": 20,
+     "fixed": "14:30",
+     "memo": "협곡 같은 바다 위 아치교. 다리 건너 전망 주차장에서 잠깐 내려 사진. 고우리섬 가는 길에 들르는 할머니 드라이브 코스",
+     "placeId": "ChIJv41CFslX5DQRSbYZCMREePI",
+     "ja": {
+      "name": "ワルミ大橋",
+      "addr": "我部ワルミ大橋",
+      "v": 2
+     },
+     "hours": [
+      [
+       0,
+       0,
+       null,
+       null
+      ]
+     ]
     },
     {
      "id": "pbmvxx",
@@ -875,8 +913,8 @@
      "address": "나키진손 고우리",
      "lat": 26.686521,
      "lng": 128.017272,
-     "stay": 30,
-     "fixed": "15:30",
+     "stay": 20,
+     "fixed": "15:00",
      "memo": "다리 건너며 드라이브, 잠깐 정차",
      "placeId": "ChIJyy0FRAhZ5DQRIfztLp8vdWc",
      "hours": [
@@ -893,6 +931,62 @@
       "tel": "",
       "v": 2
      }
+    },
+    {
+     "id": "pdla4t",
+     "name": "카페 도우라쿠 (고우리섬 바다 전망)",
+     "address": "1882-10 Kouri, Nakijin",
+     "lat": 26.7010312,
+     "lng": 128.01100320000003,
+     "stay": 30,
+     "fixed": "15:30",
+     "memo": "고우리 오션타워 대신. 고우리 바다가 내려다보이는 테라스에서 커피·디저트. 할머니가 '패키지에선 못 오는 곳'을 느낄 자리. 10~18시, 수 휴무(이날 목 영업)",
+     "placeId": "ChIJHWE3ljBY5DQRztEGgU0dEx0",
+     "ja": {
+      "name": "Cafe t&c とうらく",
+      "addr": "今帰仁村古宇利１８８２−１０",
+      "v": 2,
+      "tel": "0980-51-5445"
+     },
+     "tel": "0980-51-5445",
+     "hours": [
+      [
+       0,
+       600,
+       0,
+       1080
+      ],
+      [
+       1,
+       600,
+       1,
+       1080
+      ],
+      [
+       2,
+       600,
+       2,
+       1080
+      ],
+      [
+       4,
+       600,
+       4,
+       1080
+      ],
+      [
+       5,
+       600,
+       5,
+       1080
+      ],
+      [
+       6,
+       600,
+       6,
+       1080
+      ]
+     ]
     },
     {
      "id": "pcrvta",
@@ -1031,7 +1125,7 @@
      "lng": 127.8831678,
      "stay": 90,
      "fixed": "20:30",
-     "memo": "섬노래 라이브 이자카야. 2부(20:15~22:00)로 예약. 타베로그 3.3대. 일 휴무",
+     "memo": "섬노래 라이브 이자카야. 2부(20:15~22:00)로 예약. 타베로그 3.3대. 일 휴무 이날은 할머니도 함께(섬노래·맥주). 부부 중 한 명은 숙소에서 아기 봄.",
      "placeId": "ChIJSW83dDD45DQRw3C9uHnN3qs",
      "ja": {
       "name": "美ら海太郎",
@@ -1132,27 +1226,57 @@
     },
     {
      "a": "p9pus8",
-     "b": "panxzg",
-     "sec": 1852,
-     "m": 20398,
-     "poly": "gpyaDmfqkWa@CIG\\c@`@_AVwA?e@EgBIqACkBDUBg@MMmBSq@W_BiAcCoB]k@Qg@KaAIiAMg@e@eAm@aAa@]kJsFsAeAkAiAuFgGMUQc@sAsEq@gB_AgBgAyAs@s@mBwAsBgA}A{@y@Wy@Gk@FcAVaAXk@@aDg@}AGsBH_ANu@TaDnA{@Py@DaAEcAUmAm@uBoAs@o@}@gAu@k@gAo@W]o@oC{AiFQqAi@{I]kEcAiI}AuGa@sCm@wEW{@Ui@}AyCw@kAy@sAUw@Gy@Bo@RoB?u@Io@]_Ak@_BQ}@G_AE{BUuCAoC@iBKyDSmCg@uEWmEAq@Hw@Hm@nDeMbBoG`AiCVcAtAaKXw@V_@|EgFf@u@xAqD\\mAx@kFFyAJ{GAi@WqAeBkGIo@Cg@Di@\\kAbA_DfAuCPs@Ha@Dm@ToIXqCd@qDFoAEUS_EAcA@aBB{ADaIJkATgAh@yAn@}@f@g@`DgCr@aAfBeDxAwDj@iB`@kBd@}A`AsClCeHVoAL}APeDLcA^}Aj@eBj@}@l@k@tCmBxDaDpAu@jDgBr@g@fE}Dh@s@zBuElEyHl@y@~AyAd@s@jAaDrAiEPy@Dk@I}@w@uCKaAMkD@g@Lo@Ti@^c@\\W~Ay@hCgArBkAxDaCnDcBZ]z@kBX[d@UtBm@r@Gh@HzBdAdAXjCl@p@Jn@AhHw@z@?|Mui@dA}EdDkSv@iEv@{ClB}F`BuE~AyErBaGz@qC^oB`@eDR_Ci@Gg@Si@_@aBwAeAk@mAe@g@As@Le@X[f@{BnFWZa@Tk@Jg@Ak@O_@UoB}BmCiDYu@Go@J}DEcA_AoKMm@]u@OWe@c@{Ay@{Ay@Y[Wk@Io@[aI@a@P_AlBsGgF}BuIcEgYqMeQ_IwXsMuj@oWyAe@}@I{@@u@HQy@KS[ScBWoAEYDUVGZEzBFjARdBCf@Mf@UZ]V]J[BwCK?}FQgDAoBMm@wA}BiA{AiBkD]_@i@SaACJJd@PDLA`@EHKBg@MEFSrAHLFB",
-     "key": "DRIVE:26.67796,127.88862|26.70050,128.02421"
+     "b": "pvb3z7",
+     "mode": "DRIVE",
+     "sec": 353,
+     "m": 2730,
+     "poly": "gpyaDmfqkWa@CIG\\c@`@_AVwA?e@EgBIqACkBDUF{@~ObBxAXlA^rInDfBf@vAP`B@`BGnCU|Fo@fGaAhC_@zKuB`Cg@n@GxA@d@Hl@TPL\\_@TMpCE^MVWJYp@sCP{CDkBCqAJc@P_@l@s@N[Rs@RYl@k@y@a@YIS?",
+     "key": "DRIVE:26.67796,127.88862|26.66063,127.89583"
     },
     {
-     "a": "panxzg",
+     "a": "pvb3z7",
+     "b": "pvila2b",
+     "mode": "DRIVE",
+     "sec": 372,
+     "m": 2725,
+     "poly": "ycvaDksrkWR?l@Rd@Vm@j@W`@Qr@[d@i@p@Qh@AXBlAIlCOrBu@|CW\\]Nu@DcB@c@XYb@u@][IqAGoBVgJhByJ~AiARiI~@qCVyBLcBIeCg@yCgAiFwB_Be@kBYqI}@eD[Cf@ETBjBHpAFzBAPWzAa@z@]b@NFZB",
+     "key": "DRIVE:26.66063,127.89583|26.67796,127.88862"
+    },
+    {
+     "a": "pvila2b",
+     "b": "pla65u",
+     "mode": "DRIVE",
+     "sec": 1275,
+     "m": 14105,
+     "poly": "gpyaDmfqkWa@CIG\\c@`@_AVwA?e@EgBIqACkBDUBg@MMmBSq@W_BiAcCoB]k@Qg@KaAIiAMg@e@eAm@aAa@]kJsFsAeAkAiAuFgGMUQc@sAsEq@gB_AgBgAyAs@s@mBwAsBgA}A{@y@Wy@Gk@FcAVaAXk@@aDg@}AGsBH_ANu@TaDnA{@Py@DaAEcAUmAm@uBoAs@o@}@gAu@k@gAo@W]o@oC{AiFQqAi@{I]kEcAiI}AuGa@sCm@wEW{@Ui@}AyCw@kAy@sAUw@Gy@Bo@RoB?u@Io@]_Ak@_BQ}@G_AE{BUuCAoC@iBKyDSmCg@uEWmEAq@Hw@Hm@nDeMbBoG`AiCVcAtAaKXw@V_@|EgFf@u@xAqD\\mAx@kFFyAJ{GAi@WqAeBkGIo@Cg@Di@\\kAbA_DfAuCPs@Ha@Dm@ToIXqCd@qDFoAEUS_EAcA@aBB{ADaIJkATgAh@yAn@}@f@g@`DgCr@aAfBeDxAwDj@iB`@kBd@}A`AsClCeHVoAL}APeDLcA^}Aj@eBj@}@l@k@tCmBxDaDpAu@jDgBr@g@fE}Dh@s@zBuElEyHl@y@~AyAd@s@jAaDrAiEPy@Dk@I}@w@uCKaAMkD@g@Lo@Ti@^c@\\W~Ay@hCgArBkAxDaCnDcBZ]z@kBX[d@UtBm@r@Gh@HzBdAdAXjCl@p@Jn@AhHw@z@?|Mui@dA}EdDkSv@iEv@{ClB}F`BuE~AyErAyD",
+     "key": "DRIVE:26.67796,127.88862|26.66744,127.99492"
+    },
+    {
+     "a": "pla65u",
      "b": "pbmvxx",
-     "sec": 292,
-     "m": 2444,
-     "poly": "s}}aDsuklWOKAEVyADAd@LLGB_@CSQGUKKK`ABh@R\\^hBjDdBbC~@|AJj@@bCNfD?bFxCJb@Gb@SXYRi@Fc@Eq@SeB?{@DsBDQTWXEnADbBVZRP^Jl@x@Kv@?|@HxAd@zm@hY^P",
-     "key": "DRIVE:26.70050,128.02421|26.68652,128.01727"
+     "mode": "DRIVE",
+     "sec": 313,
+     "m": 3849,
+     "poly": "ejwaD{hflWzAyE^oB`@eDR_Ci@Gg@Si@_@aBwAeAk@mAe@g@As@Le@X[f@{BnFWZa@Tk@Jg@Ak@O_@UoB}BmCiDYu@Go@J}DEcA_AoKMm@]u@OWe@c@{Ay@{Ay@Y[Wk@Io@[aI@a@P_AlBsGgF}BuIcEgYqMeQ_IqTgK",
+     "key": "DRIVE:26.66744,127.99492|26.68652,128.01727"
     },
     {
      "a": "pbmvxx",
+     "b": "pdla4t",
+     "mode": "DRIVE",
+     "sec": 216,
+     "m": 2486,
+     "poly": "af{aD}jjlW_SgJ{ZsNyAe@}@I{@@u@Hu@Vk@^q@r@_@`AUfAEpABbBj@nK@~@U`C@p@JnBGrAMt@[|@m@z@aAfAq@b@kFjBu@d@}A|Ai@z@k@`AkAhAoBbBs@\\UJ",
+     "key": "DRIVE:26.68652,128.01727|26.70103,128.01100"
+    },
+    {
+     "a": "pdla4t",
      "b": "pcrvta",
-     "sec": 1577,
-     "m": 17695,
-     "poly": "af{aD}jjlWr[dOhXzLdRxIfEpBpClAuBdHIl@?r@Z|HF`@Vj@XZzAx@zAx@d@b@d@x@Nf@PpAv@vJ?nAIpCFn@Xt@vCtDdBpB^Tj@Nf@@j@Kf@[Xc@zBqF^a@XOr@Mf@@hBt@v@f@lB`Bb@Tj@LP@]rDWpBc@xBwAnEcDlJ_@hAsB|FyArEo@nCeA`GuBhM]zBcAtE}Mti@mA@kHv@]?}Be@yBg@w@_@mAk@i@Is@F_Cr@[NYZ{@jB[\\iEtBeF~CcChAkBx@{@h@[X_@n@Mj@Cd@@hAP~CP|@h@lBH|@Gv@q@`CaBbFa@|@s@|@kAdAu@dAqE|HoBdEq@z@gEzDsAx@_EtByC`CeBrAsBtAm@p@c@v@w@hCWrAK~ASpDMx@[dA{C~Hy@fCWdAe@nBs@vBqA`DoBjDm@t@gDjCo@t@Wb@i@~AS|@KjAE`JCz@AbCDnANpCDTGnAu@zFKdBSpHEl@WjA]bAq@dByApEIh@@`@Dn@DTpBpHJj@@z@MtHMnAq@hE]lAyApDg@t@}EfFW^Yv@c@|Cq@bFWbAaAhCwC|K{BvHQtA?v@NxCZbD`@jENlD@fBAtDHpANbBF~CNbAZbAj@xALd@Dp@Ev@SnB@l@Db@Tv@x@rAx@pA`BzC`@hAN~@`ApH\\`BdAdE`AdIh@zG`@xGNfApAtEk@^a@n@Qj@GTk@lJO~FD|BJ|A~@zFFbAIfAId@u@nCe@nAi@`AuBfCuLhNY^g@~@O^S|@_@tCYpCCnA?zAH`JEdAKj@Qf@O\\eBfCa@|@Mb@KnA@x@Fj@~@pDdAhC~@tAhAhA`DrC}AbCw@zAC`@ATOj@m@[",
-     "key": "DRIVE:26.68652,128.01727|26.70159,127.88022"
+     "mode": "DRIVE",
+     "sec": 1794,
+     "m": 20181,
+     "poly": "}`~aDgdilW`Ac@h@a@rCkCj@_Ah@{@~AaBn@c@bAa@~DwAp@g@nA}A`@y@Rw@JeA?cAKwB@[RuBA_Ao@{L?oADy@TgA^aAz@{@l@]z@UbAGfADfAXbA^zk@fXr]hPhXzLdRxIfEpBpClAuBdHIl@?r@Z|HF`@Vj@XZzAx@zAx@d@b@d@x@Nf@PpAv@vJ?nAIpCFn@Xt@vCtDdBpB^Tj@Nf@@j@Kf@[Xc@zBqF^a@XOr@Mf@@hBt@v@f@lB`Bb@Tj@LP@]rDWpBc@xBwAnEcDlJ_@hAsB|FyArEo@nCeA`GuBhM]zBcAtE}Mti@mA@kHv@]?}Be@yBg@w@_@mAk@i@Is@F_Cr@[NYZ{@jB[\\iEtBeF~CcChAkBx@{@h@[X_@n@Mj@Cd@@hAP~CP|@h@lBH|@Gv@q@`CaBbFa@|@s@|@kAdAu@dAqE|HoBdEq@z@gEzDsAx@_EtByC`CeBrAsBtAm@p@c@v@w@hCWrAK~ASpDMx@[dA{C~Hy@fCWdAe@nBs@vBqA`DoBjDm@t@gDjCo@t@Wb@i@~AS|@KjAE`JCz@AbCDnANpCDTGnAu@zFKdBSpHEl@WjA]bAq@dByApEIh@@`@Dn@DTpBpHJj@@z@MtHMnAq@hE]lAyApDg@t@}EfFW^Yv@c@|Cq@bFWbAaAhCwC|K{BvHQtA?v@NxCZbD`@jENlD@fBAtDHpANbBF~CNbAZbAj@xALd@Dp@Ev@SnB@l@Db@Tv@x@rAx@pA`BzC`@hAN~@`ApH\\`BdAdE`AdIh@zG`@xGNfApAtEk@^a@n@Qj@GTk@lJO~FD|BJ|A~@zFFbAIfAId@u@nCe@nAi@`AuBfCuLhNY^g@~@O^S|@_@tCYpCCnA?zAH`JEdAKj@Qf@O\\eBfCa@|@Mb@KnA@x@Fj@~@pDdAhC~@tAhAhA`DrC}AbCw@zAC`@ATOj@m@[",
+     "key": "DRIVE:26.70103,128.01100|26.70159,127.88022"
     },
     {
      "a": "pcrvta",
@@ -1236,7 +1360,7 @@
      "lng": 127.989497,
      "stay": 86,
      "fixed": "10:00",
-     "memo": "공장 견학(40분·예약) → 시음. 2층 비어 레스토랑은 안주 위주라 점심은 근처 식당으로",
+     "memo": "공장 견학(40분·예약) → 시음. 2층 비어 레스토랑은 안주 위주라 점심은 근처 식당으로 할머니 맥주 시음 3잔 (운전자는 무알코올).",
      "placeId": "ChIJCc1c2JFV5DQRR5LUmCUC5js",
      "hours": [
       [
@@ -1350,7 +1474,7 @@
      "address": "온나손 온나",
      "lat": 26.505235,
      "lng": 127.850478,
-     "stay": 30,
+     "stay": 24,
      "fixed": "13:30",
      "memo": "가는 길 차에서 낮잠(12:30~13:30) → 깨면 산책. 잠이 길면 어른이 교대로 보기",
      "placeId": "ChIJ-adBh3gD5TQRGFnnzG897N8",
@@ -1404,6 +1528,68 @@
       "tel": "098-966-8080",
       "v": 2
      }
+    },
+    {
+     "id": "ptmi4u",
+     "name": "오카시고텐 온나점 (자색고구마 타르트)",
+     "address": "100 Serakaki, Onna",
+     "lat": 26.5064782,
+     "lng": 127.87860060000001,
+     "stay": 20,
+     "fixed": "14:00",
+     "memo": "만좌모에서 차로 5분. 자색고구마 타르트 원조집, 바다 앞 매장. 할머니 선물용 시식·구매. 9~18시",
+     "placeId": "ChIJ5QenkukD5TQRVhuucaxbNME",
+     "ja": {
+      "name": "御菓子御殿 恩納店",
+      "addr": "恩納村瀬良垣１００",
+      "v": 2,
+      "tel": "098-982-3388"
+     },
+     "tel": "098-982-3388",
+     "hours": [
+      [
+       0,
+       540,
+       0,
+       1080
+      ],
+      [
+       1,
+       540,
+       1,
+       1080
+      ],
+      [
+       2,
+       540,
+       2,
+       1080
+      ],
+      [
+       3,
+       540,
+       3,
+       1080
+      ],
+      [
+       4,
+       540,
+       4,
+       1080
+      ],
+      [
+       5,
+       540,
+       5,
+       1080
+      ],
+      [
+       6,
+       540,
+       6,
+       1080
+      ]
+     ]
     },
     {
      "id": "p109vga",
@@ -1754,11 +1940,21 @@
     },
     {
      "a": "ph5ior",
+     "b": "ptmi4u",
+     "mode": "DRIVE",
+     "sec": 377,
+     "m": 3672,
+     "poly": "kpw`DeyikWFk@JOjBiAfA_AxAuAl@a@NGfAu@hA{CR_@TS\\UxAs@x@[~Ac@RGt@c@bAw@NIHM\\_@s@iGg@wEWmAm@{A_@o@q@}@eA_AgCiB}@aAw@mAmA}B_@g@o@i@cDqB_LeHqAeAoAsAcAyA_BsCaAqAgCiCkAaBeCaE]y@Kk@Gu@@s@Fm@RiAJa@Z}BNmBDcFJeAHa@Po@|DgJj@gAtAiDx@gCfAgE^yANa@N[e@[ISAC",
+     "key": "DRIVE:26.50523,127.85048|26.50648,127.87860"
+    },
+    {
+     "a": "ptmi4u",
      "b": "p109vga",
-     "sec": 2263,
-     "m": 37984,
-     "poly": "kpw`DeyikWFk@JOjBiAfA_A`A_AvA|A^XfNdP|BzC`GvGb@d@v@j@^Rj@R`BX|Bp@d@NjA~@t@|@PT`BlCf@n@fAv@jBb@LBrBA`Ac@nCuAnCoAVUV_@h@eAfAwAxBqCZH|@l@~@^z@N~@Bx@GxFgA`ACvBBhAIzC_@pBMtEAbDUdAM`CQ|BYpA[tAm@pAy@~@w@fBuB`JeLdA}@p@[^KbAG`AFVFv@Z^Pp@j@rBxBbGzG~@`A`Az@xA~@bCjADFbCx@`@JXBpCb@jBNnBBlDGbPgAhKi@xAOb@?dAHb@HrAh@x@h@p@j@xCzCpB~Af@Vv@Tx@H`AG~@Uj@Wz@o@j@w@v@yA~C{G`AmBT[d@Nh@Fv@?xBFv@Hj@C^QjA{@f@K\\Ah@N`@^vAzAdAx@lAl@RHNRxOlEpExAzClA`D`BdBfAvCvBvBnBbClCzArBvBhDrAjCxAnDfAhDh@pBr@lDt@~Ev@nHnBzT|@bH~@lFx@xDp@pBbBjG|@jChCnG~BdF|C|F~BrD|ChElDdEdDfDxClCnCxBxEnDrDzBhExB`FrBxFpB`EjAlFlArCh@nFt@xFf@dFTpD@`DGzDWnDc@vCm@|Cw@vCeArCmA`CqApBqAvFmEjDcDpG}GlFsFhDcDjCyBdDeCzE_DlEaC`D{ApD{A`EwAnEqAbE_AdF_AbEg@pCQnDItCFlBLbCXlCh@dCt@dC~@~C`BtEtCnFhDbCpAbC`A`Ct@xBf@`Db@pBNrCHpM@hDJjBNtBXrAThCp@z@\\lCjAhCtAjD|BbCfBdCtBjDlDhCvCfDfEvIhLvDjExD|D~CtChDpC`CdBbC`BdDfBrDdBnFjBzDdA~Dv@jDd@pEd@~KlArFv@bDl@zFrAtCz@fHfC|HfD~KlFvJbFvJpFvFdDfCfBxArAtAbB~@vAt@vAhAlCl@tBr@nD~BjPt@xDlAtEb@rA`AhCn@rA~@tAtAtAtA`AlAl@z@ZlAVdALx@FdBAt@GdBWvBm@nCoA~[iQ`FeC`GwBdBe@jCc@fBOnCKpBDbDVrCb@pGvAvGzAfC`@vCZdDPvEDrCEfCOfFm@nDw@jBg@~CcA~CqA|BkAnKoGjCsAhBu@xBq@t@OlCa@vCO`D@lCRhCd@fCr@fDrApSxJfF`CvDxAlBl@~EnAlDl@pOlBnDr@|EvApCdArDfBnC|ApBtA|FlEpOrMhOnMjGbFxEjDvErClExBlFxBnQfGfFnBxDbB`DdBvCjB`At@vDhDpCzChAxAbBdCjB`D~B|EvCrG~AvCt@jAxAnBvAzAfCrBlCdBtIvElBnAtAlAjAjAfAtAjAnBv@dBv@xBf@nBj@jD`@rGVnFJ^ZdD`@jCb@vAd@jA\\v@Jn@Cd@Mf@W\\kBfAUVQb@G\\TjAr@vCHp@Df@Ex@Qv@o@nA{@pA_@z@UbAIv@GlAGL@JCdAS~BS|@o@zB{@hBeAtAw@x@yAfAoAz@SXqClB_A~@w@bAu@nAg@fAoFeB{KwFqG_CInA@^b@vCZlAnA`CsBv@qAn@wAbA[`@y@rA}Ar@i@d@U\\CC",
-     "key": "DRIVE:26.50523,127.85048|26.26029,127.73745"
+     "mode": "DRIVE",
+     "sec": 2348,
+     "m": 40008,
+     "poly": "q_x`DchokWBHFLd@Z`@m@RWjAw@v@Y`Cq@v@[l@Yr@SRCEz@oBtRyA~NUtAK|AAtAH~ALbAT~@b@dAfBzCtAvBrBjDjHtLdBxC|BdFlAnCbAfBxArB|BfCjEnEnAvAzCpEbMfQvGlJnAtAjA~@xAx@|Ad@xAVx@FrBAnAEhLu@lBClBF~APnBb@|Aj@dB|@rA`A|@x@dAlAZ\\jAjBb@`An@pBl@vB`AlFdAnGb@tC|BYpA[tAm@pAy@~@w@fBuB`JeLdA}@p@[^KbAG`AFVFv@Z^Pp@j@rBxBbGzG~@`A`Az@xA~@bCjADFbCx@`@JXBpCb@jBNnBBlDGbPgAhKi@xAOb@?dAHb@HrAh@x@h@p@j@xCzCpB~Af@Vv@Tx@H`AG~@Uj@Wz@o@j@w@v@yA~C{G`AmBT[d@Nh@Fv@?xBFv@Hj@C^QjA{@f@K\\Ah@N`@^vAzAdAx@lAl@RHNRxOlEpExAzClA`D`BdBfAvCvBvBnBbClCzArBvBhDrAjCxAnDfAhDh@pBr@lDt@~Ev@nHnBzT|@bH~@lFx@xDp@pBbBjG|@jChCnG~BdF|C|F~BrD|ChElDdEdDfDxClCnCxBxEnDrDzBhExB`FrBxFpB`EjAlFlArCh@nFt@xFf@dFTpD@`DGzDWnDc@vCm@|Cw@vCeArCmA`CqApBqAvFmEjDcDpG}GlFsFhDcDjCyBdDeCzE_DlEaC`D{ApD{A`EwAnEqAbE_AdF_AbEg@pCQnDItCFlBLbCXlCh@dCt@dC~@~C`BtEtCnFhDbCpAbC`A`Ct@xBf@`Db@pBNrCHpM@hDJjBNtBXrAThCp@z@\\lCjAhCtAjD|BbCfBdCtBjDlDhCvCfDfEvIhLvDjExD|D~CtChDpC`CdBbC`BdDfBrDdBnFjBzDdA~Dv@jDd@pEd@~KlArFv@bDl@zFrAtCz@fHfC|HfD~KlFvJbFvJpFvFdDfCfBxArAtAbB~@vAt@vAhAlCl@tBr@nD~BjPt@xDlAtEb@rA`AhCn@rA~@tAtAtAtA`AlAl@z@ZlAVdALx@FdBAt@GdBWvBm@nCoA~[iQ`FeC`GwBdBe@jCc@fBOnCKpBDbDVrCb@pGvAvGzAfC`@vCZdDPvEDrCEfCOfFm@nDw@jBg@~CcA~CqA|BkAnKoGjCsAhBu@xBq@t@OlCa@vCO`D@lCRhCd@fCr@fDrApSxJfF`CvDxAlBl@~EnAlDl@pOlBnDr@|EvApCdArDfBnC|ApBtA|FlEpOrMhOnMjGbFxEjDvErClExBlFxBnQfGfFnBxDbB`DdBvCjB`At@vDhDpCzChAxAbBdCjB`D~B|EvCrG~AvCt@jAxAnBvAzAfCrBlCdBtIvElBnAtAlAjAjAfAtAjAnBv@dBv@xBf@nBj@jD`@rGVnFJ^ZdD`@jCb@vAd@jA\\v@Jn@Cd@Mf@W\\kBfAUVQb@G\\TjAr@vCHp@Df@Ex@Qv@o@nA{@pA_@z@UbAIv@GlAGL@JCdAS~BS|@o@zB{@hBeAtAw@x@yAfAoAz@SXqClB_A~@w@bAu@nAg@fAoFeB{KwFqG_CInA@^b@vCZlAnA`CsBv@qAn@wAbA[`@y@rA}Ar@i@d@U\\CC",
+     "key": "DRIVE:26.50648,127.87860|26.26029,127.73745"
     },
     {
      "a": "p109vga",
@@ -1832,7 +2028,7 @@
    "date": "2027-02-27",
    "start": "08:00",
    "mode": "DRIVE",
-   "note": "7:30 숙소 아침(빵·편의점). 8:00~10:00 부부 A 서핑(숙소 앞), 나머지는 아라하 공원.",
+   "note": "7:30 숙소 아침. 8:00~10:00 부부 A 서핑, 나머지는 아라하 공원. 낮잠 뒤 언덕 위 빵집 → 비오스의 언덕. 저녁은 할머니 취향 양식(트랜짓 카페, 노을 테라스).",
    "places": [
     {
      "id": "pmedeg",
@@ -1972,7 +2168,7 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 60,
+     "stay": 72,
      "fixed": "12:30",
      "memo": "낮잠 12:30~13:30",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
@@ -1986,13 +2182,63 @@
      "mapcode": "33 554 472*78"
     },
     {
+     "id": "pnbs4b",
+     "name": "플라우맨즈 런치 베이커리 (언덕 위 빵집)",
+     "address": "927-2 Adaniya, Kitanakagusuku",
+     "lat": 26.2944048,
+     "lng": 127.79162729999997,
+     "stay": 25,
+     "fixed": "14:00",
+     "memo": "비오스 가는 길에 들르는 언덕 위 숨은 빵집(타베로그 3.45). 할머니 '우연히 발견한 카페' 느낌. 커피 한 잔 + 다음 날 아침 빵. 9~16시, 목·일 휴무, 현금만",
+     "placeId": "ChIJSZdA9JUS5TQRSwxeC_OMrUM",
+     "ja": {
+      "name": "プラウマンズ ランチ ベーカリー",
+      "addr": "北中城村安谷屋９２７−２",
+      "v": 2,
+      "tel": "098-979-9097"
+     },
+     "tel": "098-979-9097",
+     "hours": [
+      [
+       1,
+       540,
+       1,
+       960
+      ],
+      [
+       2,
+       540,
+       2,
+       960
+      ],
+      [
+       3,
+       540,
+       3,
+       960
+      ],
+      [
+       5,
+       540,
+       5,
+       960
+      ],
+      [
+       6,
+       540,
+       6,
+       960
+      ]
+     ]
+    },
+    {
      "id": "pqwwg4",
      "name": "비오스의 언덕",
      "address": "961-30 Ishikawa Kadekaru, Uruma",
      "lat": 26.421776,
      "lng": 127.796585,
-     "stay": 120,
-     "fixed": "14:30",
+     "stay": 90,
+     "fixed": "15:00",
      "memo": "유람선·물소 수레. 비 오면 이온몰 라이카무",
      "placeId": "ChIJ6QGtahAQ5TQRNzWbOSJf9P8",
      "hours": [
@@ -2046,7 +2292,7 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 51,
+     "stay": 58,
      "fixed": "17:30",
      "memo": "",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
@@ -2060,58 +2306,84 @@
      "mapcode": "33 554 472*78"
     },
     {
-     "name": "스플래시03 (저녁)",
-     "address": "Okinawa, Nakagami District, 中頭郡北谷町Miyagi, 字宮城2-57-2Ｆ",
-     "lat": 26.329787399999997,
-     "lng": 127.74384839999999,
-     "stay": 81,
+     "id": "pk89h7",
+     "name": "트랜짓 카페 (저녁·노을 테라스 양식)",
+     "address": "Miyagi, Chatan",
+     "lat": 26.3295033,
+     "lng": 127.7439506,
+     "stay": 87,
      "fixed": "18:30",
-     "memo": "오키나와 요리·스테이크·교자. 좌식에 장난감도 있어 아이 동반이 편하다는 후기. 키즈메뉴. 한국어 후기 거의 없음. 21시 마감, 수·목 휴무",
-     "placeId": "ChIJBYLC6p8T5TQRnss4tS-g6Is",
+     "memo": "숙소에서 걸어서 8분. 미야기 해안 2층 테라스에서 노을 보며 파스타·피자 — 할머니가 좋아하는 양식. 타베로그 3.41. 17~22시, 화·일 휴무(이날 토 영업). 2층이라 유모차는 1층에 두기",
+     "placeId": "ChIJv11Q6Z8T5TQRqQz9YTY56fE",
      "ja": {
-      "name": "Splash03",
-      "addr": "中頭郡北谷町宮城 字宮城2-57-2Ｆ",
+      "name": "トランジットカフェ",
+      "addr": "北谷町宮城2F",
       "v": 2,
-      "tel": "098-923-4212"
+      "tel": "098-936-5076"
      },
-     "tel": "098-923-4212",
-     "tabelog": "https://tabelog.com/okinawa/A4703/A470304/47021062/",
+     "tel": "098-936-5076",
      "hours": [
       [
-       0,
-       960,
-       0,
-       1260
+       1,
+       660,
+       1,
+       900
       ],
       [
        1,
-       960,
+       1020,
        1,
-       1260
+       1320
       ],
       [
-       2,
-       960,
-       2,
-       1260
+       3,
+       660,
+       3,
+       900
+      ],
+      [
+       3,
+       1020,
+       3,
+       1320
+      ],
+      [
+       4,
+       660,
+       4,
+       900
+      ],
+      [
+       4,
+       1020,
+       4,
+       1320
       ],
       [
        5,
-       960,
+       660,
        5,
-       1260
+       900
+      ],
+      [
+       5,
+       1020,
+       5,
+       1320
       ],
       [
        6,
-       960,
+       660,
        6,
-       1260
+       900
+      ],
+      [
+       6,
+       1020,
+       6,
+       1320
       ]
-     ],
-     "tags": [
-      "kids"
-     ],
-     "id": "pjneswr"
+     ]
     },
     {
      "id": "ptrm596",
@@ -2265,11 +2537,21 @@
     },
     {
      "a": "pp5j4z",
+     "b": "pnbs4b",
+     "mode": "DRIVE",
+     "sec": 1064,
+     "m": 7675,
+     "poly": "art_DokujWk@mAqDaJtGyFpHyGiIcSkBaDMS`OaMxFyEtBsAfCoApCcA|Bi@lL{AfCk@hC{@jc@yQr@Y~Aa@HMr@[XWP_@Jm@HQFs@Hg@Z_DVgDjAmMPcA`@qAd@aA`A}A~BeDz@{AVu@P}@TeCDwAEgAK}@WiAa@iA}@aBoAqBoAeCc@wAQcAKuAAsDDcDNw@Rc@v@qAxAdAnGzCfA\\x@Lt@Dn@?vASr@S`Ai@vD_CdAYzAKlNWbDGnBCbCT`AeGP{AJuABcBIqBWqBMg@i@}Aw@wAuAmBX[FYLeCTgCHmBJq@n@mBP_Ax@eGHy@XeAp@oBhD`Bx@Ll@Pv@u@",
+     "key": "DRIVE:26.32490,127.74604|26.29440,127.79163"
+    },
+    {
+     "a": "pnbs4b",
      "b": "pqwwg4",
-     "sec": 2221,
-     "m": 21009,
-     "poly": "art_DokujWk@mAgAoC{BRc@Pc@{@aGeOaBkCxAsEeBmCgBv@mA\\iBX}@H}j@bA}BTqBZoBj@oAf@ue@fSeBh@eB^aCV}CJoKTiCRiBV_Cf@aLxC{AVeBNyA?iAGaBWwAc@aBs@mAy@aBkBg@s@}@cBw@yBa@uBQoBi@kTGo@UuA[_Ac@{@k@u@cA}@_EyCMI{FgEo@[w@Qe@?o@Jm@Tw@l@eA`As@ZYFmDRcB@_BCsKm@wBAqFDeBBoNzAwEZyBPwBPcBNuCh@kAFwAE_C[eA]uBcA{Ae@uEgAaAIeA@sATwD`AcCn@{Bn@_BXaIbA}AF{BCeGa@cGMiAMcFeAsC[yE]iCUuB]aAYgAg@iD{BqByAuC_BwB}@mBk@{B_@aCUs]sBkCQ{BIyNaAiBU{A]yAi@aAc@}AgAsAkAoGaH}LcNaAsAy@wAq@_Ba@uAg@_Cu@uEi@wBg@{Aq@wAu@iAcAoAcA_AiAw@_Bu@}Ag@cCi@uDs@aBe@eBw@eBiA_F}DsA{@yAq@eA_@uBc@cGo@gAW_A_@mAs@q@k@gAuAs@kAQg@u@}AGI{@wAu@cAsAkA_CyAeFqCm@]_BwAuA{AgA_BeAqBs@iBe@}A_@mBUsBIqAEOE}CCaGOuCY{Ba@uBi@qBiA{C]s@i@o@aD_Dq@aA_@q@c@sAQcAKsADyBHeAXsA^eAp@mAzBgD^{@`@yABSe@o@}AuHSu@M_@o@{@aAy@Ye@Oc@O_COo@}D}GSWj@eAD[WyFUcD|@q@r@cATOXEjCPXGRO`BsBdBkCZSp@Qb@E`Aa@jAk@JQJc@BWfAN|@\\hAh@pEjCXJ^Hh@BZCb@MnCwAtDuBtC~HLj@H|@AzAAv@Bp@Jv@t@dDFx@Ch@e@rCEn@@bAd@~DfBrMNh@\\^XNh@JpBR\\NXXPb@Fl@IvCBvAD~@J`@TT\\Nz@ZVTn@lAVVVLzDp@h@ZPVb@hBr@bDZMZ_@d@w@ROLC`@Ld@DjAET@PFJJd@bAJJN@h@O^@d@NNCb@]JOBSYkAIQOScAk@q@g@_@Yg@o@WI[Ac@UQUKYQqAWmCQiBFWFGxDoAL?HL@L",
-     "key": "DRIVE:26.32490,127.74604|26.42178,127.79658"
+     "mode": "DRIVE",
+     "sec": 1883,
+     "m": 23735,
+     "poly": "ypn_Dyg~jWw@t@s@Ss@KiDaB_ApCMp@[hCq@xE_@jA[~@I~@KvBWzCIzACFMLvAjBp@`AXt@\\bALf@zFK~K[fB?XYFIG_CBq@R_Ad@gAl@w@lAeBt@eCFm@Ca@K]IOg@e@cBgA}@g@EOiW}LeBs@cCy@cCi@oAQgCQcCCiCJ{BVuCp@oBp@uCrAoF~CuErCoDfBsCfAuCz@gFnAmDd@sDVmEJyBAiDMgE_@gC_@yOmDyDo@cCSoBG}B@kCPeDf@iBd@uFvB}EbCm]bRyAp@gCt@gARqBJaBAuAOgASw@UuAm@gAo@_Au@c@c@aAoAeAmBq@aBmAwDeAgEu@{DwAkKs@eE{@qDi@aBu@cBw@yAyAqB{@aAiAeAuB{A}GaE{GwDqKwFsJsEiIqDoFuBuCaAqEoAmEaAsEw@yIgAuAKaHw@sC[aDg@iEcAsCw@kDmA{DeB_FoCgD_CmDoCyEkEqEsE{CoDsFiHcDkEsEqFoAuA{CwCiCwBiDaCu@e@M@sB{@o@Kg@@_@LWXK`@@`@J^TTVJXBp@Mn@c@f@m@Xk@Rk@Jq@DaAGmAQcAKIU}@[m@c@k@SKy@M]ISQIS?a@Py@G_@MUoEo@oA]iBoA_AaAwGoKY]yEgKgA}Ay@s@y@g@qAg@k@MsAKwK?{H?qAMcAYyFaCa@Ko@GGFmAP}DxA}AZwAL}AB}@CmJw@ed@wDyAGeBFy@R{Ap@y@p@q@v@gAdBeIpN}@vAw@|AiBnCoBbCaC~BiCpBuBlAmCpAoBx@{@XkIzCgXrJoEhBcJfEyBx@_Dx@wCl@oGx@[hDQbAOd@O\\aBvCa@|@uApDOVa@lAeAxBi@n@y@j@mCbBw@^{@VoC\\_@Lm@f@Yd@w@`B]j@OTUPUL}A`@qDr@c@@c@Ce@Qo@_@gAs@YMk@M]Ck@DYHoAp@tC~HLj@H|@AzAAv@Bp@Jv@t@dDFx@Ch@e@rCEn@@bAd@~DfBrMNh@\\^XNh@JpBR\\NXXPb@Fl@IvCBvAD~@J`@TT\\Nz@ZVTn@lAVVVLzDp@h@ZPVb@hBr@bDZMZ_@d@w@ROLC`@Ld@DjAET@PFJJd@bAJJN@h@O^@d@NNCb@]JOBSYkAIQOScAk@q@g@_@Yg@o@WI[Ac@UQUKYQqAWmCQiBFWFGxDoAL?HL@L",
+     "key": "DRIVE:26.29440,127.79163|26.42178,127.79658"
     },
     {
      "a": "pqwwg4",
@@ -2282,21 +2564,21 @@
     },
     {
      "a": "pe2fh1c",
-     "b": "pjneswr",
-     "mode": "WALK",
-     "sec": 520,
-     "m": 634,
-     "poly": "art_DokujW\\|@MD_DVqAF}CZ_ErAeA^y@j@_Af@q@d@QDsBhAEU",
-     "key": "WALK:26.32490,127.74604|26.32979,127.74385"
+     "b": "pk89h7",
+     "mode": "DRIVE",
+     "sec": 118,
+     "m": 591,
+     "poly": "art_DokujW\\|@MD_DVqAF}CZ_ErAeA^y@j@_Af@s@f@OBcAj@",
+     "key": "DRIVE:26.32490,127.74604|26.32950,127.74395"
     },
     {
-     "a": "pjneswr",
+     "a": "pk89h7",
      "b": "ptrm596",
-     "mode": "WALK",
-     "sec": 522,
-     "m": 634,
-     "poly": "_pu_Dg~tjWDTrBiAPEp@e@~@g@x@k@nE}AfAYtD]|@ChCULE]}@",
-     "key": "WALK:26.32979,127.74385|26.32490,127.74604"
+     "mode": "DRIVE",
+     "sec": 205,
+     "m": 901,
+     "poly": "inu_Do~tjWbAk@gA_HnPoK|BsBpD`Jj@lA",
+     "key": "DRIVE:26.32950,127.74395|26.32490,127.74604"
     },
     {
      "a": "ptrm596",
@@ -2325,7 +2607,7 @@
    "date": "2027-02-28",
    "start": "08:30",
    "mode": "DRIVE",
-   "note": "8:30~10:30 부부 B 서핑, 할머니·아기는 걸어서 미야기 공원. 12:00 걸어서 점심 후 숙소 낮잠.",
+   "note": "8:30~10:30 부부 B 서핑, 할머니·아기는 걸어서 미야기 공원. 12:00 걸어서 점심 후 숙소 낮잠. 낮잠 동안 할머니는 메가 돈키호테에서 선물 쇼핑.",
    "places": [
     {
      "id": "puoslq",
@@ -2412,9 +2694,90 @@
      "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
      "lat": 26.3249036,
      "lng": 127.7460358,
-     "stay": 72,
+     "stay": 14,
      "fixed": "13:00",
      "memo": "낮잠 12:30~13:30 (돌아오는 유모차에서 먼저 잠들 수도)",
+     "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
+     "ja": {
+      "name": "北谷町宮城1-692",
+      "addr": "北谷町宮城1-692",
+      "manual": true,
+      "tel": "",
+      "v": 2
+     },
+     "mapcode": "33 554 472*78"
+    },
+    {
+     "id": "pxqc19",
+     "name": "MEGA 돈키호테 기노완점 (할머니+어른1, 선물 대량)",
+     "address": "7-chōme-7-12 Ōyama, Ginowan",
+     "lat": 26.2875494,
+     "lng": 127.7465034,
+     "stay": 73,
+     "fixed": "13:30",
+     "memo": "아기가 자는 동안 어른 한 명이 할머니를 모시고 선물 대량 쇼핑. 과자·건강식품·화장품·시크와사 등 오키나와 한정품이 한곳에. 면세 카운터 있음(여권). 9~5시",
+     "placeId": "ChIJFSWbz8ps5TQRX09N2AgEhvU",
+     "ja": {
+      "name": "MEGAドン・キホーテ宜野湾店",
+      "addr": "宜野湾市大山７丁目７−１２",
+      "v": 2,
+      "tel": "0570-050-201"
+     },
+     "tel": "0570-050-201",
+     "hours": [
+      [
+       0,
+       540,
+       1,
+       300
+      ],
+      [
+       1,
+       540,
+       2,
+       300
+      ],
+      [
+       2,
+       540,
+       3,
+       300
+      ],
+      [
+       3,
+       540,
+       4,
+       300
+      ],
+      [
+       4,
+       540,
+       5,
+       300
+      ],
+      [
+       5,
+       540,
+       6,
+       300
+      ],
+      [
+       6,
+       540,
+       0,
+       300
+      ]
+     ]
+    },
+    {
+     "id": "pchat2b",
+     "name": "차탄 해안 독채 (숙소)",
+     "address": "1-692 Miyagi, Chatan, Nakagami District, Okinawa 904-0113",
+     "lat": 26.3249036,
+     "lng": 127.7460358,
+     "stay": 12,
+     "fixed": "15:00",
+     "memo": "돌아와서 가족 태우기",
      "placeId": "ChIJX3dXIwsT5TQRMlYC5fec6z4",
      "ja": {
       "name": "北谷町宮城1-692",
@@ -2431,9 +2794,9 @@
      "address": "Raikamu, Kitanakagusuku",
      "lat": 26.314512,
      "lng": 127.796548,
-     "stay": 167,
-     "fixed": "14:30",
-     "memo": "선물 쇼핑 날. 1층 라이카무 로프트(문구), 포켓몬센터 오키나와, 대형 슈퍼. 아기용품은 2/26에 끝냈으니 여유롭게 2시간 반. 선물 후보: 로프트(카르 연필깎이·양면 필통·자포니카 학습장), 포켓몬센터(서모스 물병·도시락)",
+     "stay": 107,
+     "fixed": "15:30",
+     "memo": "선물 쇼핑 날. 1층 라이카무 로프트(문구), 포켓몬센터 오키나와, 대형 슈퍼. 아기용품은 2/26에 끝냈으니 여유롭게 2시간 반. 선물 후보: 로프트(카르 연필깎이·양면 필통·자포니카 학습장), 포켓몬센터(서모스 물병·도시락) 할머니 선물은 1층 오키나와 기념품 코너와 대형 슈퍼에서 마무리.",
      "placeId": "ChIJJ_TSFGIS5TQRa_HkdjGALss",
      "hours": [
       [
@@ -2737,7 +3100,26 @@
     },
     {
      "a": "pu86vno",
+     "b": "pxqc19",
+     "mode": "DRIVE",
+     "sec": 985,
+     "m": 6715,
+     "poly": "art_DokujWk@mAqDaJtGyFpHyGiIcSkBaDMS`OaMxFyEtBsAfCoApCcA|Bi@lL{AfCk@hC{@jc@yQr@Y~Aa@jBQpB@|APxBn@hChApGvCtBr@`B^hF~@|MvB~ANbADbEFtCR|B^vDt@~@VhARlHhBn@RrBfAvAdAf@b@p@d@At@\\z@Td@R\\dHzNLLb@p@~AbB~A|AdAbAv@|@hAbBn@nArEdLCTnCvH?NCJaE|CiE~C",
+     "key": "DRIVE:26.32490,127.74604|26.28755,127.74650"
+    },
+    {
+     "a": "pxqc19",
+     "b": "pchat2b",
+     "mode": "DRIVE",
+     "sec": 1022,
+     "m": 6662,
+     "poly": "wjm_DspujWnJcHZYwAkD_F_MyAaEaA_BcDkDu@q@{AcBu@cAuJgSyA{BGSwAcAmBcAuBw@kAYeFcAeH{AcCYaBM}EGsBM{F}@{M}BgCo@sAe@oGyCeB}@o@UeAYwASgAI}@?sBP}AZaC|@}ZpMuGjCuCt@cC`@gIbAwCn@yChA_CjAgBlA{VxSnBfDdI|RwKtJoD|CpD`Jj@lA",
+     "key": "DRIVE:26.28755,127.74650|26.32490,127.74604"
+    },
+    {
+     "a": "pchat2b",
      "b": "pv5xkq",
+     "mode": "DRIVE",
      "sec": 1094,
      "m": 7587,
      "poly": "art_DokujWk@mAqDaJtGyFpHyGiIcSkBaDMS`OaMxFyEtBsAfCoApCcA|Bi@lL{AfCk@hC{@jc@yQr@Y~Aa@HMr@[XWP_@Jm@HQFs@Hg@Z_DVgDjAmMPcA`@qAd@aA`A}A~BeDz@{AVu@P}@TeCDwAEgAK}@WiAa@iA}@aBoAqBoAeCc@wAQcAKuAAsDDcDNw@@G@UHm@Ac@S}@aGgH]_@u@iAyAqCiAoCiAkDc@cBqAoGc@gBq@mBo@mAmG_K_AoA{@cAw@u@{BgB_@WqEuDaAk@cBs@[KSCb@uGFaDAiBM_EC}CJaEtGrAxEx@",
@@ -3550,7 +3932,7 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 139,
+     "stay": 106,
      "fixed": "12:30",
      "memo": "낮잠 12:30~13:30 (비 오면 택시)",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
@@ -3562,6 +3944,62 @@
       "v": 2
      },
      "mapcode": "33 157 686*08"
+    },
+    {
+     "id": "p56czq",
+     "name": "베트남 바이크 야타이 콤곤 (반미 간식)",
+     "address": "1-chōme-34-8 Tsuboya, Naha",
+     "lat": 26.211024199999997,
+     "lng": 127.6927681,
+     "stay": 26,
+     "fixed": "14:30",
+     "memo": "쓰보야 입구의 작은 베트남 포장마차. 할머니가 베트남에서 행복해했던 그 반미를 오키나와 골목에서 다시. 타베로그 3.41. 11~17시, 월 휴무",
+     "placeId": "ChIJu43-Mm5p5TQRAqDRk2PLI4s",
+     "ja": {
+      "name": "ベトナムバイク屋台コムゴン",
+      "addr": "那覇市壺屋１丁目３４−８",
+      "v": 2,
+      "tel": "070-5815-8103"
+     },
+     "tel": "070-5815-8103",
+     "hours": [
+      [
+       0,
+       660,
+       0,
+       1020
+      ],
+      [
+       2,
+       660,
+       2,
+       1020
+      ],
+      [
+       3,
+       660,
+       3,
+       1020
+      ],
+      [
+       4,
+       660,
+       4,
+       1020
+      ],
+      [
+       5,
+       660,
+       5,
+       1020
+      ],
+      [
+       6,
+       660,
+       6,
+       1020
+      ]
+     ]
     },
     {
      "id": "p1a4wzi",
@@ -3588,7 +4026,7 @@
      "lng": 127.684745,
      "stay": 135,
      "fixed": "16:00",
-     "memo": "기념품·면세 쇼핑",
+     "memo": "기념품·면세 쇼핑 할머니 선물 마무리: 와시타숍(현 직영 특산품), 오카시고텐 마쓰오점, 숙소 옆 류큐유리 미야비.",
      "placeId": "ChIJMS9BUXdp5TQRAl6RXvY5aY0",
      "ja": {
       "name": "国際通り",
@@ -3798,11 +4236,21 @@
     },
     {
      "a": "p19wp4q",
+     "b": "p56czq",
+     "mode": "WALK",
+     "sec": 843,
+     "m": 987,
+     "poly": "iy__DcejjW|AiAD?DF^a@jA_BHGtB`@`@BCMbAQxAW|@c@nAu@DGv@Yr@IlA?tCNlAAx@WnCcA`@SZKb@@TDhAgE",
+     "key": "WALK:26.21862,127.68872|26.21102,127.69277"
+    },
+    {
+     "a": "p56czq",
      "b": "p1a4wzi",
-     "sec": 639,
-     "m": 734,
-     "poly": "iy__DcejjW|AiAD?DF^a@jA_B~Bb@d@BJEACnAQ~@Ut@[vAaA|@[p@KhA?xAHDB@UNWv@s@f@INKP_A@K",
-     "key": "WALK:26.21862,127.68872|26.21309,127.69128"
+     "mode": "WALK",
+     "sec": 227,
+     "m": 279,
+     "poly": "yj~~CuyjjWCLa@MACa@Cq@e@CE_@ViAhBc@b@MB}@E]DCP",
+     "key": "WALK:26.21102,127.69277|26.21309,127.69128"
     },
     {
      "a": "p1a4wzi",
