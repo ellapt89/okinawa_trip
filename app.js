@@ -633,7 +633,12 @@
 
   /* ---------- 타베로그 (메뉴·후기) ---------- */
   function tabelogOf(p) {
-    if (p.tabelog) { const b = p.tabelog.replace(/[?#].*$/, "").replace(/\/?$/, "/"); return { home: b, menu: b + "dtlmenu/", review: b + "dtlrvwlst/" }; }
+    if (p.tabelog) {
+      // 저장된 주소가 /kr/·/en/ 등이어도 일본어 원본 주소(jp)로 맞춘 뒤, 화면 링크는 한국어판(/kr/)으로 열어요.
+      const jp = p.tabelog.replace(/[?#].*$/, "").replace(/\/?$/, "/").replace(/^https:\/\/(s\.)?tabelog\.com\/(kr|en|cn|tw|th)\//, "https://tabelog.com/");
+      const b = jp.replace("https://tabelog.com/", "https://tabelog.com/kr/");
+      return { home: b, menu: b + "dtlmenu/", review: b + "dtlrvwlst/", jp };
+    }
     if (!isFood(p)) return null;
     return { search: `https://www.google.com/search?q=${encodeURIComponent("食べログ " + (p.ja?.name || p.name.replace(/\s*\(.*\)$/, "")))}` };
   }
@@ -641,7 +646,7 @@
     const t = tabelogOf(p);
     if (!t) return "";
     if (t.search) return `<a class="${cls}" href="${esc(t.search)}" target="_blank" rel="noopener">타베로그 찾기 ↗</a>`;
-    return `<a class="${cls}" href="${esc(t.menu)}" target="_blank" rel="noopener">메뉴</a><a class="${cls}" href="${esc(t.review)}" target="_blank" rel="noopener">후기</a><a class="${cls}" href="${esc(t.home)}" target="_blank" rel="noopener">가게 정보 ↗</a>`;
+    return `<a class="${cls}" href="${esc(t.menu)}" target="_blank" rel="noopener">메뉴</a><a class="${cls}" href="${esc(t.review)}" target="_blank" rel="noopener">후기</a><a class="${cls}" href="${esc(t.home)}" target="_blank" rel="noopener">가게 정보 ↗</a><a class="${cls}" href="${esc(t.jp)}" target="_blank" rel="noopener" title="일본어 원문 · 휴대폰에선 食べログ 앱">앱(일본어) ↗</a>`;
   }
 
   /* ---------- 지도 말풍선 ---------- */
@@ -1563,6 +1568,8 @@
         <label class="pe-field"><span>아기 하루 일과 <small>(한 줄에 '시간 할 일')</small></span>
           <textarea id="babyR" rows="8" placeholder="07:00 기상&#10;12:30 낮잠&#10;20:00 밤잠">${esc(trip.settings?.baby || "")}</textarea>
           <small>오늘 화면에 '다음은 15:00 간식'처럼 보여 주고, 일정 목록에 간식·밤잠 시간을 회색으로 표시해요.</small></label>
+        <label class="pe-field pe-check"><span><input type="checkbox" id="appLk" ${appLinksOn() ? "checked" : ""}> 구글맵·타베로그 링크를 앱으로 열기 <small>(이 폰에만 적용)</small></span>
+          <small>휴대폰에서 '길안내·구글맵'과 타베로그 '앱(일본어)'를 누르면 설치된 앱이 열려요. 타베로그 메뉴·후기·가게 정보는 한국어 웹으로 열려요. 앱이 없으면 웹으로 열려요. 아이폰 홈 화면 앱에서는 타베로그가 웹으로 열릴 수 있어요. 그럴 땐 사파리에서 이 페이지를 열고 누르면 앱으로 열려요.</small></label>
       </div>
       <div class="dlg-actions dlg-sticky"><button class="btn" data-close>취소</button><button class="btn primary" data-setsave>저장</button></div>`);
     dlg.onclick = (e) => {
@@ -1574,6 +1581,7 @@
       else { toast("낮잠 시작·끝 시간을 확인해 주세요"); return; }
       const br = $("#babyR").value.trim();
       if (br) trip.settings.baby = br; else delete trip.settings.baby;
+      if ($("#appLk").checked) localStorage.removeItem("appLinks"); else localStorage.setItem("appLinks", "off");
       closeDialog();
       changed(curDay());
       toast("설정을 저장했어요");
@@ -1735,7 +1743,7 @@
         <p class="pv-memo">${esc(ht)}</p>
         ${hi ? `<p class="pv-warn">${esc(hi.text)}${tel ? ` · <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">전화로 확인</a>` : ""}</p>` : ""}</div>` : ""}
       ${guideHtml(p)}
-      ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "메뉴·후기를 일본어 원문으로 봐요" : "아직 연결된 페이지가 없어요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
+      ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "메뉴·후기를 한국어(자동 번역)로 봐요" : "아직 연결된 페이지가 없어요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
       ${p.rain ? `<div class="pv-sec"><div class="pv-label">비 올 때 대안</div><p class="pv-memo">${esc(p.rain)}</p></div>` : ""}
       <div class="pv-sec">
         <div class="pv-label">메모 ${editMode ? `<button class="pv-edit-memo" data-pmemo>메모 ${p.memo ? "수정" : "쓰기"}</button>` : ""}</div>
@@ -1935,6 +1943,54 @@
     const c = e.target.closest("[data-copy]");
     if (c) navigator.clipboard?.writeText(c.dataset.copy).then(() => toast("복사했어요. 내비·지도 앱 검색창에 붙여넣으세요"), () => toast("복사하지 못했어요"));
   });
+
+  /* ---------- 모바일: 구글맵·타베로그 링크를 앱으로 열기 ---------- */
+  // 링크의 href는 그대로 두고(길게 눌러 복사 가능), 누를 때만 앱 주소로 바꿔 열어요.
+  // 안드로이드: intent:// (앱이 없으면 browser_fallback_url로 웹이 열림)
+  // 아이폰 사파리: 두 앱 모두 유니버설 링크라 그냥 누르면 앱으로 열려요(확인 창 없음).
+  // 아이폰 홈 화면 앱: 유니버설 링크가 안 먹어서 구글맵만 comgooglemapsurl://로 열어요(앱이 없으면 1.5초 뒤 웹으로).
+  const UA = navigator.userAgent;
+  const IS_ANDROID = /Android/i.test(UA);
+  const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const STANDALONE = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  const APP_PKG = { gmaps: "com.google.android.apps.maps", tabelog: "com.kakaku.tabelog" };
+  const appLinksOn = () => localStorage.getItem("appLinks") !== "off";
+  function appKind(href) {
+    let u; try { u = new URL(href); } catch { return null; }
+    if (u.protocol !== "https:") return null;
+    if (/^(www\.)?google\.[a-z.]+$/.test(u.hostname) && u.pathname.startsWith("/maps") || u.hostname === "maps.google.com" || u.hostname === "maps.app.goo.gl") return "gmaps";
+    // 한국어판(/kr/) 등 외국어판은 앱이 받지 않아서 웹으로 열어요. 일본어 원본 주소만 앱으로 보내요.
+    if (/^(s\.)?tabelog\.com$/.test(u.hostname) && !/^\/(kr|en|cn|tw|th)\//.test(u.pathname)) return "tabelog";
+    return null;
+  }
+  function androidIntent(href, pkg) {
+    const u = new URL(href);
+    return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=${pkg};S.browser_fallback_url=${encodeURIComponent(href)};end`;
+  }
+  function openWithFallback(appUrl, webUrl) {
+    let gone = false;
+    const off = () => { gone = true; };
+    document.addEventListener("visibilitychange", off, { once: true });
+    window.addEventListener("pagehide", off, { once: true });
+    window.addEventListener("blur", off, { once: true });
+    location.href = appUrl;
+    setTimeout(() => {
+      document.removeEventListener("visibilitychange", off);
+      window.removeEventListener("pagehide", off);
+      window.removeEventListener("blur", off);
+      if (!gone && !document.hidden) window.open(webUrl, "_blank", "noopener");
+    }, 1500);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!(IS_ANDROID || IS_IOS) || !appLinksOn()) return;
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const kind = appKind(a.href);
+    if (!kind) return;
+    if (IS_ANDROID) { e.preventDefault(); location.href = androidIntent(a.href, APP_PKG[kind]); return; }
+    if (kind === "gmaps" && STANDALONE) { e.preventDefault(); openWithFallback("comgooglemapsurl://" + a.href.replace(/^https:\/\//, ""), a.href); }
+  }, true);
 
   /* ---------- 대화상자 ---------- */
   const dlg = $("#dlg");

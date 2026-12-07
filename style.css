@@ -792,3 +792,6 @@ body { letter-spacing: -.01em; }
 .mv-trike { background: #e5f4e4; color: #15803d; }
 .mv-carry { background: #f9eeda; color: #a16207; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mv-rent { background: #1e2a4a; color: #93c5fd; } :root:not([data-theme="light"]) .mv-trike { background: #16301c; color: #86efac; } :root:not([data-theme="light"]) .mv-carry { background: #3a2c12; color: #fcd34d; } }
+.pe-check > span { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pe-check input[type="checkbox"] { flex: none; width: 20px; height: 20px; min-width: 0; margin: 0; padding: 0; }
+.pe-check > span { justify-content: flex-start; color: var(--text, inherit); }
