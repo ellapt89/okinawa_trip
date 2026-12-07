@@ -1,6 +1,6 @@
 /* 오프라인 보기용: 같은 주소의 파일은 네트워크 우선, 끊기면 저장해 둔 것 사용 */
-const CACHE = "trip-v14";
-const SHELL = ["./", "index.html", "style.css?v=14", "config.js?v=14", "app.js?v=14", "trip.json", "manifest.webmanifest", "icons/icon-192.png"];
+const CACHE = "trip-v15";
+const SHELL = ["./", "index.html", "style.css?v=15", "config.js?v=15", "app.js?v=15", "trip.json", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

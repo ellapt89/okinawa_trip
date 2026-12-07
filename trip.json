@@ -56,7 +56,11 @@
        "https://skywardplus.jal.co.jp/plus_one/nahaairport_okinawa's_charm",
        "https://maps.google.com/?cid=5786226851732455056"
       ]
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "공항 안은 트라이크. 목마는 기내 가방에"
     },
     {
      "id": "p2yleh",
@@ -117,7 +121,11 @@
       "addr": "豊見城市豊崎1−1174",
       "tel": "090-4875-8231",
       "v": 2
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "셔틀 탈 때 트라이크는 접어서"
     },
     {
      "name": "드라이브인 나나치 (점심)",
@@ -310,7 +318,11 @@
       "src": [
        "https://maps.google.com/?cid=5332951909228810329"
       ]
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "매장 안은 트라이크. 장 본 짐은 카트에"
     },
     {
      "id": "p37rkg",
@@ -418,8 +430,10 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "trike"
+     ],
+     "moveNote": "포장된 길이라 트라이크로 충분"
     },
     {
      "id": "p52yka",
@@ -544,7 +558,8 @@
       ]
      ],
      "tags": [
-      "kids"
+      "kids",
+      "trike"
      ],
      "id": "poqb4ag",
      "guide": {
@@ -570,7 +585,8 @@
        "https://tabelog.com/en/okinawa/A4702/A470202/47001242/dtlmenu/",
        "https://maps.google.com/?cid=6799336465264449947"
       ]
-     }
+     },
+     "moveNote": "숙소에서 걸어서 11분, 트라이크로"
     },
     {
      "id": "p0lf3e1",
@@ -672,7 +688,7 @@
    "date": "2027-02-25",
    "start": "08:00",
    "mode": "DRIVE",
-   "note": "7:30 숙소 아침. 수족관 오픈런 → 숙소 옆 소바 → 아기 낮잠 동안 할머니는 젠자이 → 와루미 대교·고우리섬 바다 카페 드라이브 → 비세 후쿠기길. 밤엔 할머니와 섬노래 라이브.",
+   "note": "7:30 숙소 아침. 수족관 오픈런 → 숙소 옆 소바 → 아기 낮잠 동안 할머니는 젠자이 → 와루미 대교·고우리섬 바다 카페 드라이브 → 비세 후쿠기길. 밤엔 할머니와 섬노래 라이브. 수족관은 P7 입체주차장에 세우고 무료 유모차 빌리기.",
    "places": [
     {
      "id": "p7y9gt",
@@ -800,8 +816,11 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "rent",
+      "carry"
+     ],
+     "moveNote": "수족관과 가장 가까운 P7 입체주차장에 세우고, 1층 대여소에서 무료 유모차 빌리기(선착순, 여권 지참, 수족관 건물 안에서는 대여 안 함). 등받이가 있어 수족관에서 잠들어도 편해요. 트라이크는 차에 두기. 대수조 앞이 붐비면 목마"
     },
     {
      "name": "추라우미 소바 (점심)",
@@ -1044,7 +1063,11 @@
        "https://maps.google.com/?cid=17471790363124020809",
        "https://www.triptojapan.com/ja/places/warumi-bridge/fV7XP1muQc-SO8uUr06_uA"
       ]
-     }
+     },
+     "tags": [
+      "carry"
+     ],
+     "moveNote": "전망 주차장에서 잠깐 내릴 때 목마"
     },
     {
      "id": "pbmvxx",
@@ -1097,7 +1120,11 @@
        "https://www.minnacamera.com/spots/3084",
        "https://maps.google.com/?cid=7454917118915378209"
       ]
-     }
+     },
+     "tags": [
+      "carry"
+     ],
+     "moveNote": "다리 위·해변에 잠깐 내릴 때 목마"
     },
     {
      "id": "pdla4t",
@@ -1233,8 +1260,10 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "carry"
+     ],
+     "moveNote": "흙길·모래길이라 목마. 20~30분씩 교대, 쭈니가 직접 걸어도 좋아요"
     },
     {
      "id": "pdzc8d",
@@ -1318,7 +1347,8 @@
      ],
      "tags": [
       "kids",
-      "rsv"
+      "rsv",
+      "trike"
      ],
      "id": "px3cfmx",
      "guide": {
@@ -1355,7 +1385,8 @@
        "https://maps.google.com/?cid=12235399238934898399"
       ]
      },
-     "rsvNote": "완전 예약제, 부정기 휴무 → 예약할 때 2/25 영업 확인. 두 돌 아기 요금 확인(유아는 어린이 카레 1,200엔 등 + 자릿세 1,000엔). 15분 넘게 늦으면 500엔"
+     "rsvNote": "완전 예약제, 부정기 휴무 → 예약할 때 2/25 영업 확인. 두 돌 아기 요금 확인(유아는 어린이 카레 1,200엔 등 + 자릿세 1,000엔). 15분 넘게 늦으면 500엔",
+     "moveNote": "숙소에서 걸어서 13분, 트라이크로. 밤길이라 반사띠나 라이트"
     },
     {
      "id": "pervct1",
@@ -1741,9 +1772,11 @@
       ]
      },
      "tags": [
-      "rsv"
+      "rsv",
+      "trike"
      ],
-     "rsvNote": "공장 견학(약 40분) 예약. 월 휴무라 금요일 OK"
+     "rsvNote": "공장 견학(약 40분) 예약. 월 휴무라 금요일 OK",
+     "moveNote": "견학 동선은 실내라 트라이크"
     },
     {
      "name": "야에 식당 (점심)",
@@ -1936,8 +1969,11 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "rent",
+      "carry"
+     ],
+     "moveNote": "입구 무료 유모차 대여. 언덕 산책로 끝 전망대는 목마가 편해요. 트라이크는 차에 두기"
     },
     {
      "id": "ptmi4u",
@@ -2187,7 +2223,11 @@
       "src": [
        "https://maps.google.com/?cid=10839688151649531719"
       ]
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "매장 안은 트라이크"
     },
     {
      "id": "p9azd7",
@@ -2261,7 +2301,11 @@
       "src": [
        "https://maps.google.com/?cid=12091001624476741838"
       ]
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "매장 안은 트라이크"
     },
     {
      "id": "pif6ie",
@@ -2704,8 +2748,11 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "trike",
+      "carry"
+     ],
+     "moveNote": "놀이터까지는 트라이크, 모래 해변은 목마"
     },
     {
      "name": "팔러 미나토 (점심)",
@@ -2902,8 +2949,10 @@
       ]
      },
      "tags": [
-      "stairs"
-     ]
+      "stairs",
+      "carry"
+     ],
+     "moveNote": "숲속 계단이라 유모차가 안 돼요. 목마로"
     },
     {
      "id": "pqwwg4",
@@ -2999,8 +3048,11 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "rent",
+      "carry"
+     ],
+     "moveNote": "입구 무료 유모차 대여. 유람선·물소차 탈 때는 목마로. 트라이크는 차에 두기"
     },
     {
      "id": "pe2fh1c",
@@ -3140,7 +3192,11 @@
        "https://rurubu.jp/andmore/spot/80043316",
        "https://ssl.tabelog.com/en/okinawa/A4703/A470304/47000959/dtlmap/"
       ]
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "숙소에서 걸어서 8분, 트라이크로. 2층 테라스는 접어서"
     },
     {
      "id": "ptrm596",
@@ -3472,7 +3528,8 @@
       ]
      ],
      "tags": [
-      "kids"
+      "kids",
+      "trike"
      ],
      "id": "pm64s73",
      "guide": {
@@ -3513,7 +3570,8 @@
       "src": [
        "https://maps.google.com/?cid=13641899153059402174"
       ]
-     }
+     },
+     "moveNote": "걸어서 17분. 돌아오는 길에 트라이크에서 잠들 수 있어요"
     },
     {
      "id": "pu86vno",
@@ -3731,8 +3789,10 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "trike"
+     ],
+     "moveNote": "쇼핑몰 안은 트라이크"
     },
     {
      "id": "pw0z3w",
@@ -3830,8 +3890,11 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "trike",
+      "carry"
+     ],
+     "moveNote": "보드워크는 트라이크, 데포 아일랜드 계단·붐비는 곳은 목마"
     },
     {
      "id": "pqrodu9",
@@ -3908,7 +3971,8 @@
       ]
      ],
      "tags": [
-      "kids"
+      "kids",
+      "trike"
      ],
      "id": "psafus4",
      "guide": {
@@ -3947,7 +4011,8 @@
        "https://maps.google.com/?cid=13424910999623496323",
        "https://savorjapan.com/0004037052"
       ]
-     }
+     },
+     "moveNote": "걸어서 9분, 트라이크로"
     },
     {
      "id": "pneyud8",
@@ -4331,8 +4396,10 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "trike"
+     ],
+     "moveNote": "골목이 조용해 트라이크 산책"
     },
     {
      "name": "아메리칸 다이닝 린린 (점심)",
@@ -4545,7 +4612,11 @@
        "https://www.minnacamera.com/spots/3081",
        "https://ae.trip.com/moments/poi-senaga-island-10548313"
       ]
-     }
+     },
+     "tags": [
+      "carry"
+     ],
+     "moveNote": "계단식 건물이라 목마"
     },
     {
      "id": "p13n1f4",
@@ -4709,7 +4780,8 @@
      ],
      "tags": [
       "kids",
-      "rsv"
+      "rsv",
+      "trike"
      ],
      "id": "pmurl0d",
      "guide": {
@@ -4745,7 +4817,8 @@
        "https://www.hotpepper.jp/strJ003300005/"
       ]
      },
-     "rsvNote": "라이브석은 전화로 예약. 테이블 차지 550~638엔(미확인)"
+     "rsvNote": "라이브석은 전화로 예약. 테이블 차지 550~638엔(미확인)",
+     "moveNote": "숙소에서 걸어서 2분"
     },
     {
      "id": "poy3x73",
@@ -4989,7 +5062,7 @@
    "date": "2027-03-02",
    "start": "08:00",
    "mode": "WALK",
-   "note": "차 없이 걷는 날. 7:30 숙소 아침(빵·편의점). 18:30 아구 샤부샤부 → 아기 재우고 21시 숙소 옆 이자카야.",
+   "note": "차 없이 걷는 날. 7:30 숙소 아침(빵·편의점). 18:30 아구 샤부샤부 → 아기 재우고 21시 숙소 옆 이자카야. 하루 종일 걸어서 다니는 날이에요(도보 9시간 넘게). 12:30~14:23 숙소 낮잠은 꼭 지키기.",
    "places": [
     {
      "id": "p16jihp",
@@ -5010,8 +5083,11 @@
      },
      "mapcode": "33 157 686*08",
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "trike",
+      "carry"
+     ],
+     "moveNote": "큰길은 트라이크, 붐비는 아케이드(헤이와도리·이치바혼도리)는 목마. 쇼핑 짐은 에코백을 손잡이에 걸고, 무거우면 숙소에 한 번 두기"
     },
     {
      "id": "p17ztmv",
@@ -5064,7 +5140,11 @@
        "https://maps.google.com/?cid=6668666219548861325",
        "https://rurubu.jp/andmore/spot/80042414/sakura"
       ]
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "숙소에서 걸어서 18분, 트라이크로"
     },
     {
      "id": "p184e0h",
@@ -5160,8 +5240,10 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "carry"
+     ],
+     "moveNote": "통로가 좁고 붐벼 목마. 30분씩 교대, 트라이크는 접어서 메기"
     },
     {
      "name": "우키시마 BASE (점심)",
@@ -5244,7 +5326,8 @@
      ],
      "tags": [
       "kids",
-      "chair"
+      "chair",
+      "trike"
      ],
      "id": "p5bo6cs",
      "guide": {
@@ -5273,7 +5356,8 @@
        "https://maps.google.com/?cid=16194203137021852188",
        "https://tabelog.com/en/okinawa/A4701/A470101/47030163/"
       ]
-     }
+     },
+     "moveNote": "18석 좁은 가게라 트라이크는 접어서"
     },
     {
      "id": "p19wp4q",
@@ -5383,8 +5467,10 @@
       ]
      },
      "tags": [
-      "cash"
-     ]
+      "cash",
+      "trike"
+     ],
+     "moveNote": "아케이드라 트라이크"
     },
     {
      "id": "p1a4wzi",
@@ -5443,8 +5529,10 @@
       ]
      },
      "tags": [
-      "walk"
-     ]
+      "walk",
+      "carry"
+     ],
+     "moveNote": "돌길 골목이라 목마"
     },
     {
      "id": "p1bsl7l",
@@ -5554,7 +5642,8 @@
      "tags": [
       "kids",
       "rsv",
-      "stairs"
+      "stairs",
+      "trike"
      ],
      "id": "pws5twt",
      "guide": {
@@ -5583,7 +5672,8 @@
        "https://tabelog.com/en/okinawa/A4701/A470101/47020874/"
       ]
      },
-     "rsvNote": "예약 권장. 2시간제, 자릿세 330엔, 1인 1음료, 2층(계단)"
+     "rsvNote": "예약 권장. 2시간제, 자릿세 330엔, 1인 1음료, 2층(계단)",
+     "moveNote": "2층 계단이라 트라이크는 접어서"
     },
     {
      "id": "p6w68ns",
@@ -5852,7 +5942,11 @@
       "addr": "那覇市鏡水150",
       "tel": "098-840-1151",
       "v": 2
-     }
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "택시 트렁크에 트라이크. 탑승구에서 맡기기"
     }
    ],
    "legs": [

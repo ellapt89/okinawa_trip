@@ -784,3 +784,11 @@ body { letter-spacing: -.01em; }
 .gift-box label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .gift-box input { width: 80px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font-size: 16px; background: var(--bg); color: var(--text); }
 .gift-calc { margin: 8px 0 0; font-size: 14px; }
+
+/* 쭈니 이동 수단 태그 */
+.p-move { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.mv { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 8px; border: 1px solid transparent; }
+.mv-rent { background: #e7f1fb; color: #1d4ed8; }
+.mv-trike { background: #e5f4e4; color: #15803d; }
+.mv-carry { background: #f9eeda; color: #a16207; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mv-rent { background: #1e2a4a; color: #93c5fd; } :root:not([data-theme="light"]) .mv-trike { background: #16301c; color: #86efac; } :root:not([data-theme="light"]) .mv-carry { background: #3a2c12; color: #fcd34d; } }
