@@ -15,7 +15,7 @@
   const CHECKS_STORE = "jtm.checks";     // 준비물 체크(이 기기만)
   const CHANGED_STORE = "jtm.changed";   // 새로 바뀐 장소 표시
   const WEATHER_STORE = "jtm.weather";
-  const TAGS = { baby: "👶 수유실", wc: "🚻 화장실 편함", parking: "🅿️ 주차 쉬움", kids: "🧒 아이 동반 후기", chair: "🪑 아기의자 후기", rsv: "📞 예약 필요" };
+  const TAGS = { baby: "👶 수유실", wc: "🚻 화장실 편함", parking: "🅿️ 주차 쉬움", kids: "🧒 아이 동반 후기", chair: "🪑 아기의자 후기", rsv: "📞 예약 필요", cash: "💴 현금만", stairs: "🪜 계단 있음", walk: "🚶 많이 걸음" };
   const isLodge = (p) => /숙소/.test(p?.name || "");
   const isFood = (p) => !!p && (p.tabelog || (p.tags || []).some((t) => t === "kids" || t === "rsv") || /점심|저녁|한잔|식당|소바/.test(p.name));
   // 모두에게 저장: 이 저장소의 trip.json을 GitHub API로 커밋
@@ -406,7 +406,7 @@
       const hi = hoursIssue(day, p, s);
       if (hi) flags.push(`<span class="flag orange" title="${esc(hi.text)}">영업시간 확인</span>`);
       if (napFlag(p, s)) flags.push(`<span class="flag purple">낮잠 시간</span>`);
-      if (p.tags?.includes("rsv")) flags.push(`<span class="flag orange">예약 필요</span>`);
+      if (p.tags?.includes("rsv")) flags.push(isDone("rsv:" + p.id) ? `<span class="flag green">예약 완료</span>` : `<span class="flag orange">예약 필요</span>`);
       const info = [];
       if (s.wait > 0) info.push(`${fmtDur(s.wait)} 여유`);
       if (p.tags?.length) info.push(...p.tags.filter((t) => TAGS[t] && t !== "rsv").map((t) => TAGS[t].replace(/^\S+\s/, "")));
@@ -420,6 +420,7 @@
             ${p.memo ? `<div class="p-memo">${esc(p.memo)}</div>` : ""}
             ${flags.length ? `<div class="p-flags">${flags.join("")}</div>` : ""}
             ${info.length ? `<div class="p-info">${info.map(esc).join(" · ")}</div>` : ""}
+            ${!editMode && (p.guide?.order?.length || shopAt(p.id).length) ? `<div class="p-must">${p.guide?.order?.length ? `🍴 ${esc(p.guide.order.slice(0, 2).map((o) => o.item).join(" · "))}` : ""}${shopAt(p.id).length ? `<span>🛍 살 것 ${shopAt(p.id).filter((x) => !isDone("buy:" + x.id)).length}/${shopAt(p.id).length}</span>` : ""}</div>` : ""}
             ${p.rain ? `<div class="p-rain ${rainy ? "on" : ""}">${rainy ? "비 예보 — " : "비 오면 "}${esc(p.rain)}</div>` : ""}
             ${p.ja?.addr && !editMode ? `<button class="p-ja" data-act="ja-big" lang="ja" title="큰 글자로 보기">${esc(p.ja.addr)}</button>` : ""}
             ${p.address && editMode ? `<div class="p-addr">${esc(p.address)}</div>` : ""}
@@ -855,6 +856,8 @@
   document.addEventListener("change", (e) => {
     const t = e.target;
     const day = curDay();
+    if (t.dataset.done) { setDone(t.dataset.done, t.checked); return; }
+    if (t.id === "giftN") { const n = Math.max(0, Math.round(Number(t.value) || 0)); trip.settings ||= {}; if (n) trip.settings.giftN = n; else delete trip.settings.giftN; sharedChanged(); renderChecklist(); return; }
     if (t.dataset.chk) { const c = loadChecks(); c[t.dataset.chk] = t.checked; safeSet(CHECKS_STORE, JSON.stringify(c)); renderChecklist(); return; }
     if (t.id === "tripTitle") { trip.title = t.value.trim() || "일본 여행"; save(true); document.title = trip.title; render(); return; }
     if (t.dataset.legmin !== undefined && day) {
@@ -1135,7 +1138,7 @@
   // 비교용: 일정 내용만 (경로 캐시 제외)
   const sig = (t) => JSON.stringify([t.title, t.days.map((d) => [d.date, d.start, modeOf(d), d.note || "", d.title || "",
     d.places.map((p) => [p.name, p.lat, p.lng, Number(p.stay) || 0, p.fixed || "", p.memo || "", p.rain || "", p.tags || [], !!p.critical, p.tel || "", p.mapcode || "", p.ja?.manual ? [p.ja.name, p.ja.addr] : null, p.tabelog || ""]),
-    d.legs.map((l) => [legMode(d, l), hasManual(l) ? Number(l.manualMin) : null])]), t.settings || {}, (t.checklist || []).map((c) => c.text)]);
+    d.legs.map((l) => [legMode(d, l), hasManual(l) ? Number(l.manualMin) : null])]), t.settings || {}, (t.checklist || []).map((c) => c.text), (t.shop || []).map((x) => x.text), t.done || {}]);
 
   // 페이지를 열 때: 공유된 최신 일정과 이 기기의 일정을 맞춤
   async function syncFromShared() {
@@ -1461,6 +1464,51 @@
     "돼지코 (일본 콘센트 변환 플러그)", "충전기 · 보조배터리", "기저귀 · 물티슈", "분유 · 젖병 · 이유식", "아기 상비약 (해열제 등)",
     "아기띠 · 유모차", "아기 여벌 옷 · 겉옷", "우산 · 우비", "선크림", "여행자 보험"];
   const loadChecks = () => { try { return JSON.parse(safeGet(CHECKS_STORE)) || {}; } catch { return {}; } };
+  /* ---------- 가족 공유 체크 (예약 완료 · 쇼핑) ---------- */
+  const isDone = (k) => !!trip.done?.[k];
+  const shopAt = (pid) => (trip.shop || []).filter((x) => x.at === pid);
+  let shareTimer = 0;
+  function sharedChanged() {
+    save(true);
+    renderSync();
+    clearTimeout(shareTimer);
+    if (getToken()) shareTimer = setTimeout(() => saveForAll(), 1500);
+    else toast("이 폰에 체크했어요. 가족과 공유하려면 '더보기 → 저장 권한 설정'이 필요해요");
+  }
+  function setDone(k, on) {
+    trip.done ||= {};
+    if (on) trip.done[k] = new Date().toISOString().slice(0, 10); else delete trip.done[k];
+    sharedChanged();
+    render();
+  }
+  const yen = (n) => (n ? `${Number(n).toLocaleString("ko-KR")}엔` : "");
+  function guideHtml(p) {
+    const g = p.guide || {}, sh = shopAt(p.id);
+    const out = [];
+    if (p.rsvNote || p.tags?.includes("rsv")) { const k = "rsv:" + p.id; out.push(`<div class="pv-sec"><div class="pv-label">예약</div>
+      <label class="pv-done"><input type="checkbox" data-done="${k}" ${isDone(k) ? "checked" : ""}> 예약 완료 <small>가족 모두에게 보여요</small></label>
+      ${p.rsvNote ? `<p class="pv-memo">${esc(p.rsvNote)}</p>` : ""}</div>`); }
+    if (g.order?.length) out.push(`<div class="pv-sec"><div class="pv-label">🍴 꼭 시킬 메뉴 <small>일본어를 누르면 크게 보여요</small></div><ul class="pv-list">${g.order.map((o) => `<li><b>${esc(o.item)}</b>${o.price ? ` · ${yen(o.price)}` : ""}${o.ja ? `<button class="pv-jamini" data-bigtext="${esc(o.ja)}" lang="ja">${esc(o.ja)}</button>` : ""}${o.why ? `<small>${esc(o.why)}</small>` : ""}</li>`).join("")}</ul></div>`);
+    if (g.photo?.length) out.push(`<div class="pv-sec"><div class="pv-label">📸 사진 명소</div><ul class="pv-list">${g.photo.map((x) => `<li><b>${esc(x.spot)}</b>${x.stroller === true ? " · 유모차 ○" : x.stroller === false ? " · 유모차 ×" : ""}${x.when || x.tip ? `<small>${esc([x.when, x.tip].filter(Boolean).join(" · "))}</small>` : ""}</li>`).join("")}</ul></div>`);
+    if (g.tip) out.push(`<div class="pv-sec"><div class="pv-label">💡 알아 둘 것</div><p class="pv-memo">${esc(g.tip)}</p></div>`);
+    if (sh.length) out.push(`<div class="pv-sec"><div class="pv-label">🛍 여기서 살 것 <small>체크는 가족 모두에게 보여요</small></div>${shopList(sh)}</div>`);
+    if (g.src?.length && (g.order || g.photo)) out.push(`<p class="pv-src">출처 ${g.src.map((u, k) => `<a href="${esc(u)}" target="_blank" rel="noopener">${k ? k + 1 : "구글 리뷰"}</a>`).join(" · ")} · 2026년 12월 조사</p>`);
+    return out.join("");
+  }
+  const shopList = (items, withPlace = false) => `<ul class="ck-list shop-list">${items.map((x) => { const k = "buy:" + x.id; const f = x.at && findPlace(x.at); return `<li class="${isDone(k) ? "done" : ""}"><label><input type="checkbox" data-done="${k}" ${isDone(k) ? "checked" : ""}><span>${esc(x.text)}${x.price ? ` · ${yen(x.price)}` : ""}<small>${esc([x.who ? x.who + "용" : "", withPlace ? (f ? `Day ${trip.days.indexOf(f.day) + 1} ${f.p.name}` : x.where || "") : "", x.note || ""].filter(Boolean).join(" · "))}</small></span></label></li>`; }).join("")}</ul>`;
+  function shopHtml() {
+    const all = trip.shop || [];
+    if (!all.length) return "";
+    const pos = (x) => { const f = x.at && findPlace(x.at); return f ? trip.days.indexOf(f.day) * 100 + f.day.places.indexOf(f.p) : 9999; };
+    const items = [...all].sort((a, b) => pos(a) - pos(b));
+    const n = Number(trip.settings?.giftN) || 0;
+    const calc = n ? `<p class="gift-calc">친스코(24봉)라면 <b>${Math.ceil(n / 24)}상자 · ${yen(Math.ceil(n / 24) * 1512)}</b> (1인 1봉${n % 24 ? `, ${24 - (n % 24)}봉 남음` : ""}) · 블랙썬더(20개)라면 <b>${Math.ceil(n / 20)}상자 · ${yen(Math.ceil(n / 20) * 1490)}</b></p>` : `<p class="pv-muted">인원을 넣으면 몇 상자 필요한지 계산해요.</p>`;
+    return `<li class="checklist">
+      <div class="ck-head"><b>쇼핑 · 선물 <small>${items.filter((x) => isDone("buy:" + x.id)).length}/${items.length} 샀음</small></b><span class="pv-muted">일정 순서대로예요. 체크는 가족 모두에게 보여요. 가격은 2026년 12월 인터넷 기준이고 매장 가격은 미확인</span></div>
+      <div class="gift-box"><label>할머니 나눔 과자 인원 <input type="number" id="giftN" min="0" max="200" inputmode="numeric" value="${n || ""}" placeholder="예: 24">명</label>${calc}</div>
+      ${shopList(items, true)}
+    </li>`;
+  }
   function renderChecklist() {
     $("#dayHead").innerHTML = "";
     const list = trip.checklist || [];
@@ -1470,9 +1518,9 @@
     const rsv = [];
     trip.days.forEach((d, di) => { const sc = schedule(d); d.places.forEach((p, k) => { if (p.tags?.includes("rsv")) rsv.push({ d, di, p, t: sc[k].arrive }); }); });
     $("#places").innerHTML = (rsv.length ? `<li class="checklist">
-      <div class="ck-head"><b>예약할 곳</b><span class="pv-muted">아기의자·좌식 자리도 같이 물어보세요</span></div>
-      <ul class="rsv-list">${rsv.map(({ d, di, p, t }) => { const tel = telOf(p); return `<li><button class="rsv-name" data-goto="${di}" data-pid="${p.id}"><small>Day ${di + 1} · ${esc(fmtDate(d.date))} ${fmtClock(t)}</small>${esc(p.name)}</button>${tel ? `<a class="btn spk" href="tel:${esc(tel.replace(/[^\d+]/g, ""))}" aria-label="전화 걸기">${IC.phone}</a>` : ""}</li>`; }).join("")}</ul>
-    </li>` : "") + `<li class="checklist">
+      <div class="ck-head"><b>예약할 곳 <small>${rsv.filter((x) => isDone("rsv:" + x.p.id)).length}/${rsv.length} 완료</small></b><span class="pv-muted">아기의자·좌식 자리도 같이 물어보세요. 체크는 가족 모두에게 보여요</span></div>
+      <ul class="rsv-list">${rsv.map(({ d, di, p, t }) => { const tel = telOf(p); const k = "rsv:" + p.id; return `<li class="${isDone(k) ? "done" : ""}"><label class="rsv-chk" title="예약 완료"><input type="checkbox" data-done="${k}" ${isDone(k) ? "checked" : ""} aria-label="${esc(p.name)} 예약 완료"></label><button class="rsv-name" data-goto="${di}" data-pid="${p.id}"><small>Day ${di + 1} · ${esc(fmtDate(d.date))} ${fmtClock(t)}</small>${esc(p.name)}${p.rsvNote ? `<em>${esc(p.rsvNote)}</em>` : ""}</button>${tel ? `<a class="btn spk" href="tel:${esc(tel.replace(/[^\d+]/g, ""))}" aria-label="전화 걸기">${IC.phone}</a>` : ""}</li>`; }).join("")}</ul>
+    </li>` : "") + shopHtml() + `<li class="checklist">
       <div class="ck-head"><b>준비물</b><span class="pv-muted">체크는 이 폰에만 저장돼요 (각자 챙기기)</span></div>
       ${list.length ? `<ul class="ck-list">${list.map((it) => `<li class="${c[it.id] ? "done" : ""}"><label><input type="checkbox" data-chk="${it.id}" ${c[it.id] ? "checked" : ""}><span>${esc(it.text)}</span></label>${editMode ? `<button class="mini" data-act="chk-del" data-id="${it.id}" aria-label="삭제">✕</button>` : ""}</li>`).join("")}</ul>`
         : `<p class="empty">아직 준비물 목록이 없어요.${editMode ? "" : "<br>오른쪽 위 '편집'에서 만들 수 있어요."}</p>`}
@@ -1540,6 +1588,13 @@
     ["기저귀 갈 곳이 있나요?", "おむつを替える場所はありますか？"],
     ["화장실이 어디예요?", "トイレはどこですか？"],
     ["계산해 주세요.", "お会計をお願いします。"],
+    ["카드 되나요?", "カードは使えますか？"],
+    ["면세 되나요? (여권 있어요)", "免税できますか？パスポートあります。"],
+    ["선물용으로 포장해 주세요.", "プレゼント用に包んでください。"],
+    ["나눠 줄 봉투를 몇 장 더 주세요.", "配る用の小袋を何枚かください。"],
+    ["이거 하나씩 개별 포장이에요?", "これは個包装ですか？"],
+    ["이거 10개 주세요.", "これを10個ください。"],
+    ["90cm 사이즈 있나요?", "90センチのサイズはありますか？"],
   ];
   function openPhrases(sel = -1) {
     dlg.dataset.sticky = "";
@@ -1675,6 +1730,7 @@
       ${ht ? `<div class="pv-sec"><div class="pv-label">이날 영업시간 <small>구글 정보라 다를 수 있어요</small></div>
         <p class="pv-memo">${esc(ht)}</p>
         ${hi ? `<p class="pv-warn">${esc(hi.text)}${tel ? ` · <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">전화로 확인</a>` : ""}</p>` : ""}</div>` : ""}
+      ${guideHtml(p)}
       ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "메뉴·후기를 일본어 원문으로 봐요" : "아직 연결된 페이지가 없어요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
       ${p.rain ? `<div class="pv-sec"><div class="pv-label">비 올 때 대안</div><p class="pv-memo">${esc(p.rain)}</p></div>` : ""}
       <div class="pv-sec">
@@ -1695,6 +1751,8 @@
     dlg.onclick = (e) => {
       const big = e.target.closest("[data-big]");
       if (big) { openBig(p.id, big.dataset.big); return; }
+      const bt = e.target.closest("[data-bigtext]");
+      if (bt) { bigText(p, bt.dataset.bigtext); return; }
       if (e.target.closest("[data-pedit]")) placeEditView(p.id);
       else if (e.target.closest("[data-pmemo]")) placeEditView(p.id, "memo");
     };
@@ -1808,6 +1866,15 @@
   }
 
   // 크게 보기: 전화번호 · 맵코드 · 일본어 이름 · 일본어 상세주소 (+ 일본어 읽기)
+  // 메뉴 이름 등 일본어 한 줄을 크게 (가게 직원에게 보여 주기)
+  function bigText(p, text) {
+    openDialog(`<p class="ja-hint">${esc(p.name)}</p>
+      <div class="ja-big" lang="ja">${esc(text)}</div>
+      <p class="ja-hint">가게 직원에게 화면을 보여 주세요.</p>
+      <button class="btn primary ja-speak" data-say="${esc(text)}">${IC.speak}일본어로 읽어주기</button>
+      <div class="dlg-actions"><span class="spacer"></span><button class="btn" data-back>장소 보기</button><button class="btn" data-close>닫기</button></div>`);
+    dlg.onclick = (e) => { if (e.target.closest("[data-back]")) placeView(p.id); };
+  }
   async function openBig(id, kind = "addr") {
     const f = findPlace(id);
     if (!f) return;
