@@ -640,12 +640,16 @@
       return { home: b, menu: b + "dtlmenu/", review: b + "dtlrvwlst/", jp };
     }
     if (!isFood(p)) return null;
-    return { search: `https://www.google.com/search?q=${encodeURIComponent("食べログ " + (p.ja?.name || p.name.replace(/\s*\(.*\)$/, "")))}` };
+    // 타베로그에 없는 식당·카페는 구글맵 장소 페이지(리뷰·메뉴 사진)로 연결해요. 폰에선 구글맵 앱으로 열려요.
+    return { gmaps: gmapsPlaceUrl(p) };
+  }
+  function gmapsPlaceUrl(p) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.ja?.name || `${p.lat},${p.lng}`)}${p.placeId ? `&query_place_id=${encodeURIComponent(p.placeId)}` : ""}`;
   }
   function tabelogBtns(p, cls = "btn") {
     const t = tabelogOf(p);
     if (!t) return "";
-    if (t.search) return `<a class="${cls}" href="${esc(t.search)}" target="_blank" rel="noopener">타베로그 찾기 ↗</a>`;
+    if (t.gmaps) return `<a class="${cls}" href="${esc(t.gmaps)}" target="_blank" rel="noopener">구글맵 리뷰·메뉴 ↗</a>`;
     return `<a class="${cls}" href="${esc(t.menu)}" target="_blank" rel="noopener">메뉴</a><a class="${cls}" href="${esc(t.review)}" target="_blank" rel="noopener">후기</a><a class="${cls}" href="${esc(t.home)}" target="_blank" rel="noopener">가게 정보 ↗</a>`;
   }
 
@@ -708,7 +712,7 @@
       <div class="iw-actions">
         <a class="iw-btn primary" href="${navUrl(p, md)}" target="_blank" rel="noopener">${IC.nav}길안내</a>
         <button class="iw-btn" data-iw="more">자세히</button>
-        ${(() => { const t = tabelogOf(p); return t ? `<a class="iw-btn" href="${esc(t.home || t.search)}" target="_blank" rel="noopener">타베로그</a>` : ""; })()}
+        ${(() => { const t = tabelogOf(p); return t ? `<a class="iw-btn" href="${esc(t.home || t.gmaps)}" target="_blank" rel="noopener">${t.home ? "타베로그" : "구글 리뷰"}</a>` : ""; })()}
         ${tel ? `<a class="iw-btn icon" href="tel:${esc(tel.replace(/[^\d+]/g, ""))}" aria-label="전화">${IC.phone}</a>` : ""}
       </div>`;
     box.addEventListener("click", (e) => {
@@ -1743,7 +1747,7 @@
         <p class="pv-memo">${esc(ht)}</p>
         ${hi ? `<p class="pv-warn">${esc(hi.text)}${tel ? ` · <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">전화로 확인</a>` : ""}</p>` : ""}</div>` : ""}
       ${guideHtml(p)}
-      ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "폰에선 한국어 타베로그 앱, 없으면 한국어판 웹(자동 번역)" : "아직 연결된 페이지가 없어요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
+      ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "폰에선 한국어 타베로그 앱, 없으면 한국어판 웹(자동 번역)" : "타베로그 페이지가 없어서 구글맵 리뷰로 봐요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
       ${p.rain ? `<div class="pv-sec"><div class="pv-label">비 올 때 대안</div><p class="pv-memo">${esc(p.rain)}</p></div>` : ""}
       <div class="pv-sec">
         <div class="pv-label">메모 ${editMode ? `<button class="pv-edit-memo" data-pmemo>메모 ${p.memo ? "수정" : "쓰기"}</button>` : ""}</div>

@@ -1212,7 +1212,8 @@
        "https://rurubu.jp/andmore/spot/80043128",
        "https://maps.google.com/?cid=2095050470371807694"
       ]
-     }
+     },
+     "tabelog": "https://tabelog.com/okinawa/A4702/A470202/47007766/"
     },
     {
      "id": "pcrvta",
@@ -1776,7 +1777,8 @@
       "trike"
      ],
      "rsvNote": "공장 견학(약 40분) 예약. 월 휴무라 금요일 OK",
-     "moveNote": "견학 동선은 실내라 트라이크"
+     "moveNote": "견학 동선은 실내라 트라이크",
+     "tabelog": "https://tabelog.com/okinawa/A4702/A470201/47002433/"
     },
     {
      "name": "야에 식당 (점심)",
@@ -2146,7 +2148,8 @@
        "https://rurubu.jp/andmore/article/21223",
        "https://maps.google.com/?cid=13480634489299689653"
       ]
-     }
+     },
+     "tabelog": "https://tabelog.com/okinawa/A4703/A470404/47000097/"
     },
     {
      "id": "prq2ml",
@@ -2952,7 +2955,8 @@
       "stairs",
       "carry"
      ],
-     "moveNote": "숲속 계단이라 유모차가 안 돼요. 목마로"
+     "moveNote": "숲속 계단이라 유모차가 안 돼요. 목마로",
+     "tabelog": "https://tabelog.com/okinawa/A4704/A470405/47003586/"
     },
     {
      "id": "pqwwg4",
@@ -3196,7 +3200,8 @@
      "tags": [
       "trike"
      ],
-     "moveNote": "숙소에서 걸어서 8분, 트라이크로. 2층 테라스는 접어서"
+     "moveNote": "숙소에서 걸어서 8분, 트라이크로. 2층 테라스는 접어서",
+     "tabelog": "https://tabelog.com/okinawa/A4703/A470304/47000959/"
     },
     {
      "id": "ptrm596",
@@ -4339,7 +4344,8 @@
        0,
        120
       ]
-     ]
+     ],
+     "tabelog": "https://tabelog.com/okinawa/A4703/A470404/47000030/"
     },
     {
      "name": "미나토가와 스테이트사이드 타운",
