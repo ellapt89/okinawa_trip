@@ -15,7 +15,8 @@
   const CHECKS_STORE = "jtm.checks";     // 준비물 체크(이 기기만)
   const CHANGED_STORE = "jtm.changed";   // 새로 바뀐 장소 표시
   const WEATHER_STORE = "jtm.weather";
-  const TAGS = { baby: "👶 수유실", wc: "🚻 화장실 편함", parking: "🅿️ 주차 쉬움", kids: "🧒 아이 동반 후기", chair: "🪑 아기의자 후기", rsv: "📞 예약 필요", cash: "💴 현금만", stairs: "🪜 계단 있음", walk: "🚶 많이 걸음" };
+  const TAGS = { baby: "👶 수유실", wc: "🚻 화장실 편함", parking: "🅿️ 주차 쉬움", kids: "🧒 아이 동반 후기", chair: "🪑 아기의자 후기", rsv: "📞 예약 필요", cash: "💴 현금만", stairs: "🪜 계단 있음", walk: "🚶 많이 걸음", rent: "🚼 유모차 대여", trike: "🛺 트라이크", carry: "🐴 목마" };
+  const MOVE = ["rent", "trike", "carry"]; // 아기 이동 수단 추천 (중복 가능)
   const isLodge = (p) => /숙소/.test(p?.name || "");
   const isFood = (p) => !!p && (p.tabelog || (p.tags || []).some((t) => t === "kids" || t === "rsv") || /점심|저녁|한잔|식당|소바/.test(p.name));
   // 모두에게 저장: 이 저장소의 trip.json을 GitHub API로 커밋
@@ -409,7 +410,7 @@
       if (p.tags?.includes("rsv")) flags.push(isDone("rsv:" + p.id) ? `<span class="flag green">예약 완료</span>` : `<span class="flag orange">예약 필요</span>`);
       const info = [];
       if (s.wait > 0) info.push(`${fmtDur(s.wait)} 여유`);
-      if (p.tags?.length) info.push(...p.tags.filter((t) => TAGS[t] && t !== "rsv").map((t) => TAGS[t].replace(/^\S+\s/, "")));
+      if (p.tags?.length) info.push(...p.tags.filter((t) => TAGS[t] && t !== "rsv" && !MOVE.includes(t)).map((t) => TAGS[t].replace(/^\S+\s/, "")));
       const chg = isChanged(p.id);
       const same = s.arrive === s.depart;
       html.push(`
@@ -420,6 +421,7 @@
             ${p.memo ? `<div class="p-memo">${esc(p.memo)}</div>` : ""}
             ${flags.length ? `<div class="p-flags">${flags.join("")}</div>` : ""}
             ${info.length ? `<div class="p-info">${info.map(esc).join(" · ")}</div>` : ""}
+            ${moveTags(p).length ? `<div class="p-move">${moveTags(p).map((t) => `<span class="mv mv-${t}">${TAGS[t]}</span>`).join("")}</div>` : ""}
             ${!editMode && (p.guide?.order?.length || shopAt(p.id).length) ? `<div class="p-must">${p.guide?.order?.length ? `🍴 ${esc(p.guide.order.slice(0, 2).map((o) => o.item).join(" · "))}` : ""}${shopAt(p.id).length ? `<span>🛍 살 것 ${shopAt(p.id).filter((x) => !isDone("buy:" + x.id)).length}/${shopAt(p.id).length}</span>` : ""}</div>` : ""}
             ${p.rain ? `<div class="p-rain ${rainy ? "on" : ""}">${rainy ? "비 예보 — " : "비 오면 "}${esc(p.rain)}</div>` : ""}
             ${p.ja?.addr && !editMode ? `<button class="p-ja" data-act="ja-big" lang="ja" title="큰 글자로 보기">${esc(p.ja.addr)}</button>` : ""}
@@ -1137,7 +1139,7 @@
 
   // 비교용: 일정 내용만 (경로 캐시 제외)
   const sig = (t) => JSON.stringify([t.title, t.days.map((d) => [d.date, d.start, modeOf(d), d.note || "", d.title || "",
-    d.places.map((p) => [p.name, p.lat, p.lng, Number(p.stay) || 0, p.fixed || "", p.memo || "", p.rain || "", p.tags || [], !!p.critical, p.tel || "", p.mapcode || "", p.ja?.manual ? [p.ja.name, p.ja.addr] : null, p.tabelog || ""]),
+    d.places.map((p) => [p.name, p.lat, p.lng, Number(p.stay) || 0, p.fixed || "", p.memo || "", p.rain || "", p.tags || [], p.moveNote || "", !!p.critical, p.tel || "", p.mapcode || "", p.ja?.manual ? [p.ja.name, p.ja.addr] : null, p.tabelog || ""]),
     d.legs.map((l) => [legMode(d, l), hasManual(l) ? Number(l.manualMin) : null])]), t.settings || {}, (t.checklist || []).map((c) => c.text), (t.shop || []).map((x) => x.text), t.done || {}]);
 
   // 페이지를 열 때: 공유된 최신 일정과 이 기기의 일정을 맞춤
@@ -1466,6 +1468,7 @@
   const loadChecks = () => { try { return JSON.parse(safeGet(CHECKS_STORE)) || {}; } catch { return {}; } };
   /* ---------- 가족 공유 체크 (예약 완료 · 쇼핑) ---------- */
   const isDone = (k) => !!trip.done?.[k];
+  const moveTags = (p) => (p.tags || []).filter((t) => MOVE.includes(t));
   const shopAt = (pid) => (trip.shop || []).filter((x) => x.at === pid);
   let shareTimer = 0;
   function sharedChanged() {
@@ -1485,6 +1488,7 @@
   function guideHtml(p) {
     const g = p.guide || {}, sh = shopAt(p.id);
     const out = [];
+    if (moveTags(p).length || p.moveNote) out.push(`<div class="pv-sec"><div class="pv-label">쭈니 이동</div><div class="p-move">${moveTags(p).map((t) => `<span class="mv mv-${t}">${TAGS[t]}</span>`).join("")}</div>${p.moveNote ? `<p class="pv-memo">${esc(p.moveNote)}</p>` : ""}</div>`);
     if (p.rsvNote || p.tags?.includes("rsv")) { const k = "rsv:" + p.id; out.push(`<div class="pv-sec"><div class="pv-label">예약</div>
       <label class="pv-done"><input type="checkbox" data-done="${k}" ${isDone(k) ? "checked" : ""}> 예약 완료 <small>가족 모두에게 보여요</small></label>
       ${p.rsvNote ? `<p class="pv-memo">${esc(p.rsvNote)}</p>` : ""}</div>`); }
@@ -1721,7 +1725,7 @@
       ${p.address ? `<p class="pv-addr">${esc(p.address)}</p>` : ""}
       <p class="pv-time">Day ${di + 1} · ${fmtClock(s.arrive)} – ${fmtClock(s.depart)} (${fmtDur(Number(p.stay) || 0)} 머묾)
         ${p.critical && p.fixed ? `<span class="flag crit">${esc(p.fixed)}까지 꼭 도착</span>` : ""}${s.late > 0 ? `<span class="flag red">희망보다 ${fmtDur(s.late)} 늦음</span>` : ""}</p>
-      ${p.tags?.length ? `<div class="p-tags">${p.tags.filter((t) => TAGS[t]).map((t) => `<span>${TAGS[t]}</span>`).join("")}</div>` : ""}
+      ${p.tags?.some((t) => TAGS[t] && !MOVE.includes(t)) ? `<div class="p-tags">${p.tags.filter((t) => TAGS[t] && !MOVE.includes(t)).map((t) => `<span>${TAGS[t]}</span>`).join("")}</div>` : ""}
       <div class="pv-sec">
         <div class="pv-label">내비 정보 <small>누르면 크게 보여요</small></div>
         ${navRows.join("")}
