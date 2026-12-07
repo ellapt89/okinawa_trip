@@ -633,7 +633,12 @@
 
   /* ---------- 타베로그 (메뉴·후기) ---------- */
   function tabelogOf(p) {
-    if (p.tabelog) { const b = p.tabelog.replace(/[?#].*$/, "").replace(/\/?$/, "/"); return { home: b, menu: b + "dtlmenu/", review: b + "dtlrvwlst/" }; }
+    if (p.tabelog) {
+      // 저장된 주소가 /kr/·/en/ 등이어도 일본어 원본 주소(jp)로 맞춘 뒤, 화면 링크는 한국어판(/kr/)으로 열어요.
+      const jp = p.tabelog.replace(/[?#].*$/, "").replace(/\/?$/, "/").replace(/^https:\/\/(s\.)?tabelog\.com\/(kr|en|cn|tw|th)\//, "https://tabelog.com/");
+      const b = jp.replace("https://tabelog.com/", "https://tabelog.com/kr/");
+      return { home: b, menu: b + "dtlmenu/", review: b + "dtlrvwlst/", jp };
+    }
     if (!isFood(p)) return null;
     return { search: `https://www.google.com/search?q=${encodeURIComponent("食べログ " + (p.ja?.name || p.name.replace(/\s*\(.*\)$/, "")))}` };
   }
@@ -641,7 +646,7 @@
     const t = tabelogOf(p);
     if (!t) return "";
     if (t.search) return `<a class="${cls}" href="${esc(t.search)}" target="_blank" rel="noopener">타베로그 찾기 ↗</a>`;
-    return `<a class="${cls}" href="${esc(t.menu)}" target="_blank" rel="noopener">메뉴</a><a class="${cls}" href="${esc(t.review)}" target="_blank" rel="noopener">후기</a><a class="${cls}" href="${esc(t.home)}" target="_blank" rel="noopener">가게 정보 ↗</a>`;
+    return `<a class="${cls}" href="${esc(t.menu)}" target="_blank" rel="noopener">메뉴</a><a class="${cls}" href="${esc(t.review)}" target="_blank" rel="noopener">후기</a><a class="${cls}" href="${esc(t.home)}" target="_blank" rel="noopener">가게 정보 ↗</a><a class="${cls}" href="${esc(t.jp)}" target="_blank" rel="noopener" title="일본어 원문 · 휴대폰에선 食べログ 앱">앱(일본어) ↗</a>`;
   }
 
   /* ---------- 지도 말풍선 ---------- */
@@ -1564,7 +1569,7 @@
           <textarea id="babyR" rows="8" placeholder="07:00 기상&#10;12:30 낮잠&#10;20:00 밤잠">${esc(trip.settings?.baby || "")}</textarea>
           <small>오늘 화면에 '다음은 15:00 간식'처럼 보여 주고, 일정 목록에 간식·밤잠 시간을 회색으로 표시해요.</small></label>
         <label class="pe-field pe-check"><span><input type="checkbox" id="appLk" ${appLinksOn() ? "checked" : ""}> 구글맵·타베로그 링크를 앱으로 열기 <small>(이 폰에만 적용)</small></span>
-          <small>휴대폰에서 '길안내·구글맵·타베로그'를 누르면 설치된 앱이 열려요. 앱이 없으면 웹으로 열려요. 아이폰 홈 화면 앱에서는 타베로그가 웹으로 열릴 수 있어요. 그럴 땐 사파리에서 이 페이지를 열고 누르면 앱으로 열려요.</small></label>
+          <small>휴대폰에서 '길안내·구글맵'과 타베로그 '앱(일본어)'를 누르면 설치된 앱이 열려요. 타베로그 메뉴·후기·가게 정보는 한국어 웹으로 열려요. 앱이 없으면 웹으로 열려요. 아이폰 홈 화면 앱에서는 타베로그가 웹으로 열릴 수 있어요. 그럴 땐 사파리에서 이 페이지를 열고 누르면 앱으로 열려요.</small></label>
       </div>
       <div class="dlg-actions dlg-sticky"><button class="btn" data-close>취소</button><button class="btn primary" data-setsave>저장</button></div>`);
     dlg.onclick = (e) => {
@@ -1738,7 +1743,7 @@
         <p class="pv-memo">${esc(ht)}</p>
         ${hi ? `<p class="pv-warn">${esc(hi.text)}${tel ? ` · <a href="tel:${esc(tel.replace(/[^\d+]/g, ""))}">전화로 확인</a>` : ""}</p>` : ""}</div>` : ""}
       ${guideHtml(p)}
-      ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "메뉴·후기를 일본어 원문으로 봐요" : "아직 연결된 페이지가 없어요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
+      ${tabelogOf(p) ? `<div class="pv-sec"><div class="pv-label">타베로그 <small>${p.tabelog ? "메뉴·후기를 한국어(자동 번역)로 봐요" : "아직 연결된 페이지가 없어요"}</small></div><div class="pv-links">${tabelogBtns(p)}</div></div>` : ""}
       ${p.rain ? `<div class="pv-sec"><div class="pv-label">비 올 때 대안</div><p class="pv-memo">${esc(p.rain)}</p></div>` : ""}
       <div class="pv-sec">
         <div class="pv-label">메모 ${editMode ? `<button class="pv-edit-memo" data-pmemo>메모 ${p.memo ? "수정" : "쓰기"}</button>` : ""}</div>
@@ -1954,7 +1959,8 @@
     let u; try { u = new URL(href); } catch { return null; }
     if (u.protocol !== "https:") return null;
     if (/^(www\.)?google\.[a-z.]+$/.test(u.hostname) && u.pathname.startsWith("/maps") || u.hostname === "maps.google.com" || u.hostname === "maps.app.goo.gl") return "gmaps";
-    if (/^(s\.)?tabelog\.com$/.test(u.hostname) && !u.pathname.startsWith("/en/")) return "tabelog";
+    // 한국어판(/kr/) 등 외국어판은 앱이 받지 않아서 웹으로 열어요. 일본어 원본 주소만 앱으로 보내요.
+    if (/^(s\.)?tabelog\.com$/.test(u.hostname) && !/^\/(kr|en|cn|tw|th)\//.test(u.pathname)) return "tabelog";
     return null;
   }
   function androidIntent(href, pkg) {
