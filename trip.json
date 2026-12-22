@@ -1,6 +1,6 @@
 {
  "title": "오키나와 가족여행 (2027.2.24–3.3)",
- "updatedAt": "2026-12-22T04:02:57.000Z",
+ "updatedAt": "2026-12-22T06:59:40.000Z",
  "days": [
   {
    "id": "p6rctc",
@@ -5086,7 +5086,7 @@
    "date": "2027-03-02",
    "start": "08:00",
    "mode": "WALK",
-   "note": "차 없이 걷는 날. 7:30 숙소 아침(빵·편의점). 18:30 아구 샤부샤부 → 아기 재우고 21시 숙소 옆 이자카야. 하루 종일 걸어서 다니는 날이에요(장소 사이 걷기만 합쳐 약 1시간 반). 12:30~14:23 숙소 낮잠은 꼭 지키기.",
+   "note": "차 없이 걷는 날. 7:30 숙소 아침(빵·편의점) → 동네 카페 커피 들고 뉴파라다이스 거리와 미도리가오카 공원 산책 → 10시 시장. 18:30 아구 샤부샤부 → 아기 재우고 21시 숙소 옆 이자카야. 하루 종일 걸어서 다니는 날이에요(장소 사이 걷기만 합쳐 약 1시간 20분). 12:30~14:23 숙소 낮잠은 꼭 지키기.",
    "places": [
     {
      "id": "p16jihp",
@@ -5094,7 +5094,7 @@
      "address": "2-13-14 Makishi, Naha, Okinawa 900-0013 (比嘉アパート)",
      "lat": 26.2186168,
      "lng": 127.6887224,
-     "stay": 12,
+     "stay": 22,
      "fixed": "",
      "memo": "7:30 아침 (전날 산 빵 + 숙소 옆 편의점)",
      "placeId": "ChIJ5ZVfontp5TQRg5YNrC1ySwg",
@@ -5114,15 +5114,102 @@
      "moveNote": "큰길은 트라이크, 붐비는 아케이드(헤이와도리·이치바혼도리)는 목마. 쇼핑 짐은 에코백을 손잡이에 걸고, 무거우면 숙소에 한 번 두기"
     },
     {
-     "id": "p17ztmv",
-     "name": "요기 공원",
-     "address": "1-1-1 Yorimiya, Naha",
-     "lat": 26.208458,
-     "lng": 127.692373,
-     "stay": 77,
-     "fixed": "08:30",
-     "memo": "벚꽃(간히자쿠라)은 보통 2월 초·중순 절정이라 3/2엔 거의 졌을 수 있어요(미확인). 주차장 없음.",
-     "placeId": "ChIJHc5_-21p5TQRjWPbNZjci1w",
+     "id": "phuuscf",
+     "name": "HUU'S COFFEE (커피 포장)",
+     "address": "2-5-23 Makishi, Naha",
+     "lat": 26.2180961,
+     "lng": 127.6899557,
+     "stay": 15,
+     "fixed": "08:25",
+     "memo": "옛집을 고친 자가 로스팅 카페. 커피를 포장해서 공원으로. 외국인 손님이 많은 편. 영업시간이 자주 바뀌니 전날 인스타(@huus_coffee) 확인. 닫혀 있으면 편의점 커피로.",
+     "placeId": "ChIJQzicCutp5TQR-wawdeYJLW8",
+     "hours": [
+      [
+       0,
+       480,
+       0,
+       1140
+      ],
+      [
+       1,
+       480,
+       1,
+       1140
+      ],
+      [
+       2,
+       480,
+       2,
+       1140
+      ],
+      [
+       3,
+       480,
+       3,
+       1140
+      ],
+      [
+       4,
+       480,
+       4,
+       1140
+      ],
+      [
+       5,
+       480,
+       5,
+       1140
+      ],
+      [
+       6,
+       480,
+       6,
+       1140
+      ]
+     ],
+     "ja": {
+      "name": "HUU'S COFFEE",
+      "addr": "那覇市牧志２丁目５−２３",
+      "v": 2,
+      "tel": "080-8905-0204"
+     },
+     "tel": "080-8905-0204",
+     "tabelog": "https://tabelog.com/okinawa/A4701/A470101/47032725/",
+     "guide": {
+      "order": [
+       {
+        "item": "자가 로스팅 커피",
+        "ja": "コーヒー",
+        "why": "원두를 골라 주문해요. 포장 가능"
+       },
+       {
+        "item": "모닝 세트(앉아서 먹을 때)",
+        "ja": "モーニングセット",
+        "why": "쫄깃한 토스트와 삶은 달걀이 좋다는 후기"
+       }
+      ],
+      "tip": "1층에서 먼저 주문·계산. 엘리베이터가 없어 앉으려면 1층 자리가 있는지 먼저 확인. 예약 불가.",
+      "src": [
+       "https://okimap.jp/3136/",
+       "https://tabelog.com/en/okinawa/A4701/A470101/47032725/"
+      ]
+     },
+     "tags": [
+      "trike"
+     ],
+     "moveNote": "숙소에서 걸어서 3분, 트라이크로",
+     "rain": "포장 말고 1층에 앉아 천천히 모닝 세트. 공원은 건너뛰고 10시 시장으로"
+    },
+    {
+     "id": "pmidori",
+     "name": "미도리가오카 공원 (뉴파라다이스 거리 산책)",
+     "address": "1-5-16 Makishi, Naha",
+     "lat": 26.2172789,
+     "lng": 127.6850474,
+     "stay": 60,
+     "fixed": "08:50",
+     "memo": "국제거리 뒷골목 뉴파라다이스 거리를 지나 동네 공원으로. 큰 가주마루(반얀트리) 나무 그늘에서 커피 마시고 쭈니는 잔디밭과 놀이기구. 2027년 3월 말까지 정비 사업 중이라 일부가 막혔을 수 있어요.",
+     "placeId": "ChIJJ-n6jXlp5TQRY7bTYKqiNlU",
      "hours": [
       [
        0,
@@ -5132,44 +5219,38 @@
       ]
      ],
      "ja": {
-      "name": "与儀公園",
-      "addr": "那覇市寄宮1丁目1−1",
+      "name": "緑ヶ丘公園",
+      "addr": "那覇市牧志１丁目５−１６",
       "tel": "098-951-3239",
       "v": 2
      },
      "guide": {
-      "order": [
-       {
-        "item": "D51 증기기관차 보기",
-        "ja": "D51形蒸気機関車",
-        "why": "개원 때부터 있는 공원 명물"
-       }
-      ],
       "photo": [
        {
-        "spot": "가부강(ガーブ川) 따라 심은 칸히자쿠라 가로수",
+        "spot": "공기뿌리가 늘어진 큰 가주마루 나무",
         "when": "아침",
-        "tip": "2월 초~중순이 절정. 3월 2일은 대부분 진 상태일 가능성 큼",
-        "stroller": true
+        "tip": "벤치에 앉은 가족을 나무와 함께"
        },
        {
-        "spot": "울타리 안 D51 증기기관차",
-        "when": "낮",
-        "tip": "아이가 좋아하는 포인트",
-        "stroller": true
+        "spot": "뉴파라다이스 거리의 오래된 집과 작은 가게",
+        "when": "아침",
+        "tip": "차가 다니는 길이라 트라이크는 길 가장자리로"
        }
       ],
-      "tip": "전용 주차장 없음. 노숙인이 있어 아이 동반 시 조금 불안했다는 후기. 작은 놀이터 있음.",
+      "tip": "벤치와 정자가 있어 할머니가 쉬기 좋아요. 길고양이는 만지지 않게.",
       "src": [
-       "https://maps.google.com/?cid=6668666219548861325",
-       "https://rurubu.jp/andmore/spot/80042414/sakura"
+       "https://okinawa-labo.com/new-paradise-street-3897",
+       "https://nahanavi.com/midorigaokapark/",
+       "https://4travel.jp/dm_shisetsu/11371425",
+       "https://www.city.naha.okinawa.jp/kurasitetuduki/matidukuri/1002572/1002644.html"
       ]
      },
      "tags": [
-      "trike"
+      "trike",
+      "carry"
      ],
-     "moveNote": "숙소에서 걸어서 18분, 트라이크로",
-     "rain": "현립 박물관·미술관(9시, 월요일 휴관). 2028년 3월까지 공사로 전시실 일부가 닫혀요. 체험실이 여는지 확인하고 가기"
+     "moveNote": "거리와 산책로는 트라이크. 공원 안 턱·계단 위치는 미확인이라 목마도 챙기기",
+     "rain": "건너뛰고 HUU'S COFFEE에 앉아 있다가 10시 시장으로"
     },
     {
      "id": "p184e0h",
@@ -5838,19 +5919,30 @@
    "legs": [
     {
      "a": "p16jihp",
-     "b": "p17ztmv",
-     "sec": 1059,
-     "m": 1235,
-     "poly": "iy__DcejjW|AiAD?DF^a@jA_B~Bb@d@BJEACnAQ~@Ut@[vAaA|@[p@KhA?~ALz@BTB\\?dDkA~Ak@p@CVDTLl@uBH_@d@_Br@gCfAb@PLdBp@N[l@T",
-     "key": "WALK:26.21862,127.68872|26.20846,127.69237"
+     "b": "phuuscf",
+     "sec": 162,
+     "m": 182,
+     "poly": "ey__DgejjWtAaAJEX[_@Y\\mAGu@",
+     "key": "WALK:26.21862,127.68872|26.21810,127.68996",
+     "mode": "WALK"
     },
     {
-     "a": "p17ztmv",
+     "a": "phuuscf",
+     "b": "pmidori",
+     "sec": 599,
+     "m": 721,
+     "poly": "su__DimjjWFt@]lAB@SVQBe@@w@EGt@Sz@Qh@DNbBlCf@j@TJz@NJGHPxCtCEDnArAUh@GPB@INIXE?W\\o@LK?",
+     "key": "WALK:26.21810,127.68996|26.21728,127.68505",
+     "mode": "WALK"
+    },
+    {
+     "a": "pmidori",
      "b": "p184e0h",
-     "sec": 765,
-     "m": 907,
-     "poly": "e`~~Ci{jjWm@UOZeBq@UMcAc@gA~D[|@c@hBITUMe@Gc@DiE|Ai@N{@lFWnA_ACk@HqCj@HRH`@BB",
-     "key": "WALK:26.20846,127.69237|26.21459,127.68830"
+     "sec": 460,
+     "m": 518,
+     "poly": "aq__D{oijWh@GPEX]l@JbABDC@BTKAEr@g@z@o@^Md@g@\\{@v@aAu@iE@CKg@hAY",
+     "key": "WALK:26.21728,127.68505|26.21459,127.68830",
+     "mode": "WALK"
     },
     {
      "a": "p184e0h",
